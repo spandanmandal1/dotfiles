@@ -16,9 +16,9 @@ let
     };
     timelines = {
       name = "Timelines";
-      version = "0.7.0-alpha.2";
-      url = "https://github.com/sreegjl/timelines/releases/download/v0.7.0-alpha.2/Timelines-0.7.0-alpha.2-Setup.AppImage";
-      hash = "sha256-7cHfNUlgMIrrM1XH/ANZgq89EXph+8hATPuvtpltKtY=";
+      version = "0.8.0-alpha.1";
+      url = "https://github.com/sreegjl/timelines/releases/download/v0.8.0-alpha.1/Timelines-0.8.0-alpha.1-Setup.AppImage";
+      hash = "sha256-Gig671pGLa0CzC8//G/6NF11E02LxKrRDJ6rEF1Qi/M=";
       args = "";
       mimeType = [ ];
       categories = [ "Utility" ];
