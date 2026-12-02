@@ -64,7 +64,7 @@ zsh plugins (powerlevel10k, zsh-autosuggestions, zsh-history-substring-search, f
 
 ### Shell helpers
 
-In `.config/zsh/functionrc` (from Omarchy): `compress <dir>` makes `<dir>.tar.gz`, `decompress <file.tar.gz>` extracts it. Git worktrees: `ga <branch>` creates the branch in a worktree next to the repo (`../<repo>--<branch>`) and moves you there; `gd` (inside it) asks, then removes the worktree and the branch.
+In `.config/zsh/functionrc` (from Omarchy): `ff` fuzzy-finds a file below the current folder with a bat preview and prints it (`vim $(ff)`). `compress <dir>` makes `<dir>.tar.gz`, `decompress <file.tar.gz>` extracts it. Git worktrees: `ga <branch>` creates the branch in a worktree next to the repo (`../<repo>--<branch>`) and moves you there; `gd` (inside it) asks, then removes the worktree and the branch.
 
 ### Shell tools
 

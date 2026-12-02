@@ -6,6 +6,13 @@ compress() { tar -czf "${1%/}.tar.gz" "${1%/}"; }
 # decompress <file.tar.gz>  ->  extracts here
 decompress() { tar -xzf "$@"; }
 
+# 🔎 ff: fuzzy-find a file below this folder, with a colored preview; prints the pick
+# (so `vim $(ff)` opens it). From Omarchy's `ff`; uses fd (hidden files, skips .git) and bat.
+ff() {
+  fd --type f --hidden --exclude .git "$@" |
+    fzf --preview 'bat --color=always --style=numbers --line-range=:300 {}' --preview-window 'right,60%'
+}
+
 # 🌳 Git worktrees: work on another branch in its own folder, next to the repo
 # ga <branch>: new branch + worktree in ../<repo>--<branch>, and cd into it
 ga() {
