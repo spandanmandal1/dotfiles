@@ -32,6 +32,7 @@
     },
 
     "hyprland/workspaces": {
+        "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
         "on-click": "activate",
         "format": "{icon}",
         "format-icons": {
@@ -49,6 +50,7 @@
     },
 
     "clock": {
+        "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
         "format": "{:L%A %H:%M %Z}",
         "format-alt": "{:L%d %B W%V %Y}", // click: date and week number
         "tooltip-format": "<tt>{calendar}</tt>", // hover: month calendar
@@ -129,6 +131,7 @@
     },
 
     "pulseaudio": {
+        "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
         "format": "{icon}",
         "format-muted": "",
         "format-icons": {
@@ -147,6 +150,7 @@
     // Now playing (any MPRIS player: mpv, Firefox, Spotify...); hidden when nothing plays.
     // click: play/pause, middle: next, scroll: previous/next
     "mpris": {
+        "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
         "format": "{player_icon} {dynamic}",
         "format-paused": "{status_icon} <i>{dynamic}</i>",
         "dynamic-order": ["artist", "title"],
@@ -160,6 +164,7 @@
 
     // Screen brightness: scroll to change; click toggles night light (brightnessctl curve, swayosd pop-up; see hypr/scripts/brightness.sh)
     "custom/brightness": {
+        "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
         "exec": "~/.config/hypr/scripts/brightness.sh status",
         "return-type": "json",
         "interval": 10,
@@ -171,6 +176,7 @@
 
     // Microphone: click to mute, scroll for input volume
     "pulseaudio#mic": {
+        "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
         "format": "{format_source}",
         "format-source": "",
         "format-source-muted": "",
