@@ -32,7 +32,9 @@ git
 gnome-calendar
 gnome-keyring
 grub
+hypridle
 hyprland
+hyprlock
 hyprpicker
 hyprshot
 hyprsunset
@@ -81,6 +83,7 @@ radeontop
 redshift
 reflector
 rofi
+satty
 sddm
 spirv-headers
 syncthing

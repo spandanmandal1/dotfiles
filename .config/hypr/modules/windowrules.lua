@@ -54,6 +54,16 @@ hl.window_rule({
     center = true,
 })
 
+-- Screenshot editor (Shift+Print) opens floating, centered and large
+hl.window_rule({
+    name  = "satty",
+    match = { class = "com.gabm.satty" },
+
+    float  = true,
+    size   = "monitor_w*0.8 monitor_h*0.8",
+    center = true,
+})
+
 -- Windows tagged "transparent" (Super+Backspace) are see-through (Omarchy)
 hl.window_rule({
     name  = "transparent-tag",
