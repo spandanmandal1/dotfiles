@@ -13,7 +13,7 @@
         "group/tray-expander",
         "bluetooth",
         "network",
-        "backlight",
+        "custom/brightness",
         "pulseaudio#mic",
         "pulseaudio",
         "cpu",
@@ -155,14 +155,14 @@
         "on-scroll-down": "playerctl next"
     },
 
-    // Screen brightness: scroll to change (with pop-up)
-    "backlight": {
-        "device": "amdgpu_bl2",
-        "format": "{icon}",
-        "format-icons": ["󰃞", "󰃟", "󰃠"],
-        "tooltip-format": "Brightness {percent}%",
-        "on-scroll-up": "swayosd-client --brightness +5",
-        "on-scroll-down": "swayosd-client --brightness -5"
+    // Screen brightness: scroll to change (brightnessctl curve, swayosd pop-up; see hypr/scripts/brightness.sh)
+    "custom/brightness": {
+        "exec": "~/.config/hypr/scripts/brightness.sh status",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 9,
+        "on-scroll-up": "~/.config/hypr/scripts/brightness.sh up",
+        "on-scroll-down": "~/.config/hypr/scripts/brightness.sh down"
     },
 
     // Microphone: click to mute, scroll for input volume

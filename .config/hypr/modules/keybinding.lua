@@ -176,14 +176,15 @@ bind("ALT + Print",                   "Start/stop screen recording", exec(script
 -------------------------------------------------------------------------------
 
 -- Volume, brightness and media keys show a pop-up (swayosd, as in Omarchy v3).
+-- Brightness goes through brightness.sh (brightnessctl curve; swayosd only shows it).
 -- Volume is capped at 100% by ~/.config/swayosd/config.toml (max_volume).
 local osd = "swayosd-client "
 bind("XF86AudioRaiseVolume",  "Volume up",       exec(osd .. "--output-volume +5"),          { locked = true, repeating = true })
 bind("XF86AudioLowerVolume",  "Volume down",     exec(osd .. "--output-volume -5"),          { locked = true, repeating = true })
 bind("XF86AudioMute",         "Mute",            exec(osd .. "--output-volume mute-toggle"), { locked = true })
 bind("XF86AudioMicMute",      "Mute microphone", exec(osd .. "--input-volume mute-toggle"),  { locked = true })
-bind("XF86MonBrightnessUp",   "Brightness up",   exec(osd .. "--brightness +5"),             { locked = true, repeating = true })
-bind("XF86MonBrightnessDown", "Brightness down", exec(osd .. "--brightness -5"),             { locked = true, repeating = true })
+bind("XF86MonBrightnessUp",   "Brightness up",   exec(scripts .. "brightness.sh up"),             { locked = true, repeating = true })
+bind("XF86MonBrightnessDown", "Brightness down", exec(scripts .. "brightness.sh down"),             { locked = true, repeating = true })
 
 bind("XF86AudioNext",  "Next track",     exec(osd .. "--playerctl next"),       { locked = true })
 bind("XF86AudioPause", "Play/pause",     exec(osd .. "--playerctl play-pause"), { locked = true })

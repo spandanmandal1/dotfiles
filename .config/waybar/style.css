@@ -39,7 +39,7 @@
 #cpu,
 #battery,
 #pulseaudio,
-#backlight,
+#custom-brightness,
 #power-profiles-daemon,
 #custom-launcher {
   min-width: 12px;
