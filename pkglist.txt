@@ -110,6 +110,7 @@ thunar
 thunar-volman
 thunderbird
 tlp
+tlp-pd
 transmission-gtk
 ttf-dejavu
 ttf-indic-otf
