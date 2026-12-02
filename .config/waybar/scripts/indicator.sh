@@ -9,7 +9,7 @@ case $1 in
               [[ -f $pidfile ]] && kill -0 "$(cat "$pidfile")" 2>/dev/null && on=true
               icon="󰑊"; tip="Recording (Alt+Print to stop)" ;;
   nightlight) pgrep -x hyprsunset >/dev/null && on=true
-              icon="󰖔"; tip="Night light on (Super+F5)" ;;
+              icon="󰖚"; tip="Night light on (Super+F5)" ;;
   reminder)   n=$(systemctl --user list-units --type=timer --state=active --no-legend --plain 'reminder-*' 2>/dev/null | wc -l)
               ((n > 0)) && on=true
               icon="󰀠"; tip="$n reminder(s) set (click to see)" ;;

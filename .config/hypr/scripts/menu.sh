@@ -27,7 +27,7 @@ capture() {
 
 toggle() {
   idle=$(pgrep -x hypridle >/dev/null && echo on || echo off)
-  case $(pick "Toggle" "󰖔  Night light" "󰂛  Do not disturb" "󰍜  Top bar" "󰒲  Idle lock (now: $idle)" \
+  case $(pick "Toggle" "󰖚  Night light" "󰂛  Do not disturb" "󰍜  Top bar" "󰒲  Idle lock (now: $idle)" \
     "󰂵  Window transparency" "󰍉  Reset zoom" "󰾆  Performance mode" "󰊓  Full-screen desktop") in
     *Night*)   "$scripts/nightlight.sh" ;;
     *disturb)  swaync-client -d >/dev/null && pkill -RTMIN+8 waybar ;;
