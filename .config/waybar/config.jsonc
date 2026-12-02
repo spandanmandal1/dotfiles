@@ -8,13 +8,16 @@
     "spacing": 0,
     "height": 26,
     "modules-left": ["custom/launcher", "hyprland/workspaces"],
-    "modules-center": ["clock", "custom/recording", "custom/nightlight", "custom/dnd"],
+    "modules-center": ["clock", "custom/recording", "custom/nightlight", "custom/dnd", "mpris"],
     "modules-right": [
         "group/tray-expander",
         "bluetooth",
         "network",
+        "backlight",
+        "pulseaudio#mic",
         "pulseaudio",
         "cpu",
+        "power-profiles-daemon",
         "battery"
     ],
 
@@ -43,9 +46,12 @@
     },
 
     "clock": {
-        "format": "{:L%A %H:%M}",
+        "format": "{:L%A %H:%M %Z}",
         "format-alt": "{:L%d %B W%V %Y}", // click: date and week number
         "tooltip-format": "<tt>{calendar}</tt>", // hover: month calendar
+        // scroll: step through these timezones (first = local); %Z shows which one
+        "timezones": ["Asia/Kolkata", "Etc/UTC", "Europe/London", "America/New_York", "America/Los_Angeles"],
+        "actions": { "on-scroll-up": "tz_up", "on-scroll-down": "tz_down" },
         "calendar": {
             "mode": "month",
             "weeks-pos": "left",
@@ -128,10 +134,58 @@
             "default": ["", "", ""]
         },
         "tooltip-format": "Playing at {volume}%",
-        "scroll-step": 5, // scroll: volume
-        "on-click": "pavucontrol",
-        "on-click-right": "wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle", // right-click: mute
+                "on-click": "pavucontrol",
+        "on-click-right": "swayosd-client --output-volume mute-toggle", // right-click: mute
+        "on-scroll-up": "swayosd-client --output-volume +5",
+        "on-scroll-down": "swayosd-client --output-volume -5",
         "ignored-sinks": ["Easy Effects Sink"]
+    },
+
+    // Now playing (any MPRIS player: mpv, Firefox, Spotify...); hidden when nothing plays.
+    // click: play/pause, middle: next, scroll: previous/next
+    "mpris": {
+        "format": "{player_icon} {dynamic}",
+        "format-paused": "{status_icon} <i>{dynamic}</i>",
+        "dynamic-order": ["artist", "title"],
+        "dynamic-len": 40,
+        "player-icons": { "default": "󰝚", "mpv": "󰽴", "firefox": "󰈹" },
+        "status-icons": { "paused": "󰏤" },
+        "on-click-middle": "playerctl next",
+        "on-scroll-up": "playerctl previous",
+        "on-scroll-down": "playerctl next"
+    },
+
+    // Screen brightness: scroll to change (with pop-up)
+    "backlight": {
+        "device": "amdgpu_bl2",
+        "format": "{icon}",
+        "format-icons": ["󰃞", "󰃟", "󰃠"],
+        "tooltip-format": "Brightness {percent}%",
+        "on-scroll-up": "swayosd-client --brightness +5",
+        "on-scroll-down": "swayosd-client --brightness -5"
+    },
+
+    // Microphone: click to mute, scroll for input volume
+    "pulseaudio#mic": {
+        "format": "{format_source}",
+        "format-source": "",
+        "format-source-muted": "",
+        "tooltip-format": "Microphone {source_volume}%",
+        "on-click": "swayosd-client --input-volume mute-toggle",
+        "on-scroll-up": "swayosd-client --input-volume +5",
+        "on-scroll-down": "swayosd-client --input-volume -5"
+    },
+
+    // Power profile (needs tlp-pd): click to cycle performance / balanced / power saver
+    "power-profiles-daemon": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}",
+        "format-icons": {
+            "default": "󰓅",
+            "performance": "󰓅",
+            "balanced": "󰾅",
+            "power-saver": "󰌪"
+        }
     },
 
     "cpu": {

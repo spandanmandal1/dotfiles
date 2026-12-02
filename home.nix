@@ -128,6 +128,7 @@ in
     sxiv
     zathura
     bluetui                                              # bluetooth TUI (waybar bluetooth click)
+    swayosd                                              # volume/brightness pop-ups (started in hypr autostart)
     (tesseract.override { enableLanguages = [ "eng" ]; }) # OCR for hypr/scripts/ocr.sh; English only (all languages is ~700 MB)
 
     # fonts (see "Fonts and GTK theme")
@@ -181,6 +182,7 @@ in
   home.file.".config/waybar".source = ./.config/waybar;
   home.file.".config/zsh".source = ./.config/zsh;
   home.file.".config/alacritty".source = ./.config/alacritty;
+  home.file.".config/swayosd".source = ./.config/swayosd;
   home.file.".config/ranger/rc.conf".source = ./.config/ranger/rc.conf;
   home.file.".config/ranger/plugins/__init__.py".text = "";
   home.file.".config/ranger/plugins/ranger_devicons".source = ranger-devicons;  # flake input

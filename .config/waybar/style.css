@@ -39,6 +39,8 @@
 #cpu,
 #battery,
 #pulseaudio,
+#backlight,
+#power-profiles-daemon,
 #custom-launcher {
   min-width: 12px;
   margin: 0 7.5px;
@@ -98,4 +100,18 @@ tooltip {
 
 #battery.critical {
   color: @red;
+}
+
+/* Now playing, next to the clock */
+#mpris {
+  margin-left: 12px;
+}
+
+#mpris.paused {
+  opacity: 0.6;
+}
+
+/* Microphone sits next to the speaker icon; dimmed while muted */
+#pulseaudio.mic.source-muted {
+  opacity: 0.5;
 }

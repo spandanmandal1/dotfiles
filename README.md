@@ -20,7 +20,7 @@ dotfiles/
 │   │   │                # keybinding, layout, misc, monitors, permission,
 │   │   │                # programs, windowrules
 │   │   └── scripts/     # ocr, record, nightlight, keybinds (bound in keybinding.lua)
-│   ├── waybar/  rofi/  swaync/  zsh/  newsboat/  alacritty/
+│   ├── waybar/  rofi/  swaync/  swayosd/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
 │   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); theme from the flake input
 │   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
@@ -188,7 +188,11 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+F5` | Night light on/off (hyprsunset 3000K) |
 | `Super+Shift+W` | Omawrite (Markdown writer) |
 
-Bar: Omarchy's classic Waybar look (thin, full width, icons only; ported from Omarchy v3.8.4, its last Waybar release). Left: Arch icon (click: apps, right-click: terminal) and workspaces (scroll to switch). Center: clock (hover: calendar, click: date) and status icons, which appear only while recording, night light or do-not-disturb is on (click one to turn it off). Right: tray apps behind the arrow (hover to open), bluetooth (click: `bluetui`, right-click: radio on/off), network (click: `nmtui`), audio (click: pavucontrol, right-click: mute, scroll: volume), CPU (click: btop), battery (hover: time left, click: percentage).
+Bar: Omarchy's classic Waybar look (thin, full width, icons only; ported from Omarchy v3.8.4, its last Waybar release). Left: Arch icon (click: apps, right-click: terminal) and workspaces (scroll to switch). Center: clock (hover: calendar, click: date, scroll: other timezones, set in `timezones`), status icons that appear only while recording, night light or do-not-disturb is on (click one to turn it off), and now playing when a player is running (click: play/pause, middle: next, scroll: previous/next). Right: tray apps behind the arrow (hover to open), bluetooth (click: `bluetui`, right-click: radio on/off), network (click: `nmtui`), brightness (scroll), microphone (click: mute, scroll: input volume), audio (click: pavucontrol, right-click: mute, scroll: volume), CPU (click: btop), power profile (click: cycle; needs `tlp-pd`), battery (hover: time left, click: percentage). The TUIs open floating via `waybar/scripts/tui.sh`.
+
+Volume, brightness and media keys (and bar scrolling) show a pop-up from swayosd (Nix; `swayosd-server` starts in hypr autostart, style in `.config/swayosd/`). Volume is capped at 100% there (`max_volume`).
+
+Power profiles come from TLP's own daemon (`tlp-pd`, pacman), which offers the standard power-profiles D-Bus API on top of TLP. Don't install `power-profiles-daemon`: it conflicts with TLP.
 
 Omawrite comes from the AUR (`paru -S omawrite`), hyprpicker from pacman. Omawrite reads Omarchy's theme file if it exists, so `home.nix` writes a Catppuccin one to `~/.local/state/omarchy/current/theme/colors.toml`.
 

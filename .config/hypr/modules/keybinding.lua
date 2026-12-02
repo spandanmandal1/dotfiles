@@ -175,18 +175,20 @@ bind("ALT + Print",                   "Start/stop screen recording", exec(script
 -- Hardware keys
 -------------------------------------------------------------------------------
 
-bind("XF86AudioRaiseVolume",  "Volume up",       exec("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-bind("XF86AudioLowerVolume",  "Volume down",     exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-bind("XF86AudioMute",         "Mute",            exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-bind("XF86AudioMicMute",      "Mute microphone", exec("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-bind("XF86MonBrightnessUp",   "Brightness up",   exec("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-bind("XF86MonBrightnessDown", "Brightness down", exec("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+-- Volume, brightness and media keys show a pop-up (swayosd, as in Omarchy v3).
+-- Volume is capped at 100% by ~/.config/swayosd/config.toml (max_volume).
+local osd = "swayosd-client "
+bind("XF86AudioRaiseVolume",  "Volume up",       exec(osd .. "--output-volume +5"),          { locked = true, repeating = true })
+bind("XF86AudioLowerVolume",  "Volume down",     exec(osd .. "--output-volume -5"),          { locked = true, repeating = true })
+bind("XF86AudioMute",         "Mute",            exec(osd .. "--output-volume mute-toggle"), { locked = true })
+bind("XF86AudioMicMute",      "Mute microphone", exec(osd .. "--input-volume mute-toggle"),  { locked = true })
+bind("XF86MonBrightnessUp",   "Brightness up",   exec(osd .. "--brightness +5"),             { locked = true, repeating = true })
+bind("XF86MonBrightnessDown", "Brightness down", exec(osd .. "--brightness -5"),             { locked = true, repeating = true })
 
--- Requires playerctl
-bind("XF86AudioNext",  "Next track",     exec("playerctl next"),       { locked = true })
-bind("XF86AudioPause", "Play/pause",     exec("playerctl play-pause"), { locked = true })
-bind("XF86AudioPlay",  "Play/pause",     exec("playerctl play-pause"), { locked = true })
-bind("XF86AudioPrev",  "Previous track", exec("playerctl previous"),   { locked = true })
+bind("XF86AudioNext",  "Next track",     exec(osd .. "--playerctl next"),       { locked = true })
+bind("XF86AudioPause", "Play/pause",     exec(osd .. "--playerctl play-pause"), { locked = true })
+bind("XF86AudioPlay",  "Play/pause",     exec(osd .. "--playerctl play-pause"), { locked = true })
+bind("XF86AudioPrev",  "Previous track", exec(osd .. "--playerctl prev"),       { locked = true })
 
 -- Night light on/off (hyprsunset at 3000K)
 bind(mainMod .. " + F5", "Toggle night light", exec(scripts .. "nightlight.sh"))
