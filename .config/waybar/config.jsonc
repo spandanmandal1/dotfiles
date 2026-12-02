@@ -12,9 +12,11 @@
     // Same order as Omarchy's shell bar (config/omarchy/shell.json): status icons before
     // the clock, extras after it; right: tray, bluetooth, audio, network, display, power.
     // Mic sits with audio; CPU and power profile (part of Omarchy's power widget) before battery.
+    // The ‹ arrow (group/controls) slides out all controls on hover, even ones that are off.
     // Icons appear only when they matter (bluetooth on, mic live, profile not balanced,
     // apps in the tray). Brightness and CPU live on keys: brightness keys, Super+Shift+T.
     "modules-right": [
+        "group/controls",
         "tray",
         "bluetooth",
         "pulseaudio#mic",
@@ -85,6 +87,73 @@
         "interval": 5,
         "signal": 8,
         "on-click": "swaync-client -d && pkill -RTMIN+8 waybar"
+    },
+
+    // Hover the ‹ arrow: Bluetooth, mic, brightness, power profile and CPU slide out,
+    // always visible here (faded when off), with their usual clicks
+    "group/controls": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "controls-drawer",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/controls-arrow", "bluetooth#drawer", "pulseaudio#micdrawer", "custom/brightness", "power-profiles-daemon#drawer", "cpu"]
+    },
+    "custom/controls-arrow": {
+        "format": "",
+        "tooltip-format": "Hover: Bluetooth, mic, brightness, power profile, CPU"
+    },
+    "bluetooth#drawer": {
+        "format": "",
+        "format-off": "󰂲",
+        "format-disabled": "󰂲",
+        "format-connected": "󰂱",
+        "format-no-controller": "",
+        "tooltip-format": "Bluetooth on\nClick: devices · Right-click: turn off",
+        "tooltip-format-connected": "Connected: {device_enumerate}\nClick: devices · Right-click: turn off",
+        "tooltip-format-enumerate-connected": "{device_alias}",
+        "tooltip-format-off": "Bluetooth off\nRight-click: turn on",
+        "tooltip-format-disabled": "Bluetooth off\nRight-click: turn on",
+        "on-click": "~/.config/waybar/scripts/tui.sh bluetui",
+        "on-click-right": "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on"
+    },
+    "pulseaudio#micdrawer": {
+        "smooth-scrolling-threshold": 2,
+        "format": "{format_source}",
+        "format-source": "",
+        "format-source-muted": "",
+        "tooltip-format": "Microphone {source_volume}%\nClick: mute/unmute · Scroll: volume",
+        "on-click": "~/.config/hypr/scripts/mic-mute.sh",
+        "on-scroll-up": "swayosd-client --input-volume +5",
+        "on-scroll-down": "swayosd-client --input-volume -5"
+    },
+    // Screen brightness: scroll to change; click toggles night light (brightnessctl curve, swayosd pop-up; see hypr/scripts/brightness.sh)
+    "custom/brightness": {
+        "smooth-scrolling-threshold": 2,
+        "exec": "~/.config/hypr/scripts/brightness.sh status",
+        "return-type": "json",
+        "interval": 10,
+        "signal": 9,
+        "on-click": "~/.config/hypr/scripts/nightlight.sh",
+        "on-scroll-up": "~/.config/hypr/scripts/brightness.sh up",
+        "on-scroll-down": "~/.config/hypr/scripts/brightness.sh down"
+    },
+    "power-profiles-daemon#drawer": {
+        "format": "{icon}",
+        "tooltip-format": "Power profile: {profile}\nClick: cycle",
+        "format-icons": {
+            "default": "󰓅",
+            "performance": "󰓅",
+            "balanced": "󰾅",
+            "power-saver": "󰌪"
+        }
+    },
+    "cpu": {
+        "interval": 5,
+        "format": "󰍛",
+        "tooltip-format": "CPU {usage}%\nClick: btop (Super+Shift+T)",
+        "on-click": "~/.config/waybar/scripts/tui.sh btop"
     },
 
     // Tray apps show directly; the module disappears when no app is in the tray

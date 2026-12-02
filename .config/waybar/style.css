@@ -30,6 +30,9 @@ tooltip {
 }
 
 /* Icons: 13px glyph, centered in a 27px slot, no extra margins, so gaps are even */
+#custom-controls-arrow,
+#custom-brightness,
+#cpu,
 #bluetooth,
 #network,
 #pulseaudio,
@@ -121,4 +124,15 @@ tooltip {
   min-width: 0;
   margin: 0;
   padding: 0;
+}
+
+/* Controls drawer (hover the arrow): always visible there, faded while off */
+#bluetooth.drawer.off,
+#bluetooth.drawer.disabled,
+#pulseaudio.micdrawer.source-muted {
+  opacity: 0.5;
+}
+
+#power-profiles-daemon.drawer.balanced {
+  min-width: 27px;
 }
