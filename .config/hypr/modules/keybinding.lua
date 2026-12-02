@@ -32,6 +32,7 @@ end
 
 bind(mainMod .. " + SHIFT + Return", "Terminal",            exec(programs.terminal))
 bind(mainMod .. " + P",              "App launcher",        exec(programs.menu))
+bind(mainMod .. " + SPACE",          "Menu: apps, capture, share, toggles, style, system", exec(scripts .. "menu.sh")) -- (Omarchy)
 bind(mainMod .. " + E",              "File manager",        exec(programs.fileManager))
 bind(mainMod .. " + SHIFT + W",      "Omawrite (Markdown writer)", exec("omawrite"))
 bind(mainMod .. " + SHIFT + C",      "Close window",        hl.dsp.window.close()) -- killactive
@@ -76,6 +77,25 @@ bind(mainMod .. " + K",         "Focus previous window", hl.dsp.layout("cyclepre
 bind(mainMod .. " + SHIFT + J", "Swap with next window", hl.dsp.layout("swapnext"))
 bind(mainMod .. " + SHIFT + K", "Swap with previous window", hl.dsp.layout("swapprev"))
 bind(mainMod .. " + O",         "Cycle master orientation", hl.dsp.layout("orientationcycle left top"))
+
+-- Pop a window out: float it at 1300x900, centered, pinned above everything on every
+-- workspace (e.g. a video). Again to put it back. (Omarchy's Super+O; Super+O is taken here)
+bind(mainMod .. " + ALT + O", "Pop window out / back in", function()
+    local w = hl.get_active_window()
+    if not w then return end
+    local win = "address:" .. w.address
+    -- explicit set/unset: chained toggles in one callback don't all apply
+    if w.pinned then
+        hl.dispatch(hl.dsp.window.pin({ window = win, action = "unset" }))
+        hl.dispatch(hl.dsp.window.float({ window = win, action = "unset" }))
+    else
+        hl.dispatch(hl.dsp.window.float({ window = win, action = "set" }))
+        hl.dispatch(hl.dsp.window.resize({ window = win, x = 1300, y = 900 }))
+        hl.dispatch(hl.dsp.window.center({ window = win }))
+        hl.dispatch(hl.dsp.window.pin({ window = win, action = "set" }))
+        hl.dispatch(hl.dsp.window.alter_zorder({ window = win, mode = "top" }))
+    end
+end)
 bind(mainMod .. " + Return",    "Swap with master",      hl.dsp.layout("swapwithmaster"))
 bind(mainMod .. " + H", "Shrink master area", hl.dsp.layout("mfact -0.02"), { repeating = true })
 bind(mainMod .. " + L", "Grow master area",   hl.dsp.layout("mfact +0.02"), { repeating = true })
