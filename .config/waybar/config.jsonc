@@ -13,9 +13,9 @@
         "group/tray-expander",
         "bluetooth",
         "network",
-        "group/brightness",
-        "group/mic",
-        "group/audio",
+        "custom/brightness",
+        "pulseaudio#mic",
+        "pulseaudio",
         "cpu",
         "power-profiles-daemon",
         "battery"
@@ -155,24 +155,6 @@
         "on-scroll-down": "playerctl next"
     },
 
-    // Brightness: hover the sun icon to slide out a slider (drag/click it);
-    // scrolling the icon and the keys give finer steps at the dim end (see below)
-    "group/brightness": {
-        "orientation": "inherit",
-        "drawer": {
-            "transition-duration": 300,
-            "children-class": "brightness-drawer",
-            "transition-left-to-right": false
-        },
-        "modules": ["custom/brightness", "backlight/slider"]
-    },
-    "backlight/slider": {
-        "device": "amdgpu_bl2",
-        "min": 1,
-        "max": 100,
-        "orientation": "horizontal"
-    },
-
     // Screen brightness: scroll to change (brightnessctl curve, swayosd pop-up; see hypr/scripts/brightness.sh)
     "custom/brightness": {
         "exec": "~/.config/hypr/scripts/brightness.sh status",
@@ -181,29 +163,6 @@
         "signal": 9,
         "on-scroll-up": "~/.config/hypr/scripts/brightness.sh up",
         "on-scroll-down": "~/.config/hypr/scripts/brightness.sh down"
-    },
-
-    // Audio and mic: hover the icon to slide out a volume slider (like brightness)
-    "group/audio": {
-        "orientation": "inherit",
-        "drawer": { "transition-duration": 300, "children-class": "audio-drawer", "transition-left-to-right": false },
-        "modules": ["pulseaudio", "pulseaudio/slider"]
-    },
-    "pulseaudio/slider": {
-        "min": 0,
-        "max": 100,
-        "orientation": "horizontal"
-    },
-    "group/mic": {
-        "orientation": "inherit",
-        "drawer": { "transition-duration": 300, "children-class": "mic-drawer", "transition-left-to-right": false },
-        "modules": ["pulseaudio#mic", "pulseaudio/slider#mic"]
-    },
-    "pulseaudio/slider#mic": {
-        "min": 0,
-        "max": 100,
-        "orientation": "horizontal",
-        "target": "source"
     },
 
     // Microphone: click to mute, scroll for input volume

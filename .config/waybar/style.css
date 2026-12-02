@@ -1,5 +1,7 @@
-/* Ported from Omarchy's Waybar style (v3.8.4): https://github.com/omacom/omarchy, MIT.
-   Colors: Omarchy's Catppuccin theme (Mocha text on a darker base). */
+/* Look ported from Omarchy (https://github.com/omacom/omarchy, MIT): the v3.8.4 Waybar
+   style, with sizes matched to the current Omarchy shell bar (shell/Commons/Style.qml):
+   26px bar, 12px text, 8px edges, 13px icon glyphs centered in 27px slots,
+   20px workspace buttons, 21px status-icon slots. Colors: Catppuccin. */
 
 @define-color foreground #cdd6f4;
 @define-color background #181824;
@@ -17,6 +19,11 @@
   font-size: 12px;
 }
 
+tooltip {
+  padding: 2px;
+}
+
+/* 8px from the screen edges */
 .modules-left {
   margin-left: 8px;
 }
@@ -25,64 +32,62 @@
   margin-right: 8px;
 }
 
+/* Icons: 13px glyph, centered in a 27px slot, no extra margins, so gaps are even */
+#custom-launcher,
+#custom-expand-icon,
+#bluetooth,
+#network,
+#custom-brightness,
+#pulseaudio,
+#cpu,
+#power-profiles-daemon,
+#battery {
+  min-width: 27px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
+}
+
+/* Battery shows "NN% icon" when plugged in: keep it from touching the edge */
+#battery {
+  padding: 0 2px;
+}
+
+/* Tray apps (inside the drawer) */
+#tray {
+  margin: 0 4px;
+}
+
+/* Workspaces: 20px buttons, 1px apart */
 #workspaces button {
   all: initial;
-  padding: 0 6px;
-  margin: 0 1.5px;
-  min-width: 9px;
+  min-width: 20px;
+  margin: 0 0.5px;
+  padding: 0;
+}
+
+#workspaces button label {
+  font-size: 12px;
 }
 
 #workspaces button.empty {
   opacity: 0.5;
 }
 
-#cpu,
-#battery,
-#pulseaudio,
-#custom-brightness,
-#power-profiles-daemon,
-#custom-launcher {
-  min-width: 12px;
-  margin: 0 7.5px;
-}
-
-#custom-launcher {
-  font-size: 14px;
-}
-
-#tray {
-  margin-right: 16px;
-}
-
-#bluetooth {
-  margin-right: 17px;
-}
-
-#network {
-  margin-right: 13px;
-}
-
-#custom-expand-icon {
-  margin-right: 18px;
-}
-
-tooltip {
-  padding: 2px;
-}
-
+/* Clock: text size, centered as one block */
 #clock {
-  margin-left: 8.75px;
+  margin: 0 6px;
 }
 
-/* Status icons (recording, night light, do not disturb): only shown while on */
+/* Status icons (recording, night light, do not disturb): 21px slot, 13px glyph,
+   only shown while on */
 #custom-recording,
 #custom-nightlight,
 #custom-dnd {
-  min-width: 12px;
-  margin-left: 5px;
-  margin-right: 0;
-  font-size: 10px;
-  padding-bottom: 1px;
+  min-width: 21px;
+  margin: 0;
+  padding: 0;
+  font-size: 13px;
 }
 
 #custom-recording.on {
@@ -94,67 +99,24 @@ tooltip {
   color: @yellow;
 }
 
-#battery.warning {
-  color: @yellow;
-}
-
-#battery.critical {
-  color: @red;
-}
-
 /* Now playing, next to the clock */
 #mpris {
-  margin-left: 12px;
+  margin-left: 8px;
 }
 
 #mpris.paused {
   opacity: 0.6;
 }
 
-/* Microphone sits next to the speaker icon; dimmed while muted */
+/* Microphone: dimmed while muted */
 #pulseaudio.mic.source-muted {
   opacity: 0.5;
 }
 
-/* Sliders that slide out on hover: brightness, volume, mic
-   (group/brightness, group/audio, group/mic in config.jsonc) */
-#backlight-slider,
-#pulseaudio-slider {
-  margin: 0 6px 0 4px;
-  padding: 0;
-  min-height: 0;
+#battery.warning {
+  color: @yellow;
 }
 
-#backlight-slider contents,
-#pulseaudio-slider contents {
-  margin: 0;
-  padding: 0;
-  min-height: 0;
-}
-
-#backlight-slider slider,
-#pulseaudio-slider slider {
-  min-height: 10px;
-  min-width: 10px;
-  margin: -2px 0;
-  border-radius: 5px;
-  background-color: @foreground;
-  background-image: none;
-  border: none;
-  box-shadow: none;
-}
-
-#backlight-slider trough,
-#pulseaudio-slider trough {
-  min-height: 6px;
-  min-width: 90px;
-  border-radius: 3px;
-  background-color: #313244;
-}
-
-#backlight-slider highlight,
-#pulseaudio-slider highlight {
-  min-width: 6px;
-  border-radius: 3px;
-  background-color: @foreground;
+#battery.critical {
+  color: @red;
 }
