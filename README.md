@@ -192,7 +192,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+,` / `Super+Alt+,` / `Super+Shift+,` | Notification: run its action / dismiss latest / dismiss all |
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
-| `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it, Shift+Enter copies) |
+| `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it into the focused window, Shift+Enter shows more actions such as copy) |
 | `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
 | `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
 
