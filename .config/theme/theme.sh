@@ -52,7 +52,9 @@ fetch_walls() { # fetch_walls <theme>: download its wallpapers once (needs netwo
 }
 
 show_wall() { # show_wall <file> <theme>
-  awww img "$1" --transition-type grow --transition-pos top-right --transition-duration 1.2 >/dev/null 2>&1 || return 1
+  # same transition as waypaper uses (~/.config/waypaper/config.ini)
+  awww img "$1" --transition-type any --transition-step 63 --transition-angle 0 \
+    --transition-duration 2 --transition-fps 60 --filter Lanczos3 >/dev/null 2>&1 || return 1
   mkdir -p "$walls_state"
   echo "$1" >"$walls_state/$2"
 }

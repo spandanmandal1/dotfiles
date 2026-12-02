@@ -15,8 +15,8 @@ end
 
 hl.config({
     general = {
-        -- Window style from Omarchy: tight gaps, square corners, gradient border,
-        -- thin crisp shadow, darker frosted blur
+        -- Window style from Omarchy: tight gaps, gradient border, thin crisp shadow,
+        -- darker frosted blur (corners kept rounded)
         gaps_in     = 5,
         gaps_out    = 10,
         border_size = 2,
@@ -36,7 +36,7 @@ hl.config({
     },
 
     decoration = {
-        rounding = 0,
+        rounding = 4,
 
         active_opacity   = 1.0,
         inactive_opacity = 0.95,
