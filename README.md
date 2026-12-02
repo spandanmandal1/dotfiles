@@ -178,9 +178,9 @@ Notes aren't in this repo (they're data, not config); Syncthing (pacman, user se
 | Folder | Laptop path | Laptop side | Phone side |
 |---|---|---|---|
 | Obsidian Vault | `~/Documents/Obsidian/understanding` | send & receive, 30-day staggered versioning | send & receive (edit on the phone too) |
-| Timelines | `~/.config/timelines/timelines` | send only | receive only + versioning |
+| Timelines (folder ID `timelines-backup`) | `~/.config/timelines/timelines` | send only | receive only + versioning |
 
-"Send only" means nothing on the phone can change or delete the laptop's copy; versioning keeps old versions of changed or deleted files (in each folder's `.stversions/`). Check it's working: http://localhost:8384 shows each folder "Up to Date" and the phone "Connected". New machine: install syncthing, `systemctl --user enable --now syncthing`, pair the phone, and add the same folders.
+"Send only" means nothing on the phone can change or delete the laptop's copy; versioning keeps old versions of changed or deleted files (in each folder's `.stversions/`). Check it's working: http://localhost:8384 shows each folder "Up to Date" and the phone "Connected". New machine: install syncthing, `systemctl --user enable --now syncthing`, pair the phone, and create the same folders on the laptop first, then share them (the phone auto-accepts shared folders).
 
 ## Firewall
 
