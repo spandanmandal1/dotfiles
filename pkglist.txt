@@ -33,6 +33,7 @@ gnome-calendar
 gnome-keyring
 grub
 hyprland
+hyprpicker
 hyprshot
 hyprsunset
 java-environment-common

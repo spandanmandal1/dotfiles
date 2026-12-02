@@ -9,6 +9,7 @@ google-chrome
 instaloader
 librewolf-bin
 oh-my-posh
+omawrite
 opencode-beta
 paru
 pom
