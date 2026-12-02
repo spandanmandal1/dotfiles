@@ -90,8 +90,9 @@ How it works (modeled on [Omarchy](https://github.com/omacom/omarchy), MIT; the 
 | hyprlock | `source =` in `hyprlock.conf` | next lock |
 | btop | `~/.config/btop/themes/theme.theme` (`color_theme = "theme"`) | next start |
 | Omawrite | `~/.local/state/omarchy/current/theme/colors.toml` | live |
+| ranger code previews (pygmentize) | `PYGMENTIZE_STYLE=theme`; the `pygmentize` wrapper in `home.nix` reads `current/pygments-style` (Catppuccin/Gruvbox/Nord exact, else Catppuccin Mocha or Latte by dark/light) | next preview (after the next login, once: the old value is still in the session) |
 
-Not themed: GTK apps, Firefox, vim, ranger's code previews (`PYGMENTIZE_STYLE=catppuccin-mocha`), and the wallpaper (change it with Style → Wallpaper). Light themes (catppuccin-latte, flexoki-light, white…) work, but GTK apps stay dark. Waybar, swaync and swayosd are "recursive" folders in `home.nix` (real folders with each file linked) so the generated file can sit next to the Nix-managed ones.
+Not themed: GTK apps, Firefox, vim, and the wallpaper (change it with Style → Wallpaper). Light themes (catppuccin-latte, flexoki-light, white…) work, but GTK apps stay dark. Waybar, swaync and swayosd are "recursive" folders in `home.nix` (real folders with each file linked) so the generated file can sit next to the Nix-managed ones.
 
 Add a theme: copy a `themes/<name>/` folder and change the colors. Theme another app: add a template, then point the app at `~/.local/state/theme/current/<file>`.
 

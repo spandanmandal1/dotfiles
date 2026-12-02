@@ -93,7 +93,7 @@ trough {
 }
 
 progressbar {
-  background-color: rgba(255, 255, 255, .1);
+  background-color: alpha(@fg, .1);   /* theme text color, so it shows on light themes too */
 }
 
 /* Notifications expanded-group */

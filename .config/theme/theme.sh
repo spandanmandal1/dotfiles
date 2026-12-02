@@ -57,7 +57,19 @@ render() { # render <theme>: write all files for <theme> into a new folder, then
     sed -f "$sedfile" "$tpl" >"$new/$(basename "${tpl%.tpl}")"
   done
   rm "$sedfile"
-  install -m 644 "$file" "$new/colors.toml"   # install, not cp: the store copy is read-only
+  install -m 644 "$file" "$new/colors.toml"
+  # Code-preview style for pygmentize (ranger): an exact match where Pygments has one,
+  # otherwise Catppuccin Mocha for dark themes and Latte for light ones
+  local mode pyg
+  mode=$(sed -nE 's/^mode[[:space:]]*=[[:space:]]*"([a-z]+)".*/\1/p' "$file")
+  case $name in
+    catppuccin) pyg=catppuccin-mocha ;;
+    catppuccin-latte) pyg=catppuccin-latte ;;
+    gruvbox) pyg=gruvbox-dark ;;
+    nord) pyg=nord ;;
+    *) [[ $mode == light ]] && pyg=catppuccin-latte || pyg=catppuccin-mocha ;;
+  esac
+  echo "$pyg" >"$new/pygments-style"   # install, not cp: the store copy is read-only
   echo "$name" >"$new/name"
 
   # Move each file into current/ (one rename per file, same filesystem). Replacing the

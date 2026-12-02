@@ -140,8 +140,13 @@ in
 
     # pygmentize with Catppuccin styles, for ranger's code previews.
     # Wrapped so only `pygmentize` lands on PATH (not a second python3).
+    # `style=theme` (PYGMENTIZE_STYLE below) becomes the current theme's style,
+    # written by the theme switcher to ~/.local/state/theme/current/pygments-style.
     (pkgs.writeShellScriptBin "pygmentize" ''
-      exec ${pkgs.python3.withPackages (ps: [ ps.pygments ps.catppuccin ])}/bin/pygmentize "$@"
+      style=$(cat "$HOME/.local/state/theme/current/pygments-style" 2>/dev/null || echo catppuccin-mocha)
+      args=()
+      for a in "$@"; do args+=("''${a//style=theme/style=$style}"); done
+      exec ${pkgs.python3.withPackages (ps: [ ps.pygments ps.catppuccin ])}/bin/pygmentize "''${args[@]}"
     '')
   ];
 
@@ -153,9 +158,9 @@ in
     EDITOR = "vim";
     TERMINAL = "alacritty";
     BROWSER = "firefox";
-    # ranger previews code with pygmentize; its default "autumn" is a light theme (dark blue is unreadable here).
-    # catppuccin-mocha matches the Alacritty palette; the style comes from the pygmentize package above.
-    PYGMENTIZE_STYLE = "catppuccin-mocha";
+    # ranger previews code with pygmentize (`-O style=$PYGMENTIZE_STYLE`). "theme" makes the
+    # pygmentize wrapper above use the current theme's style (dark or light), not "autumn".
+    PYGMENTIZE_STYLE = "theme";
   };
 
   ##################################################
