@@ -47,9 +47,11 @@ toggle() {
 }
 
 style() {
-  case $(pick "Style" "󰏘  Theme" "󰸉  Wallpaper") in
+  case $(pick "Style" "󰏘  Theme" "󰸉  Next wallpaper (this theme)" "󰸉  Pick any wallpaper (waypaper)" "󰑓  Wallpaper follows theme: on/off") in
     *Theme)     "$HOME/.config/theme/theme.sh" ;;
-    *Wallpaper) waypaper ;;
+    *Next*)     "$HOME/.config/theme/theme.sh" wallpaper next ;;
+    *waypaper*) waypaper ;;
+    *follows*)  "$HOME/.config/theme/theme.sh" wallpaper follow toggle ;;
     *) back ;;
   esac
 }

@@ -256,5 +256,8 @@ bind(mainMod .. " + CTRL + ALT + A", "Performance mode on/off (blur, shadows, an
 bind("ALT + SHIFT + L", "Copy the browser page's URL", exec(scripts .. "browser-url.sh copy"))
 bind("ALT + SHIFT + D", "Download the video on the browser page (yt-dlp)", exec(scripts .. "browser-url.sh download"))
 
+-- Next wallpaper of the current theme (Omarchy's Super+Ctrl+W)
+bind(mainMod .. " + CTRL + W", "Next wallpaper (this theme)", exec("~/.config/theme/theme.sh wallpaper next"))
+
 -- Night light on/off (hyprsunset at 3000K)
 bind(mainMod .. " + F5", "Toggle night light", exec(scripts .. "nightlight.sh"))

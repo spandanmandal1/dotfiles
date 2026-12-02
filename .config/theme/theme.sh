@@ -8,6 +8,8 @@
 #   theme.sh list            list themes
 #   theme.sh current         print the current theme
 #   theme.sh set <name> --no-reload   only write the files (used by home.nix on a new machine)
+#   theme.sh wallpaper next          next wallpaper of the current theme (Super+Ctrl+W)
+#   theme.sh wallpaper follow on|off  whether switching themes also switches the wallpaper
 #
 # Writes every app's colors to ~/.local/state/theme/current/ (outside the read-only
 # Nix store), then reloads what's running. Templates use {{ key }} for "#rrggbb" and
@@ -20,6 +22,60 @@ state="$HOME/.local/state/theme"
 current="$state/current"
 
 list() { for d in "$dir"/themes/*/; do basename "$d"; done; }
+
+# --- Wallpapers (Omarchy: each theme has its own) -------------------------------------
+# Downloaded the first time you switch to a theme, from Omarchy's backgrounds repo (MIT),
+# pinned to a commit, into ~/.local/share/theme/backgrounds/<theme>/ (not the dotfiles repo).
+# Drop your own images in a theme's folder to add them to its rotation.
+walls_repo=omacom/omarchy-themes-backgrounds
+walls_ref=9296ce85bd77913e15ec20176d72e6d57d698295
+walls_root="$HOME/.local/share/theme/backgrounds"
+walls_state="$state/wallpaper"          # last wallpaper picked per theme
+fixed_flag="$state/wallpaper-fixed"     # present = switching themes keeps the wallpaper
+
+walls() { # walls <theme>: list that theme's images
+  find -L "$walls_root/$1" -maxdepth 1 -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) 2>/dev/null | sort
+}
+
+fetch_walls() { # fetch_walls <theme>: download its wallpapers once (needs network)
+  [[ -n $(walls "$1") ]] && return 0
+  local urls u
+  urls=$(curl -fsSL --max-time 20 "https://api.github.com/repos/$walls_repo/contents/$1?ref=$walls_ref" 2>/dev/null |
+    jq -r '.[]? | select(.type == "file") | select(.name | test("\\.(png|jpe?g|webp)$"; "i")) | .download_url') || return 1
+  [[ -n $urls ]] || return 1
+  mkdir -p "$walls_root/$1"
+  notify-send -a Theme "Downloading $1 wallpapers…" 2>/dev/null || true
+  while read -r u; do
+    curl -fsSL --max-time 60 -o "$walls_root/$1/${u##*/}" "$u" || rm -f "$walls_root/$1/${u##*/}"
+  done <<<"$urls"
+  [[ -n $(walls "$1") ]]
+}
+
+show_wall() { # show_wall <file> <theme>
+  awww img "$1" --transition-type grow --transition-pos top-right --transition-duration 1.2 >/dev/null 2>&1 || return 1
+  mkdir -p "$walls_state"
+  echo "$1" >"$walls_state/$2"
+}
+
+theme_wall() { # theme_wall <theme>: show its remembered (or first) wallpaper
+  fetch_walls "$1" || return 0                      # offline / theme has none: keep the current one
+  local last
+  last=$(cat "$walls_state/$1" 2>/dev/null || true)   # none yet the first time
+  [[ -f $last ]] || last=$(walls "$1" | head -1)
+  show_wall "$last" "$1"
+}
+
+next_wall() {
+  local name all cur n i
+  name=$(now)
+  fetch_walls "$name" || { notify-send -a Theme "No wallpapers for $name" 2>/dev/null; return 1; }
+  mapfile -t all < <(walls "$name")
+  cur=$(cat "$walls_state/$name" 2>/dev/null || true)
+  n=${#all[@]}
+  for i in "${!all[@]}"; do [[ ${all[$i]} == "$cur" ]] && break; done
+  [[ ${all[$i]:-} == "$cur" ]] && i=$(((i + 1) % n)) || i=0
+  show_wall "${all[$i]}" "$name"
+}
 now() { cat "$current/name" 2>/dev/null || echo none; }
 
 # darken "#rrggbb" by mixing with black: mix_black <hex> <percent-of-original>
@@ -99,6 +155,8 @@ reload() {
     setsid swayosd-server >/dev/null 2>&1 </dev/null &
   fi
   hyprctl reload >/dev/null 2>&1 || true                   # window borders
+  # wallpaper follows the theme unless turned off (Super+Space -> Style)
+  [[ -e $fixed_flag ]] || theme_wall "$1" &
   # Alacritty and Omawrite pick up the change by themselves
   notify-send -a Theme "Theme: $1" 2>/dev/null || true
 }
@@ -117,6 +175,18 @@ case ${1:-pick} in
   pick)    pick ;;
   set)     set_theme "${2:?usage: theme.sh set <name>}" "${3:-}" ;;
   list)    list ;;
+  wallpaper)
+    case ${2:-next} in
+      next) next_wall ;;
+      follow)
+        case ${3:-toggle} in
+          on) rm -f "$fixed_flag" ;;
+          off) mkdir -p "$state"; touch "$fixed_flag" ;;
+          *) [[ -e $fixed_flag ]] && rm -f "$fixed_flag" || { mkdir -p "$state"; touch "$fixed_flag"; } ;;
+        esac
+        [[ -e $fixed_flag ]] && notify-send -a Theme "Wallpaper stays when you switch themes" ||
+          notify-send -a Theme "Wallpaper follows the theme" ;;
+    esac ;;
   current) now ;;
-  *)       echo "usage: theme.sh [pick | set <name> [--no-reload] | list | current]" >&2; exit 1 ;;
+  *)       echo "usage: theme.sh [pick | set <name> [--no-reload] | list | current | wallpaper next | wallpaper follow on|off]" >&2; exit 1 ;;
 esac

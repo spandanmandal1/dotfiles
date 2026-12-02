@@ -109,7 +109,9 @@ How it works (modeled on [Omarchy](https://github.com/omacom/omarchy), MIT; the 
 | Omawrite | `~/.local/state/omarchy/current/theme/colors.toml` | live |
 | ranger code previews (pygmentize) | `PYGMENTIZE_STYLE=theme`; the `pygmentize` wrapper in `home.nix` reads `current/pygments-style` (Catppuccin/Gruvbox/Nord exact, else Catppuccin Mocha or Latte by dark/light) | next preview (after the next login, once: the old value is still in the session) |
 
-Not themed: GTK apps, Firefox, vim, and the wallpaper (change it with Style → Wallpaper). Light themes (catppuccin-latte, flexoki-light, white…) work, but GTK apps stay dark. Waybar, swaync and swayosd are "recursive" folders in `home.nix` (real folders with each file linked) so the generated file can sit next to the Nix-managed ones.
+Not themed: GTK apps, Firefox and vim.
+
+**Wallpapers follow the theme** (as in Omarchy). The first time you switch to a theme, its wallpapers are downloaded from [omarchy-themes-backgrounds](https://github.com/omacom/omarchy-themes-backgrounds) (MIT, pinned commit) into `~/.local/share/theme/backgrounds/<theme>/` (not this repo, 1–11 MB per theme); switching shows the one you last picked for that theme. `Super+Ctrl+W` (or Style → Next wallpaper) goes to the next one; drop your own images into a theme's folder to add them. Style → *Wallpaper follows theme: on/off* keeps your current wallpaper across theme switches; Style → *Pick any wallpaper* opens waypaper for `~/Pictures/wallpapers`. Offline, the wallpaper just stays as it is. Light themes (catppuccin-latte, flexoki-light, white…) work, but GTK apps stay dark. Waybar, swaync and swayosd are "recursive" folders in `home.nix` (real folders with each file linked) so the generated file can sit next to the Nix-managed ones.
 
 Add a theme: copy a `themes/<name>/` folder and change the colors. Theme another app: add a template, then point the app at `~/.local/state/theme/current/<file>`.
 
