@@ -8,6 +8,7 @@ exif
 google-chrome
 instaloader
 librewolf-bin
+localsend-bin
 oh-my-posh
 omawrite
 opencode-beta
