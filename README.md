@@ -171,6 +171,19 @@ systemctl --user list-timers nix-gc
 journalctl --user -u nix-gc
 ```
 
+## Notes backup (Syncthing)
+
+Notes aren't in this repo (they're data, not config); Syncthing (pacman, user service) copies them to the phone (NothingPhone). Set up in Syncthing itself (`~/.local/state/syncthing`, or the web UI at http://localhost:8384), not in `home.nix`:
+
+| Folder | Laptop path | Laptop side | Phone side |
+|---|---|---|---|
+| Obsidian Vault | `~/Documents/Obsidian/understanding` | send & receive, 30-day staggered versioning | send & receive (edit on the phone too) |
+| Notes: mindBase | `~/Documents/mindBase` (`.stignore`: skips `.smart-env`, the rebuildable Smart Connections index) | send only | receive only + versioning |
+| Notes: yama | `~/Documents/yama` | send only | receive only + versioning |
+| Timelines | `~/.config/timelines/timelines` | send only | receive only + versioning |
+
+"Send only" means nothing on the phone can change or delete the laptop's copy; versioning keeps old versions of changed or deleted files (in each folder's `.stversions/`). Check it's working: http://localhost:8384 shows each folder "Up to Date" and the phone "Connected". New machine: install syncthing, `systemctl --user enable --now syncthing`, pair the phone, and add the same folders.
+
 ## Firewall
 
 `firewall.sh` sets up ufw like Omarchy's firewall: everything incoming is blocked, everything outgoing allowed, and only these are open: LocalSend (53317), Syncthing (22000, 21027/udp) and mDNS (5353/udp, printers and devices). It's system-wide, so it's a script you run rather than part of `home.nix`:
