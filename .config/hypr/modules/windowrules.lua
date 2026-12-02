@@ -40,14 +40,16 @@ hl.window_rule({
 })
 
 -- Terminal tools opened from the bar (nmtui, bluetui, btop: class tui-float) open
--- floating and centered at a fixed size, so the tiled layout never resizes them
--- after they start (nmtui doesn't redraw properly after a resize).
+-- floating and centered, big enough for nmtui's dialogs (about 86x22 at font size 16).
+-- The bar starts the tool a moment after the window opens (waybar/scripts/tui.sh):
+-- nmtui lays out for the size it sees at startup and draws garbled if it starts
+-- before Hyprland has given the window this size.
 hl.window_rule({
     name  = "tui-float",
     match = { class = "tui-float" },
 
     float  = true,
-    size   = "1000 640",
+    size   = "1200 720",
     center = true,
 })
 

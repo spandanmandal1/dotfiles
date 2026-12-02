@@ -101,7 +101,7 @@
         "format-connected": "󰂱",
         "format-no-controller": "",
         "tooltip-format": "Devices connected: {num_connections}",
-        "on-click": "alacritty --class tui-float -e bluetui", // click: devices
+        "on-click": "~/.config/waybar/scripts/tui.sh bluetui", // click: devices
         "on-click-right": "bluetoothctl show | grep -q 'Powered: yes' && bluetoothctl power off || bluetoothctl power on" // right-click: radio on/off
     },
 
@@ -116,7 +116,7 @@
         "tooltip-format-ethernet": "{ifname} {ipaddr}/{cidr}",
         "tooltip-format-disconnected": "Disconnected",
         "interval": 3,
-        "on-click": "alacritty --class tui-float -e nmtui" // click: Wi-Fi / connections
+        "on-click": "~/.config/waybar/scripts/tui.sh nmtui" // click: Wi-Fi / connections
     },
 
     "pulseaudio": {
@@ -138,7 +138,7 @@
         "interval": 5,
         "format": "󰍛",
         "tooltip-format": "CPU {usage}%",
-        "on-click": "alacritty --class tui-float -e btop"
+        "on-click": "~/.config/waybar/scripts/tui.sh btop"
     },
 
     "battery": {
