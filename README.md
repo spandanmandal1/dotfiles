@@ -188,7 +188,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+F5` | Night light on/off (hyprsunset 3000K) |
 | `Super+Shift+W` | Omawrite (Markdown writer) |
 
-Bar: hover the clock for a calendar, right-click it for the date; scroll the workspaces to switch; right-click audio to mute; click network for `nmtui`, bluetooth for `bluetui` (right-click: radio on/off); right-click battery for time left. Red/yellow icons appear only while recording, night light or do-not-disturb is on; click one to turn it off.
+Bar: Omarchy's classic Waybar look (thin, full width, icons only; ported from Omarchy v3.8.4, its last Waybar release). Left: Arch icon (click: apps, right-click: terminal) and workspaces (scroll to switch). Center: clock (hover: calendar, click: date) and status icons, which appear only while recording, night light or do-not-disturb is on (click one to turn it off). Right: tray apps behind the arrow (hover to open), bluetooth (click: `bluetui`, right-click: radio on/off), network (click: `nmtui`), audio (click: pavucontrol, right-click: mute, scroll: volume), CPU (click: btop), battery (hover: time left, click: percentage).
 
 Omawrite comes from the AUR (`paru -S omawrite`), hyprpicker from pacman. Omawrite reads Omarchy's theme file if it exists, so `home.nix` writes a Catppuccin one to `~/.local/state/omarchy/current/theme/colors.toml`.
 
