@@ -192,6 +192,9 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+,` / `Super+Alt+,` / `Super+Shift+,` | Notification: run its action / dismiss latest / dismiss all |
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
+| `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it, Shift+Enter copies) |
+| `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
+| `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
 
 Idle (`hypr/hypridle.conf`, hypridle started in autostart): lock after 5 minutes, screen off 30 s later, and lock before suspend. Key repeat is 40/s after 250 ms (`input.lua`), as in Omarchy. hyprlock, hypridle and satty come from pacman; hyprlock and hypridle still use the classic `.conf` format, not Lua.
 

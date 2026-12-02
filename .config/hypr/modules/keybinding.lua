@@ -44,6 +44,17 @@ bind(mainMod .. " + F1",             "Show keybindings",    exec(scripts .. "key
 bind(mainMod .. " + N",              "Notification center", exec("swaync-client -t"))
 bind(mainMod .. " + CTRL + L",       "Lock screen",         exec("pidof hyprlock || hyprlock")) -- (Omarchy)
 bind(mainMod .. " + ESCAPE",         "Power menu",          exec(scripts .. "powermenu.sh"))          -- (Omarchy)
+bind(mainMod .. " + CTRL + E",       "Emoji picker",        exec([[rofi -modi emoji -show emoji -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi"]])) -- (Omarchy)
+bind(mainMod .. " + CTRL + S",       "Share (LocalSend)",   exec(scripts .. "share.sh"))              -- (Omarchy)
+
+-- Screen zoom around the cursor, e.g. for presentations (Omarchy)
+bind(mainMod .. " + CTRL + Z", "Zoom in", function()
+    local zoom = hl.get_config("cursor.zoom_factor") or 1
+    hl.config({ cursor = { zoom_factor = zoom + 1 } })
+end, { repeating = true })
+bind(mainMod .. " + CTRL + ALT + Z", "Reset zoom", function()
+    hl.config({ cursor = { zoom_factor = 1 } })
+end)
 
 -- Notifications (Omarchy); xkb names the comma key "comma"
 bind(mainMod .. " + comma",               "Notification: open / run its action", exec("swaync-client -a 0"))

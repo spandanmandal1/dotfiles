@@ -78,7 +78,9 @@ in
     fastfetch
     fzf
     jq
-    rofi
+    (rofi.override { plugins = [ rofi-emoji ]; })   # launcher; emoji picker plugin (Super+Ctrl+E)
+    wtype             # types the picked emoji into the focused window
+    zenity            # file picker for the share menu (Super+Ctrl+S)
     waybar
     swaynotificationcenter
     newsboat
