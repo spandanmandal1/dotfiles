@@ -231,9 +231,14 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
 | `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, keybindings, system. Esc in a submenu goes back |
 | `Super+Alt+O` | Pop the window out: float 1300x900, centered, pinned on every workspace (e.g. a video); again to put it back |
+| `Super+Ctrl+R` / `Super+Ctrl+Alt+R` | Reminder: type `25 tea`, `1h30m call` or `17:45 leave` / list and cancel (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |
+| `Super+Ctrl+Alt+T` / `Super+Ctrl+Alt+B` | Notice: date and time / battery, time left, power profile (`hypr/scripts/notices.sh`) |
+| `Super+Ctrl+Alt+A` | Performance mode: blur, shadows and animations off/on (`hypr/modules/performance.lua`; kept across reloads via `~/.local/state/hypr/performance-mode`) |
 | `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it into the focused window, Shift+Enter shows more actions such as copy) |
 | `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
 | `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
+
+Low battery: a user timer (`battery-warn` in `home.nix`, `hypr/scripts/battery-warn.sh`) notifies at 10% and again at 5% while discharging. Logs: `journalctl --user -u battery-warn`.
 
 Idle (`hypr/hypridle.conf`, hypridle started in autostart): lock after 5 minutes, screen off 30 s later, and lock before suspend. Key repeat is 40/s after 250 ms (`input.lua`), as in Omarchy. hyprlock, hypridle and satty come from pacman; hyprlock and hypridle still use the classic `.conf` format, not Lua.
 
