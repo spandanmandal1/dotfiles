@@ -14,8 +14,8 @@
         "bluetooth",
         "network",
         "group/brightness",
-        "pulseaudio#mic",
-        "pulseaudio",
+        "group/mic",
+        "group/audio",
         "cpu",
         "power-profiles-daemon",
         "battery"
@@ -183,13 +183,36 @@
         "on-scroll-down": "~/.config/hypr/scripts/brightness.sh down"
     },
 
+    // Audio and mic: hover the icon to slide out a volume slider (like brightness)
+    "group/audio": {
+        "orientation": "inherit",
+        "drawer": { "transition-duration": 300, "children-class": "audio-drawer", "transition-left-to-right": false },
+        "modules": ["pulseaudio", "pulseaudio/slider"]
+    },
+    "pulseaudio/slider": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal"
+    },
+    "group/mic": {
+        "orientation": "inherit",
+        "drawer": { "transition-duration": 300, "children-class": "mic-drawer", "transition-left-to-right": false },
+        "modules": ["pulseaudio#mic", "pulseaudio/slider#mic"]
+    },
+    "pulseaudio/slider#mic": {
+        "min": 0,
+        "max": 100,
+        "orientation": "horizontal",
+        "target": "source"
+    },
+
     // Microphone: click to mute, scroll for input volume
     "pulseaudio#mic": {
         "format": "{format_source}",
         "format-source": "",
         "format-source-muted": "",
         "tooltip-format": "Microphone {source_volume}%",
-        "on-click": "swayosd-client --input-volume mute-toggle",
+        "on-click": "~/.config/hypr/scripts/mic-mute.sh",
         "on-scroll-up": "swayosd-client --input-volume +5",
         "on-scroll-down": "swayosd-client --input-volume -5"
     },

@@ -182,7 +182,7 @@ local osd = "swayosd-client "
 bind("XF86AudioRaiseVolume",  "Volume up",       exec(osd .. "--output-volume +5"),          { locked = true, repeating = true })
 bind("XF86AudioLowerVolume",  "Volume down",     exec(osd .. "--output-volume -5"),          { locked = true, repeating = true })
 bind("XF86AudioMute",         "Mute",            exec(osd .. "--output-volume mute-toggle"), { locked = true })
-bind("XF86AudioMicMute",      "Mute microphone", exec(osd .. "--input-volume mute-toggle"),  { locked = true })
+bind("XF86AudioMicMute",      "Mute microphone", exec(scripts .. "mic-mute.sh"),  { locked = true })
 bind("XF86MonBrightnessUp",   "Brightness up",   exec(scripts .. "brightness.sh up"),             { locked = true, repeating = true })
 bind("XF86MonBrightnessDown", "Brightness down", exec(scripts .. "brightness.sh down"),             { locked = true, repeating = true })
 
