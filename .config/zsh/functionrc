@@ -1,0 +1,37 @@
+# Shell helpers, adapted from Omarchy's shell functions (https://github.com/omacom/omarchy, MIT)
+
+# 📦 Compression
+# compress <file|dir>  ->  <name>.tar.gz next to it
+compress() { tar -czf "${1%/}.tar.gz" "${1%/}"; }
+# decompress <file.tar.gz>  ->  extracts here
+decompress() { tar -xzf "$@"; }
+
+# 🌳 Git worktrees: work on another branch in its own folder, next to the repo
+# ga <branch>: new branch + worktree in ../<repo>--<branch>, and cd into it
+ga() {
+  if [[ -z $1 ]]; then
+    echo "Usage: ga <branch name>"
+    return 1
+  fi
+  local branch="$1" base="${PWD##*/}"
+  local wt_path="../${base}--${branch//\//-}"
+  git worktree add -b "$branch" "$wt_path" || return 1
+  cd "$wt_path" || return 1
+}
+
+# gd: from inside a worktree made by ga, remove it and its branch (asks first)
+gd() {
+  local cwd="$PWD" worktree="${PWD##*/}" root branch
+  root="${worktree%%--*}"
+  # only in a folder named <repo>--<branch>, so it can't remove a normal repo
+  if [[ $root == "$worktree" ]]; then
+    echo "gd: not in a worktree made by ga (<repo>--<branch>)"
+    return 1
+  fi
+  branch=$(git branch --show-current 2>/dev/null)
+  read -q "?Remove worktree '$worktree' and branch '$branch'? [y/N] " || { echo; return 1; }
+  echo
+  cd "../$root" || return 1
+  git worktree remove "$cwd" --force || return 1
+  [[ -n $branch ]] && git branch -D "$branch"
+}

@@ -26,7 +26,7 @@ if command -v Hyprland >/dev/null; then
 else
   echo "skip  hyprland config (Hyprland not on PATH)"
 fi
-for f in .config/zsh/.zshrc .config/zsh/.zshenv .config/zsh/aliasrc .config/zsh/optionrc; do
+for f in .config/zsh/.zshrc .config/zsh/.zshenv .config/zsh/aliasrc .config/zsh/optionrc .config/zsh/functionrc; do
   run "zsh $f" zsh -n "$f"
 done
 run "update-appimages.sh" bash -n update-appimages.sh

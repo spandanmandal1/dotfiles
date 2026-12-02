@@ -10,6 +10,7 @@ fi
 # Load aliases and options if they exist
 [ -f "${ZDOTDIR}/aliasrc" ] && source "${ZDOTDIR}/aliasrc"
 [ -f "${ZDOTDIR}/optionrc" ] && source "${ZDOTDIR}/optionrc"
+[ -f "${ZDOTDIR}/functionrc" ] && source "${ZDOTDIR}/functionrc"
 
 # Completions: include files for Nix-installed tools (pass, kubectl, gh, ...)
 fpath=("$HOME/.nix-profile/share/zsh/site-functions" $fpath)

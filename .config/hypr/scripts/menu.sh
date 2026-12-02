@@ -28,7 +28,7 @@ capture() {
 toggle() {
   idle=$(pgrep -x hypridle >/dev/null && echo on || echo off)
   case $(pick "Toggle" "󰖔  Night light" "󰂛  Do not disturb" "󰍜  Top bar" "󰒲  Idle lock (now: $idle)" \
-    "󰂵  Window transparency" "󰍉  Reset zoom" "󰾆  Performance mode") in
+    "󰂵  Window transparency" "󰍉  Reset zoom" "󰾆  Performance mode" "󰊓  Full-screen desktop") in
     *Night*)   "$scripts/nightlight.sh" ;;
     *disturb)  swaync-client -d >/dev/null && pkill -RTMIN+8 waybar ;;
     *bar)      pkill -SIGUSR1 waybar ;;
@@ -37,6 +37,7 @@ toggle() {
     *transparency) hyprctl dispatch 'hl.dsp.window.tag({ tag = "transparent" })' >/dev/null ;;
     *zoom)     hyprctl dispatch 'function() hl.config({ cursor = { zoom_factor = 1 } }) end' >/dev/null ;;
     *Performance*) hyprctl dispatch performance_toggle >/dev/null ;;
+    *Full-screen*) hyprctl dispatch fullscreen_desktop_toggle >/dev/null ;;
     *) back ;;
   esac
 }

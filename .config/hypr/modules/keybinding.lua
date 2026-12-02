@@ -127,14 +127,25 @@ bind(mainMod .. " + BACKSPACE", "Toggle window transparency", hl.dsp.window.tag(
 
 -- Gaps on/off for all windows (Omarchy). Values must match decoration.lua.
 local gaps_off = false
-bind(mainMod .. " + SHIFT + BACKSPACE", "Toggle gaps and borders", function()
-    gaps_off = not gaps_off
-    if gaps_off then
+local function set_gaps(off)
+    gaps_off = off
+    if off then
         hl.config({ general = { gaps_in = 0, gaps_out = 0, border_size = 0 }, decoration = { rounding = 0 } })
     else
         hl.config({ general = { gaps_in = 8, gaps_out = 12, border_size = 2 }, decoration = { rounding = 4 } })
     end
-end)
+end
+bind(mainMod .. " + SHIFT + BACKSPACE", "Toggle gaps and borders", function() set_gaps(not gaps_off) end)
+
+-- Full-screen desktop: bar and gaps off together for the most screen; again to restore (Omarchy)
+-- global, so the menu can call it: hyprctl dispatch fullscreen_desktop_toggle
+local desktop_full = false
+function fullscreen_desktop_toggle()
+    desktop_full = not desktop_full
+    set_gaps(desktop_full)
+    hl.exec_cmd("pkill -SIGUSR1 waybar")   -- toggles the bar
+end
+bind(mainMod .. " + CTRL + ALT + F", "Full-screen desktop (no bar, no gaps)", function() fullscreen_desktop_toggle() end)
 
 -------------------------------------------------------------------------------
 -- Workspaces
@@ -238,6 +249,11 @@ bind(mainMod .. " + CTRL + ALT + B", "Notice: battery",        exec(scripts .. "
 bind(mainMod .. " + CTRL + R",       "Set a reminder",         exec(scripts .. "reminder.sh set"))
 bind(mainMod .. " + CTRL + ALT + R", "Reminders: list / cancel", exec(scripts .. "reminder.sh list"))
 bind(mainMod .. " + CTRL + ALT + A", "Performance mode on/off (blur, shadows, animations)", function() performance_toggle() end)
+
+-- Browser (Omarchy idea): copy the page's URL / download its video with yt-dlp.
+-- browser-url.sh sends Ctrl+L, Ctrl+C, Esc to the focused browser (Firefox has no Omarchy extension).
+bind("ALT + SHIFT + L", "Copy the browser page's URL", exec(scripts .. "browser-url.sh copy"))
+bind("ALT + SHIFT + D", "Download the video on the browser page (yt-dlp)", exec(scripts .. "browser-url.sh download"))
 
 -- Night light on/off (hyprsunset at 3000K)
 bind(mainMod .. " + F5", "Toggle night light", exec(scripts .. "nightlight.sh"))

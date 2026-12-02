@@ -62,6 +62,10 @@ zsh startup: `~/.zshenv` (written by `home.nix`) sets `ZDOTDIR=~/.config/zsh` an
 
 zsh plugins (powerlevel10k, zsh-autosuggestions, zsh-history-substring-search, fzf-tab, F-Sy-H) come from nixpkgs (`home.packages`), not the repo; `.zshrc` sources them from `~/.nix-profile/share`. They update with `nix flake update`. The prompt config stays in `.config/zsh/.p10k.zsh`.
 
+### Shell helpers
+
+In `.config/zsh/functionrc` (from Omarchy): `compress <dir>` makes `<dir>.tar.gz`, `decompress <file.tar.gz>` extracts it. Git worktrees: `ga <branch>` creates the branch in a worktree next to the repo (`../<repo>--<branch>`) and moves you there; `gd` (inside it) asks, then removes the worktree and the branch.
+
 ### Shell tools
 
 From Omarchy's defaults, all from Nix (`home.packages`), set up in `.config/zsh`:
@@ -225,7 +229,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+F5` | Night light on/off (hyprsunset 3000K) |
 | `Super+Shift+W` | Omawrite (Markdown writer) |
 | `Super+Ctrl+L` | Lock screen (hyprlock, `hypr/hyprlock.conf`) |
-| `Super+Escape` | Power menu: lock, suspend, log out, restart, shut down (`hypr/scripts/powermenu.sh`) |
+| `Super+Escape` | Power menu: lock, suspend, log out, restart, shut down, reboot to BIOS (`systemctl reboot --firmware-setup`), firmware updates (`hypr/scripts/firmware-update.sh`, fwupd from pacman) (`hypr/scripts/powermenu.sh`) |
 | `Super+,` / `Super+Alt+,` / `Super+Shift+,` | Notification: run its action / dismiss latest / dismiss all |
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
@@ -234,6 +238,8 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Ctrl+R` / `Super+Ctrl+Alt+R` | Reminder: type `25 tea`, `1h30m call` or `17:45 leave` / list and cancel (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |
 | `Super+Ctrl+Alt+T` / `Super+Ctrl+Alt+B` | Notice: date and time / battery, time left, power profile (`hypr/scripts/notices.sh`) |
 | `Super+Ctrl+Alt+A` | Performance mode: blur, shadows and animations off/on (`hypr/modules/performance.lua`; kept across reloads via `~/.local/state/hypr/performance-mode`) |
+| `Super+Ctrl+Alt+F` | Full-screen desktop: bar and gaps off together, again to restore (also Super+Space → Toggle) |
+| `Alt+Shift+L` / `Alt+Shift+D` | With a browser focused: copy the page's URL / download its video with yt-dlp into `~/Videos` (`hypr/scripts/browser-url.sh` sends Ctrl+L, Ctrl+C, Esc; logs: `journalctl --user -u 'video-dl-*'`) |
 | `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it into the focused window, Shift+Enter shows more actions such as copy) |
 | `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
 | `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
