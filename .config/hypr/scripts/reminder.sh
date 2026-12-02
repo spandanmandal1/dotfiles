@@ -29,19 +29,23 @@ case ${1:-set} in
     notify-send -a Reminder "Reminder set $human" "$msg"
     pkill -RTMIN+8 waybar ;;
   list)
-    mapfile -t units < <(systemctl --user list-units --type=timer --state=active --no-legend --plain 'reminder-*' | awk '{print $1}')
-    if ((${#units[@]} == 0)); then
+    # next run time from list-timers' JSON (microseconds): it covers both "in 25 min"
+    # (monotonic) and "at 17:45" (calendar) timers, which keep it in different fields
+    mapfile -t rows < <(systemctl --user list-timers 'reminder-*' -o json --no-pager |
+      jq -r 'sort_by(.next) | .[] | "\(.next)\t\(.unit)"')
+    if ((${#rows[@]} == 0)); then
       notify-send -a Reminder "No reminders set" "Super+Ctrl+R sets one"
       exit 0
     fi
     lines=()
-    for u in "${units[@]}"; do
+    for r in "${rows[@]}"; do
+      u=${r#*$'\t'}
       desc=$(systemctl --user show -p Description --value "${u%.timer}.service")
-      next=$(systemctl --user show -p NextElapseUSecRealtime --value "$u")
-      lines+=("$(date -d "$next" +%H:%M 2>/dev/null || echo "?")  $desc	$u")
+      lines+=("$(date -d "@$((${r%%$'\t'*} / 1000000))" +%H:%M)  $desc	$u")
     done
     choice=$( (printf '%s\n' "${lines[@]}"; printf 'Clear all\t*\n') |
       rofi -dmenu -i -p "Cancel" -display-columns 1 -display-column-separator $'\t' -theme "$theme") || exit 0
+    [[ $choice == *$'\t'* ]] || exit 0   # nothing picked
     target=${choice##*$'\t'}
     if [[ $target == '*' ]]; then
       systemctl --user stop 'reminder-*.timer'
