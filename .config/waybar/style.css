@@ -107,8 +107,10 @@ tooltip {
   opacity: 0.6;
 }
 
-/* Microphone: dimmed while muted */
-#pulseaudio.mic.source-muted {
+/* Microphone and Bluetooth: dimmed while muted / off */
+#pulseaudio.mic.source-muted,
+#bluetooth.off,
+#bluetooth.disabled {
   opacity: 0.5;
 }
 
