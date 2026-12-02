@@ -26,6 +26,7 @@ fastfetch
 ffmpegthumbnailer
 firefox
 foliate
+fwupd
 gallery-dl
 garcon
 git
