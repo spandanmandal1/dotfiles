@@ -232,5 +232,12 @@ bind("XF86AudioPause", "Play/pause",     exec(osd .. "--playerctl play-pause"), 
 bind("XF86AudioPlay",  "Play/pause",     exec(osd .. "--playerctl play-pause"), { locked = true })
 bind("XF86AudioPrev",  "Previous track", exec(osd .. "--playerctl prev"),       { locked = true })
 
+-- Quick notices, reminders, performance mode (Omarchy)
+bind(mainMod .. " + CTRL + ALT + T", "Notice: date and time",  exec(scripts .. "notices.sh time"))
+bind(mainMod .. " + CTRL + ALT + B", "Notice: battery",        exec(scripts .. "notices.sh battery"))
+bind(mainMod .. " + CTRL + R",       "Set a reminder",         exec(scripts .. "reminder.sh set"))
+bind(mainMod .. " + CTRL + ALT + R", "Reminders: list / cancel", exec(scripts .. "reminder.sh list"))
+bind(mainMod .. " + CTRL + ALT + A", "Performance mode on/off (blur, shadows, animations)", function() performance_toggle() end)
+
 -- Night light on/off (hyprsunset at 3000K)
 bind(mainMod .. " + F5", "Toggle night light", exec(scripts .. "nightlight.sh"))

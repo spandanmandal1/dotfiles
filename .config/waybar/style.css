@@ -80,6 +80,7 @@ tooltip {
    only shown while on */
 #custom-recording,
 #custom-nightlight,
+#custom-reminder,
 #custom-dnd {
   min-width: 21px;
   margin: 0;
@@ -92,6 +93,7 @@ tooltip {
 }
 
 #custom-nightlight.on,
+#custom-reminder.on,
 #custom-dnd.on {
   color: @yellow;
 }

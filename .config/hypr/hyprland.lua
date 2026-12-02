@@ -24,3 +24,4 @@ require("modules.layout")
 require("modules.misc")
 require("modules.input")
 require("modules.keybinding")
+require("modules.performance") -- last: overrides blur/shadows/animations when on

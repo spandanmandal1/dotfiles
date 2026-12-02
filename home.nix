@@ -426,6 +426,26 @@ in
     };
   };
 
+  ##################################################
+  # Low-battery warning (every minute; notifies at 10% and 5%)
+  ##################################################
+  # .config/hypr/scripts/battery-warn.sh. Logs: journalctl --user -u battery-warn
+
+  systemd.user.services.battery-warn = {
+    Unit.Description = "Low-battery warning";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.bash}/bin/bash ${config.home.homeDirectory}/.config/hypr/scripts/battery-warn.sh";
+      Environment = [ "PATH=/usr/bin:${config.home.homeDirectory}/.nix-profile/bin" ];   # notify-send, upower
+    };
+  };
+
+  systemd.user.timers.battery-warn = {
+    Unit.Description = "Check the battery every minute";
+    Timer = { OnBootSec = "1min"; OnUnitActiveSec = "1min"; };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   systemd.user.timers.appimage-update = {
     Unit.Description = "Monthly AppImage update check";
     Timer = {

@@ -28,7 +28,7 @@ capture() {
 toggle() {
   idle=$(pgrep -x hypridle >/dev/null && echo on || echo off)
   case $(pick "Toggle" "󰖔  Night light" "󰂛  Do not disturb" "󰍜  Top bar" "󰒲  Idle lock (now: $idle)" \
-    "󰂵  Window transparency" "󰍉  Reset zoom") in
+    "󰂵  Window transparency" "󰍉  Reset zoom" "󰾆  Performance mode") in
     *Night*)   "$scripts/nightlight.sh" ;;
     *disturb)  swaync-client -d >/dev/null && pkill -RTMIN+8 waybar ;;
     *bar)      pkill -SIGUSR1 waybar ;;
@@ -36,6 +36,7 @@ toggle() {
                else hypridle >/dev/null 2>&1 & disown; notify-send -a Idle "Idle lock on" "Locks after 5 minutes"; fi ;;
     *transparency) hyprctl dispatch 'hl.dsp.window.tag({ tag = "transparent" })' >/dev/null ;;
     *zoom)     hyprctl dispatch 'function() hl.config({ cursor = { zoom_factor = 1 } }) end' >/dev/null ;;
+    *Performance*) hyprctl dispatch performance_toggle >/dev/null ;;
     *) back ;;
   esac
 }
@@ -49,12 +50,17 @@ style() {
 }
 
 main() {
-  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰌌  Keybindings" "󰐥  System") in
+  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰀠  Reminders" "󰌌  Keybindings" "󰐥  System") in
     *Apps)        exec bash "$HOME/.config/rofi/launcher.sh" ;;
     *Capture)     capture ;;
     *Share)       exec "$scripts/share.sh" ;;
     *Toggle)      toggle ;;
     *Style)       style ;;
+    *Reminders)   case $(pick "Reminders" "󰀠  Set a reminder" "󰄉  Pending reminders") in
+                    *Set*) exec "$scripts/reminder.sh" set ;;
+                    *Pending*) exec "$scripts/reminder.sh" list ;;
+                    *) back ;;
+                  esac ;;
     *Keybindings) exec "$scripts/keybinds.sh" ;;
     *System)      exec "$scripts/powermenu.sh" ;;
   esac
