@@ -13,7 +13,7 @@
         "group/tray-expander",
         "bluetooth",
         "network",
-        "custom/brightness",
+        "group/brightness",
         "pulseaudio#mic",
         "pulseaudio",
         "cpu",
@@ -153,6 +153,24 @@
         "on-click-middle": "playerctl next",
         "on-scroll-up": "playerctl previous",
         "on-scroll-down": "playerctl next"
+    },
+
+    // Brightness: hover the sun icon to slide out a slider (drag/click it);
+    // scrolling the icon and the keys give finer steps at the dim end (see below)
+    "group/brightness": {
+        "orientation": "inherit",
+        "drawer": {
+            "transition-duration": 300,
+            "children-class": "brightness-drawer",
+            "transition-left-to-right": false
+        },
+        "modules": ["custom/brightness", "backlight/slider"]
+    },
+    "backlight/slider": {
+        "device": "amdgpu_bl2",
+        "min": 1,
+        "max": 100,
+        "orientation": "horizontal"
     },
 
     // Screen brightness: scroll to change (brightnessctl curve, swayosd pop-up; see hypr/scripts/brightness.sh)
