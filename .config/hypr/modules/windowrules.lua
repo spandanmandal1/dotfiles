@@ -40,7 +40,8 @@ hl.window_rule({
 })
 
 -- Terminal tools opened from the bar (nmtui, bluetui, btop: class tui-float) open
--- floating and centered, big enough for nmtui's dialogs (about 86x22 at font size 16).
+-- floating and centered, big enough for nmtui (~80 columns) and btop (80x24):
+-- about 92x26 at font size 16.
 -- The bar starts the tool a moment after the window opens (waybar/scripts/tui.sh):
 -- nmtui lays out for the size it sees at startup and draws garbled if it starts
 -- before Hyprland has given the window this size.
@@ -49,7 +50,7 @@ hl.window_rule({
     match = { class = "tui-float" },
 
     float  = true,
-    size   = "1200 720",
+    size   = "1280 860",
     center = true,
 })
 
