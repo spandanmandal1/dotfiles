@@ -188,10 +188,6 @@ in
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/btop/btop.conf";
   home.file.".config/btop/themes/catppuccin_mocha.theme".source = "${catppuccin-btop}/themes/catppuccin_mocha.theme";
 
-  # live link (not the read-only store): the app writes here; .gitignore keeps only settings + timelines
-  home.file.".config/timelines".source =
-    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/timelines";
-
   # kitty (backup terminal; Alacritty is the default): live link, because `kitten themes` writes here
   home.file.".config/kitty".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/kitty";

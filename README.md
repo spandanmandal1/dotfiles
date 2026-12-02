@@ -22,7 +22,6 @@ dotfiles/
 │   ├── waybar/  rofi/  swaync/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
 │   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); theme from the flake input
-│   ├── timelines/       # live-linked (writable); git keeps only settings + timelines/
 │   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
 │   └── kitty/           # backup terminal (Alacritty is the default), live-linked
 └── .local/share/fonts/  # Google Sans Flex, packaged by home.nix
@@ -49,7 +48,7 @@ hms                                                # check, then switch
 
 A failed check prints `FAIL` with the error and nothing is switched. Plain `home-manager switch` still works if you need to skip the checks.
 
-Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `timelines`, `btop/btop.conf` and `kitty` are live-linked: `~/.config/<name>` *is* the folder here, so edits work without `hms`, and anything the app writes itself (Timelines data, btop settings, `kitten themes`) shows up in `git status` here.
+Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `btop/btop.conf` and `kitty` are live-linked: `~/.config/<name>` *is* the folder here, so edits work without `hms`, and anything the app writes itself (btop settings, `kitten themes`) shows up in `git status` here.
 
 Keep Home Manager config in `home.nix` (one `####` section per topic). Don't split it into extra `.nix` modules.
 
@@ -209,7 +208,7 @@ Why it's set up this way:
 - **Timelines runs one release behind (N-1).** It's alpha software, so a new release gets time to settle first. Its built-in updater can't replace the read-only store file, so updates only come through the script.
 - **Obsidian uses latest.** It updates itself inside `~/.config/obsidian`, so the pinned installer version barely matters.
 - **Monthly, not weekly.** That's often enough. The script pulls first and won't run on uncommitted changes, so two machines don't push the same bump.
-- **`.config/timelines` is live-linked** (`mkOutOfStoreSymlink`, not the store) because the app writes there. Its `.gitignore` keeps only `app-settings.json` and `timelines/` (the actual timelines); the rest is Electron cache, cookies and storage.
+- **Timelines data isn't in this repo.** `~/.config/timelines` is a normal folder the app owns (timelines, settings, Electron cache). It's personal data, not config, so back it up separately.
 
 ## GitHub mirror
 
