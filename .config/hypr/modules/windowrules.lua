@@ -39,6 +39,18 @@ hl.window_rule({
     float = true,
 })
 
+-- Terminal tools opened from the bar (nmtui, bluetui, btop: class tui-float) open
+-- floating and centered at a fixed size, so the tiled layout never resizes them
+-- after they start (nmtui doesn't redraw properly after a resize).
+hl.window_rule({
+    name  = "tui-float",
+    match = { class = "tui-float" },
+
+    float  = true,
+    size   = "1000 640",
+    center = true,
+})
+
 -- Windows tagged "transparent" (Super+Backspace) are see-through (Omarchy)
 hl.window_rule({
     name  = "transparent-tag",
