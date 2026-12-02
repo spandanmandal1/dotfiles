@@ -120,6 +120,7 @@ ttf-dejavu
 ttf-indic-otf
 ttf-jetbrains-mono-nerd
 tumbler
+ufw
 unzip
 vim
 vulkan-radeon
