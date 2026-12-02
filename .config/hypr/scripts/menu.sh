@@ -42,7 +42,7 @@ toggle() {
 
 style() {
   case $(pick "Style" "󰏘  Theme" "󰸉  Wallpaper") in
-    *Theme)     "$scripts/theme.sh" ;;
+    *Theme)     "$HOME/.config/theme/theme.sh" ;;
     *Wallpaper) waypaper ;;
     *) back ;;
   esac

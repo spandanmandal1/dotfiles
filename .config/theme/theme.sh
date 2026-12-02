@@ -1,0 +1,110 @@
+#!/bin/bash
+# Theme switcher (Super+Space -> Style -> Theme). Modeled on Omarchy's themes
+# (https://github.com/omacom/omarchy, MIT): one palette per theme in themes/<name>/colors.toml
+# (Omarchy's palettes), one template per app in templates/<file>.tpl.
+#
+#   theme.sh                 pick a theme in rofi
+#   theme.sh set <name>      switch to <name>
+#   theme.sh list            list themes
+#   theme.sh current         print the current theme
+#   theme.sh set <name> --no-reload   only write the files (used by home.nix on a new machine)
+#
+# Writes every app's colors to ~/.local/state/theme/current/ (outside the read-only
+# Nix store), then reloads what's running. Templates use {{ key }} for "#rrggbb" and
+# {{ key_strip }} for "rrggbb". Only bash, sed and coreutils: it also runs during `hms`.
+
+set -euo pipefail
+
+dir=$(dirname "$(readlink -f "$0")")
+state="$HOME/.local/state/theme"
+current="$state/current"
+
+list() { for d in "$dir"/themes/*/; do basename "$d"; done; }
+now() { cat "$current/name" 2>/dev/null || echo none; }
+
+# darken "#rrggbb" by mixing with black: mix_black <hex> <percent-of-original>
+mix_black() {
+  local h=${1#\#} p=$2
+  printf '#%02x%02x%02x' $((16#${h:0:2} * p / 100)) $((16#${h:2:2} * p / 100)) $((16#${h:4:2} * p / 100))
+}
+
+render() { # render <theme>: write all files for <theme> into a new folder, then swap it in
+  local name=$1 file="$dir/themes/$1/colors.toml"
+  [[ -f $file ]] || { echo "No theme '$name'. Themes: $(list | tr '\n' ' ')" >&2; exit 1; }
+
+  declare -A c=()
+  local key val
+  while IFS='=' read -r key val; do
+    key=${key//[[:space:]]/}
+    val=$(sed -E 's/^[[:space:]]*"([^"]*)".*/\1/' <<<"$val")
+    [[ $key =~ ^[a-z_0-9]+$ && $val =~ ^#[0-9a-fA-F]{6}$ ]] && c[$key]=$val
+  done < <(grep -E '^[a-z_0-9]+[[:space:]]*=' "$file")
+
+  # Keys some palettes leave out, filled in the way Omarchy does
+  : "${c[orange]:=${c[yellow]}}"
+  : "${c[brown]:=$(mix_black "${c[orange]}" 50)}"
+  : "${c[selection_background]:=${c[selection]}}"
+  : "${c[selection_foreground]:=${c[bright_foreground]}}"
+
+  local sedfile new
+  mkdir -p "$state"
+  new=$(mktemp -d "$state/.new.XXXXXX")
+  sedfile="$new/.sed"
+  for key in "${!c[@]}"; do
+    printf 's/{{ %s }}/%s/g\ns/{{ %s_strip }}/%s/g\n' "$key" "${c[$key]}" "$key" "${c[$key]#\#}" >>"$sedfile"
+  done
+  for tpl in "$dir"/templates/*.tpl; do
+    sed -f "$sedfile" "$tpl" >"$new/$(basename "${tpl%.tpl}")"
+  done
+  rm "$sedfile"
+  install -m 644 "$file" "$new/colors.toml"   # install, not cp: the store copy is read-only
+  echo "$name" >"$new/name"
+
+  # Move each file into current/ (one rename per file, same filesystem). Replacing the
+  # files, not the folder, keeps current/ the folder apps watch: Alacritty only
+  # reloads when a file changes in the folder it saw at start.
+  mkdir -p "$current"
+  local f
+  for f in "$new"/* "$new"/.[!.]*; do
+    [[ -e $f ]] && mv -f "$f" "$current/"
+  done
+  rmdir "$new"
+
+  # files apps read from their own places
+  mkdir -p "$HOME/.config/btop/themes" "$HOME/.local/state/omarchy/current/theme"
+  install -m 644 "$current/btop.theme" "$HOME/.config/btop/themes/theme.theme"       # btop.conf: color_theme = "theme"
+  install -m 644 "$current/colors.toml" "$HOME/.local/state/omarchy/current/theme/colors.toml"   # Omawrite
+}
+
+reload() {
+  pkill -USR1 -x kitty 2>/dev/null || true                 # kitty re-reads its config
+  pkill -SIGUSR2 waybar 2>/dev/null || true                # waybar reloads config + style
+  swaync-client -rs >/dev/null 2>&1 || true                 # swaync reloads its CSS
+  local osd='swayosd-server'                                # also matches Nix's ".swayosd-server"
+  if pgrep "$osd" >/dev/null; then                          # swayosd reads its CSS at start
+    pkill "$osd"
+    for _ in $(seq 20); do pgrep "$osd" >/dev/null || break; sleep 0.1; done
+    setsid swayosd-server >/dev/null 2>&1 </dev/null &
+  fi
+  hyprctl reload >/dev/null 2>&1 || true                   # window borders
+  # Alacritty and Omawrite pick up the change by themselves
+  notify-send -a Theme "Theme: $1" 2>/dev/null || true
+}
+
+pick() {
+  local cur choice
+  cur=$(now)
+  choice=$(list | sed "s/^$cur\$/$cur  (current)/" |
+    rofi -dmenu -i -p "Theme" -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi") || exit 0
+  set_theme "${choice%%  (current)}"
+}
+
+set_theme() { render "$1"; [[ ${2:-} == --no-reload ]] || reload "$1"; }
+
+case ${1:-pick} in
+  pick)    pick ;;
+  set)     set_theme "${2:?usage: theme.sh set <name>}" "${3:-}" ;;
+  list)    list ;;
+  current) now ;;
+  *)       echo "usage: theme.sh [pick | set <name> [--no-reload] | list | current]" >&2; exit 1 ;;
+esac

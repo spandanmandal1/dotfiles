@@ -1,7 +1,7 @@
 @define-color text @fg;
 @define-color background-alt @bg1;
 @define-color background @bg0;
-@define-color selected @yellow;
+@define-color selected @accent;
 @define-color hover @bg2;
 @define-color urgent @red;
 

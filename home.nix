@@ -1,4 +1,4 @@
-{ config, pkgs, noisy, ranger-devicons, catppuccin-btop, ... }:
+{ config, pkgs, lib, noisy, ranger-devicons, ... }:
 
 let
   # AppImages: pinned + hash-checked by Nix, launched as-is on the host
@@ -180,20 +180,17 @@ in
   home.file.".config/hypr".source = ./.config/hypr;
   home.file.".config/newsboat".source = ./.config/newsboat;
   home.file.".config/rofi".source = ./.config/rofi;
-  home.file.".config/swaync".source = ./.config/swaync;
-  home.file.".config/waybar".source = ./.config/waybar;
   home.file.".config/zsh".source = ./.config/zsh;
   home.file.".config/alacritty".source = ./.config/alacritty;
-  home.file.".config/swayosd".source = ./.config/swayosd;
   home.file.".config/satty".source = ./.config/satty;
   home.file.".config/ranger/rc.conf".source = ./.config/ranger/rc.conf;
   home.file.".config/ranger/plugins/__init__.py".text = "";
   home.file.".config/ranger/plugins/ranger_devicons".source = ranger-devicons;  # flake input
 
-  # btop rewrites btop.conf on exit, so it is live-linked (writable); the theme is a flake input
+  # btop rewrites btop.conf on exit, so it is live-linked (writable); its colors
+  # (themes/theme.theme) are written by the theme switcher
   home.file.".config/btop/btop.conf".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/btop/btop.conf";
-  home.file.".config/btop/themes/catppuccin_mocha.theme".source = "${catppuccin-btop}/themes/catppuccin_mocha.theme";
 
   # kitty (backup terminal; Alacritty is the default): live link, because `kitten themes` writes here
   home.file.".config/kitty".source =
@@ -344,17 +341,32 @@ in
 
   home.file.".hushlogin".text = "";
 
-  # Omawrite (pacman/AUR) reads its colors from Omarchy's current-theme file if it
-  # exists; otherwise it just follows dark/light mode. Catppuccin Mocha, as everywhere else.
-  # Values from Omarchy's themes/catppuccin/colors.toml (MIT).
-  home.file.".local/state/omarchy/current/theme/colors.toml".text = ''
-    mode = "dark"
-    accent = "#89b4fa"
-    selection = "#45475a"
-    background = "#1e1e2e"
-    lighter_background = "#313244"
-    foreground = "#cdd6f4"
-    bright_foreground = "#cdd6f4"
+  ##################################################
+  # Theme switcher (colors for every app; see README "Themes")
+  ##################################################
+  # .config/theme: palettes (themes/), templates, theme.sh. theme.sh writes each app's
+  # colors to ~/.local/state/theme/current/ (writable, outside the store). Apps whose
+  # config can only import from their own folder get that file linked in, so those
+  # folders are "recursive" (real folders with linked files) instead of one link.
+
+  home.file.".config/theme".source = ./.config/theme;
+
+  home.file.".config/waybar" = { source = ./.config/waybar; recursive = true; };
+  home.file.".config/swaync" = { source = ./.config/swaync; recursive = true; };
+  home.file.".config/swayosd" = { source = ./.config/swayosd; recursive = true; };
+  home.file.".config/waybar/theme.css".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/theme/current/waybar.css";
+  home.file.".config/swaync/colors.css".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/theme/current/swaync.css";
+  home.file.".config/swayosd/theme.css".source =
+    config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/theme/current/swayosd.css";
+
+  # New machine: write the default theme (Catppuccin) once, so every app has its colors.
+  # After that, the chosen theme stays across switches.
+  home.activation.theme = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
+    if [ ! -e "$HOME/.local/state/theme/current/name" ]; then
+      run ${pkgs.bash}/bin/bash ${./.config/theme}/theme.sh set catppuccin --no-reload
+    fi
   '';
 
   ##################################################

@@ -6,7 +6,7 @@ Arch Linux + Hyprland, managed with Nix Home Manager (flake).
 
 ```
 dotfiles/
-├── flake.nix            # Home Manager flake (config: spandan), inputs incl. noisy, ranger-devicons, catppuccin-btop
+├── flake.nix            # Home Manager flake (config: spandan), inputs incl. noisy, ranger-devicons
 ├── home.nix             # packages, env vars, symlinks, AppImages, noisy user service
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
@@ -20,9 +20,10 @@ dotfiles/
 │   │   │                # keybinding, layout, misc, monitors, permission,
 │   │   │                # programs, windowrules
 │   │   └── scripts/     # ocr, record, nightlight, keybinds (bound in keybinding.lua)
+│   ├── theme/           # theme switcher: themes/ (24 palettes), templates/, theme.sh
 │   ├── waybar/  rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
-│   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); theme from the flake input
+│   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); colors from the theme switcher
 │   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
 │   └── kitty/           # backup terminal (Alacritty is the default), live-linked
 └── .local/share/fonts/  # Google Sans Flex, packaged by home.nix
@@ -61,20 +62,43 @@ zsh startup: `~/.zshenv` (written by `home.nix`) sets `ZDOTDIR=~/.config/zsh` an
 
 zsh plugins (powerlevel10k, zsh-autosuggestions, zsh-history-substring-search, fzf-tab, F-Sy-H) come from nixpkgs (`home.packages`), not the repo; `.zshrc` sources them from `~/.nix-profile/share`. They update with `nix flake update`. The prompt config stays in `.config/zsh/.p10k.zsh`.
 
-Everything except GTK apps (Adwaita-dark, see Fonts and GTK theme) uses **Catppuccin Mocha**:
+## Themes
 
-| What | Where the colors come from |
-|---|---|
-| Terminal, shell and most TUIs (ls, git, fzf, newsboat, ranger's file list) | Alacritty palette in `.config/alacritty/alacritty.toml` |
-| kitty (backup terminal) | `.config/kitty/themes/Catppuccin-Mocha.conf`, included by `kitty.conf` |
-| ranger code previews | `PYGMENTIZE_STYLE=catppuccin-mocha` (pygmentize's default `autumn` is a light theme; its dark blue disappears here) |
-| btop | `color_theme = "catppuccin_mocha"`, theme file from the `catppuccin-btop` flake input |
+Colors come from one theme across the desktop (GTK apps stay Adwaita-dark, see Fonts and GTK theme). Switch with **Super+Space → Style → Theme**, or:
+
+```bash
+~/.config/theme/theme.sh                 # pick in rofi
+~/.config/theme/theme.sh set tokyo-night # switch directly
+~/.config/theme/theme.sh list            # all 24 themes
+~/.config/theme/theme.sh current
+```
+
+How it works (modeled on [Omarchy](https://github.com/omacom/omarchy), MIT; the palettes are Omarchy's):
+
+- `.config/theme/themes/<name>/colors.toml`: one palette per theme (accent, background shades, foreground shades, the 16 terminal colors).
+- `.config/theme/templates/<file>.tpl`: one template per app. `{{ key }}` becomes `#rrggbb`, `{{ key_strip }}` becomes `rrggbb`.
+- `theme.sh` fills the templates into `~/.local/state/theme/current/` (writable, outside the Nix store), then reloads what's running. No `hms` needed to switch.
+- On a new machine, `home.nix` (`home.activation.theme`) writes Catppuccin once; after that the chosen theme stays across switches.
+
+| App | Reads its colors from | Picks up a switch |
+|---|---|---|
+| Alacritty | `general.import` in `alacritty.toml` | live (terminals opened before the import existed need reopening once) |
+| kitty | `include` in `kitty.conf` | live (SIGUSR1) |
+| Waybar, swaync, swayosd | `theme.css` / `colors.css`, linked into their folders by `home.nix` | reloaded by the script |
+| rofi (launcher, menus, clipboard, emoji) | `@import` in `style.rasi` | next time it opens |
+| Hyprland window borders | `modules/decoration.lua` (falls back to Catppuccin) | `hyprctl reload` by the script |
+| hyprlock | `source =` in `hyprlock.conf` | next lock |
+| btop | `~/.config/btop/themes/theme.theme` (`color_theme = "theme"`) | next start |
+| Omawrite | `~/.local/state/omarchy/current/theme/colors.toml` | live |
+
+Not themed: GTK apps, Firefox, vim, ranger's code previews (`PYGMENTIZE_STYLE=catppuccin-mocha`), and the wallpaper (change it with Style → Wallpaper). Light themes (catppuccin-latte, flexoki-light, white…) work, but GTK apps stay dark. Waybar, swaync and swayosd are "recursive" folders in `home.nix` (real folders with each file linked) so the generated file can sit next to the Nix-managed ones.
+
+Add a theme: copy a `themes/<name>/` folder and change the colors. Theme another app: add a template, then point the app at `~/.local/state/theme/current/<file>`.
 
 ranger and pygmentize come from Nix (`home.packages`), so they work on any distro. pygmentize is wrapped so it includes the Catppuccin styles and only `pygmentize` (not a second `python3`) lands on PATH. `~/.nix-profile/bin` comes before `/usr/bin`, so the pacman `ranger` / `python-pygments` packages aren't needed.
 
 ```bash
 nix flake update ranger-devicons       # update the ranger icons plugin, then switch
-nix flake update catppuccin-btop       # update the btop theme, then switch
 ```
 
 ## Fonts and GTK theme
@@ -206,7 +230,7 @@ Volume, brightness and media keys (and bar scrolling) show a pop-up from swayosd
 
 Power profiles come from TLP's own daemon (`tlp-pd`, pacman), which offers the standard power-profiles D-Bus API on top of TLP. Don't install `power-profiles-daemon`: it conflicts with TLP.
 
-Omawrite comes from the AUR (`paru -S omawrite`), hyprpicker from pacman. Omawrite reads Omarchy's theme file if it exists, so `home.nix` writes a Catppuccin one to `~/.local/state/omarchy/current/theme/colors.toml`.
+Omawrite comes from the AUR (`paru -S omawrite`), hyprpicker from pacman. Omawrite reads Omarchy's theme file if it exists, so the theme switcher writes the current palette to `~/.local/state/omarchy/current/theme/colors.toml`.
 
 ## Updates
 

@@ -4,6 +4,12 @@
 
 -- Refer to https://wiki.hypr.land/configuring/core/config-options/
 
+-- Border colors from the theme switcher (~/.config/theme/theme.sh); Catppuccin if missing
+local ok, theme = pcall(dofile, os.getenv("HOME") .. "/.local/state/theme/current/hyprland.lua")
+if not ok or type(theme) ~= "table" then
+    theme = { active_border = "rgb(89b4fa)", inactive_border = "rgba(585b70aa)" }
+end
+
 hl.config({
     general = {
         gaps_in     = 8,
@@ -11,8 +17,8 @@ hl.config({
         border_size = 2,
 
         col = {
-            active_border   = "rgb(d79921)",
-            inactive_border = "rgba(a38e9aaa)",
+            active_border   = theme.active_border,
+            inactive_border = theme.inactive_border,
         },
 
         layout        = "master",

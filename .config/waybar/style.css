@@ -1,12 +1,9 @@
 /* Look ported from Omarchy (https://github.com/omacom/omarchy, MIT): the v3.8.4 Waybar
    style, with sizes matched to the current Omarchy shell bar (shell/Commons/Style.qml):
    26px bar, 12px text, 8px edges, 13px icon glyphs centered in 27px slots,
-   20px workspace buttons, 21px status-icon slots. Colors: Catppuccin. */
+   20px workspace buttons, 21px status-icon slots. Colors: theme.css (theme switcher). */
 
-@define-color foreground #cdd6f4;
-@define-color background #181824;
-@define-color red #f38ba8;
-@define-color yellow #f9e2af;
+@import "theme.css"; /* colors from the theme switcher (~/.config/theme/theme.sh) */
 
 * {
   background-color: @background;

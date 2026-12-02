@@ -13,13 +13,11 @@ configuration {
 /*****----- Global Properties -----*****/
 * {
     font:                        "Google Sans Flex Font 12";
-    background:     #282828;
-    background-alt: #3c3836;
-    foreground:     #EBDBB2FF;
-    selected:       #504945;
-    active:         #B8BB26FF;
-    urgent:         #FB4934FF;
 }
+
+/* Colors (background, background-alt, foreground, selected, active, urgent) from the
+   theme switcher (~/.config/theme/theme.sh) */
+@import "~/.local/state/theme/current/rofi.rasi"
 
 /*****----- Main Window -----*****/
 window {

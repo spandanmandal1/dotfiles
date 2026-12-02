@@ -31,7 +31,7 @@ for f in .config/zsh/.zshrc .config/zsh/.zshenv .config/zsh/aliasrc .config/zsh/
 done
 run "update-appimages.sh" bash -n update-appimages.sh
 run "rofi/launcher.sh" bash -n .config/rofi/launcher.sh
-for f in .config/waybar/scripts/*.sh .config/hypr/scripts/*.sh; do
+for f in .config/waybar/scripts/*.sh .config/hypr/scripts/*.sh .config/theme/*.sh; do
   run "${f#.config/}" bash -n "$f"
 done
 
