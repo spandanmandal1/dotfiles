@@ -19,6 +19,6 @@ case $1 in
   status)
     p=$(percent)
     icons=(󰃞 󰃟 󰃠)
-    printf '{"text":"%s","tooltip":"Brightness %s%%","percentage":%s}\n' "${icons[$((p * 3 / 101))]}" "$p" "$p"
+    printf '{"text":"%s","tooltip":"Brightness %s%% (scroll)\\nClick: night light","percentage":%s}\n' "${icons[$((p * 3 / 101))]}" "$p" "$p"
     ;;
 esac
