@@ -7,13 +7,18 @@
 -- Border colors from the theme switcher (~/.config/theme/theme.sh); Catppuccin if missing
 local ok, theme = pcall(dofile, os.getenv("HOME") .. "/.local/state/theme/current/hyprland.lua")
 if not ok or type(theme) ~= "table" then
-    theme = { active_border = "rgb(89b4fa)", inactive_border = "rgba(585b70aa)" }
+    theme = {
+        active_border   = { colors = { "rgba(89b4faee)", "rgba(a6e3a1ee)" }, angle = 45 },
+        inactive_border = "rgba(585b70aa)",
+    }
 end
 
 hl.config({
     general = {
-        gaps_in     = 8,
-        gaps_out    = 12,
+        -- Window style from Omarchy: tight gaps, square corners, gradient border,
+        -- thin crisp shadow, darker frosted blur
+        gaps_in     = 5,
+        gaps_out    = 10,
         border_size = 2,
 
         col = {
@@ -31,21 +36,37 @@ hl.config({
     },
 
     decoration = {
-        rounding = 4,
+        rounding = 0,
 
         active_opacity   = 1.0,
         inactive_opacity = 0.95,
 
         blur = {
-            enabled = true,
-            size    = 4,
-            passes  = 1,
+            enabled    = true,
+            size       = 2,
+            passes     = 2,
+            special    = true,  -- blur behind the scratchpad / drop-down terminal too
+            brightness = 0.60,
+            contrast   = 0.75,
         },
 
         shadow = {
             enabled      = true,
-            range        = 8,
-            render_power = 2,
+            range        = 2,
+            render_power = 3,
+            color        = "rgba(1a1a1aee)",
+        },
+    },
+})
+
+-- Window groups (Super+G) use the same border colors
+hl.config({
+    group = {
+        col = {
+            border_active          = theme.active_border,
+            border_inactive        = theme.inactive_border,
+            border_locked_active   = theme.active_border,
+            border_locked_inactive = theme.inactive_border,
         },
     },
 })

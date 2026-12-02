@@ -133,7 +133,7 @@ local function set_gaps(off)
     if off then
         hl.config({ general = { gaps_in = 0, gaps_out = 0, border_size = 0 }, decoration = { rounding = 0 } })
     else
-        hl.config({ general = { gaps_in = 8, gaps_out = 12, border_size = 2 }, decoration = { rounding = 4 } })
+        hl.config({ general = { gaps_in = 5, gaps_out = 10, border_size = 2 }, decoration = { rounding = 0 } })
     end
 end
 bind(mainMod .. " + SHIFT + BACKSPACE", "Toggle gaps and borders", function() set_gaps(not gaps_off) end)
