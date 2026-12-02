@@ -7,9 +7,6 @@
 -- (not on config reload).
 
 hl.on("hyprland.start", function()
-    -- hl.exec_cmd("waybar & hyprpaper & firefox")
-
-    -- hl.exec_cmd("~/.config/waybar/scripts/launch.sh")
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("waybar")
     hl.exec_cmd("swaync") -- notifications; from Nix, nothing else starts it (Super+R restarts both)
