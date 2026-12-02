@@ -31,7 +31,9 @@ for f in .config/zsh/.zshrc .config/zsh/.zshenv .config/zsh/aliasrc .config/zsh/
 done
 run "update-appimages.sh" bash -n update-appimages.sh
 run "rofi/launcher.sh" bash -n .config/rofi/launcher.sh
-run "waybar/scripts/launch.sh" bash -n .config/waybar/scripts/launch.sh
+for f in .config/waybar/scripts/*.sh .config/hypr/scripts/*.sh; do
+  run "${f#.config/}" bash -n "$f"
+done
 
 # pacman package lists: a warning, not a failure (the switch still goes ahead)
 if command -v pacman >/dev/null; then

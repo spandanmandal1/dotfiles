@@ -72,3 +72,13 @@ tooltip {
 #battery.critical {
  background-color: @red;
 }
+
+/* Status icons (recording, night light, do not disturb): only shown while on */
+#custom-recording.on {
+ color: @red;
+}
+
+#custom-nightlight.on,
+#custom-dnd.on {
+ color: @yellow;
+}

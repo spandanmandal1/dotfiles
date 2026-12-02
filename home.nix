@@ -127,6 +127,8 @@ in
     udiskie
     sxiv
     zathura
+    bluetui                                              # bluetooth TUI (waybar bluetooth click)
+    (tesseract.override { enableLanguages = [ "eng" ]; }) # OCR for hypr/scripts/ocr.sh; English only (all languages is ~700 MB)
 
     # fonts (see "Fonts and GTK theme")
     nerd-fonts.jetbrains-mono   # "JetBrainsMono Nerd Font Propo": icons in waybar and swaync
@@ -336,6 +338,19 @@ in
   ##################################################
 
   home.file.".hushlogin".text = "";
+
+  # Omawrite (pacman/AUR) reads its colors from Omarchy's current-theme file if it
+  # exists; otherwise it just follows dark/light mode. Catppuccin Mocha, as everywhere else.
+  # Values from Omarchy's themes/catppuccin/colors.toml (MIT).
+  home.file.".local/state/omarchy/current/theme/colors.toml".text = ''
+    mode = "dark"
+    accent = "#89b4fa"
+    selection = "#45475a"
+    background = "#1e1e2e"
+    lighter_background = "#313244"
+    foreground = "#cdd6f4"
+    bright_foreground = "#cdd6f4"
+  '';
 
   ##################################################
   # noisy (background HTTP/DNS traffic noise)

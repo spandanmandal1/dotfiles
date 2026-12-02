@@ -16,9 +16,10 @@ dotfiles/
 ├── .config/
 │   ├── hypr/            # Hyprland (Lua, 0.57+)
 │   │   ├── hyprland.lua # entry point, requires modules in order
-│   │   └── modules/     # animation, autostart, decoration, env, input,
-│   │                    # keybinding, layout, misc, monitors, permission,
-│   │                    # programs, windowrules
+│   │   ├── modules/     # animation, autostart, console, decoration, env, input,
+│   │   │                # keybinding, layout, misc, monitors, permission,
+│   │   │                # programs, windowrules
+│   │   └── scripts/     # ocr, record, nightlight, keybinds (bound in keybinding.lua)
 │   ├── waybar/  rofi/  swaync/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
 │   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); theme from the flake input
@@ -162,6 +163,34 @@ hyprctl configerrors                               # empty = fine
 - New module: create `modules/<name>.lua`, add `require("modules.<name>")` to `hyprland.lua`.
 - `hyprctl dispatch` takes Lua: `hyprctl dispatch 'hl.dsp.exit()'`.
 - Docs: https://wiki.hypr.land/configuring/
+- Give every bind a description (the `bind()` helper in `keybinding.lua`): `Super+F1` lists them.
+
+### Features borrowed from Omarchy
+
+Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.com/omacom/omarchy) (MIT, Copyright (c) David Heinemeier Hansson); those lines say "(Omarchy)". Only the ideas and small pieces of code were copied: nothing here depends on Omarchy, its package repo or its servers. Omarchy's own key layout wasn't copied, only binds on keys that were free here.
+
+| Keys | What |
+|---|---|
+| `Super+F1` | All keybindings (rofi) |
+| `Super+C / V / X / A` | Copy / paste / cut / select all, also in terminals (sends Ctrl+Shift+C/V there) |
+| ``Super+` `` | Drop-down terminal (`modules/console.lua`); ``Super+Shift+` `` moves a window into it |
+| `Super+Tab`, `Super+Shift+Tab`, `Super+Ctrl+Tab` | Next / previous / last-used workspace |
+| `Alt+Tab`, `Alt+Shift+Tab` | Cycle windows on the workspace |
+| `Super+Arrows`, `Super+Shift+Arrows` | Focus / swap in a direction (next to J/K) |
+| `Super+G`, `Super+Alt+G`, `Super+Alt+Tab`, `Super+Alt+Arrows` | Group windows as tabs, leave the group, next tab, join a group |
+| `Super+Shift+Alt+1…0` | Send window to a workspace without following it |
+| `Super+Backspace` | Window transparency on/off (tag `transparent`, rule in `windowrules.lua`) |
+| `Super+Shift+Backspace` | Gaps and borders on/off |
+| `Super+Shift+Space` | Hide / show the bar |
+| `Super+Ctrl+Print` | Copy text from a screen area (OCR, tesseract English only) |
+| `Super+Alt+Print` | Color picker (hyprpicker, copies the color) |
+| `Alt+Print` | Start / stop screen recording of the focused monitor with audio, to `~/Videos` |
+| `Super+F5` | Night light on/off (hyprsunset 3000K) |
+| `Super+Shift+W` | Omawrite (Markdown writer) |
+
+Bar: hover the clock for a calendar, right-click it for the date; scroll the workspaces to switch; right-click audio to mute; click network for `nmtui`, bluetooth for `bluetui` (right-click: radio on/off); right-click battery for time left. Red/yellow icons appear only while recording, night light or do-not-disturb is on; click one to turn it off.
+
+Omawrite comes from the AUR (`paru -S omawrite`), hyprpicker from pacman. Omawrite reads Omarchy's theme file if it exists, so `home.nix` writes a Catppuccin one to `~/.local/state/omarchy/current/theme/colors.toml`.
 
 ## Updates
 

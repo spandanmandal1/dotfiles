@@ -17,6 +17,11 @@ hl.config({
 
         layout        = "master",
         allow_tearing = false,
+
+        -- Resize by dragging any window border, with a resize cursor on hover (Omarchy)
+        resize_on_border        = true,
+        extend_border_grab_area = 8,
+        hover_icon_on_border    = true,
     },
 
     decoration = {

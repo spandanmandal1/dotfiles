@@ -39,6 +39,14 @@ hl.window_rule({
     float = true,
 })
 
+-- Windows tagged "transparent" (Super+Backspace) are see-through (Omarchy)
+hl.window_rule({
+    name  = "transparent-tag",
+    match = { tag = "transparent" },
+
+    opacity = "0.85 0.85",
+})
+
 -- Swaync windowrule
 hl.layer_rule({ match = { namespace = "swaync-control-center" },     blur = true, ignore_alpha = 0.5 })
 hl.layer_rule({ match = { namespace = "swaync-notification-window" }, blur = true, ignore_alpha = 0.5 })

@@ -5,79 +5,188 @@
 -- See https://wiki.hypr.land/configuring/core/binds/
 -- Old bind flags: binde -> { repeating = true }, bindl -> { locked = true },
 --                 bindel -> { locked = true, repeating = true }
+--
+-- Every bind has a description: Super+F1 lists them (hypr/scripts/keybinds.sh).
+-- Several binds are adapted from Omarchy (https://github.com/omacom/omarchy,
+-- MIT, Copyright (c) David Heinemeier Hansson); marked "(Omarchy)" below.
 
 local programs = require("modules.programs")
 
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
+local scripts = "~/.config/hypr/scripts/"
 
-hl.bind(mainMod .. " + SHIFT + Return", hl.dsp.exec_cmd(programs.terminal))
-hl.bind(mainMod .. " + P",              hl.dsp.exec_cmd(programs.menu))
-hl.bind(mainMod .. " + E",              hl.dsp.exec_cmd(programs.fileManager))
-hl.bind(mainMod .. " + SHIFT + C",      hl.dsp.window.close()) -- killactive
--- Logout (exit Hyprland). hyprshutdown closes apps gracefully first; fallback exits directly.
--- `hyprctl dispatch exit` no longer works with a Lua config; hyprctl dispatch takes Lua now
-hl.bind(mainMod .. " + SHIFT + Q",      hl.dsp.exec_cmd("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
-hl.bind(mainMod .. " + T",              hl.dsp.window.float({ action = "toggle" }))
-hl.bind(mainMod .. " + R",              hl.dsp.exec_cmd("~/.config/waybar/scripts/launch.sh"))
-
--- Layout navigation
-hl.bind(mainMod .. " + J",         hl.dsp.layout("cyclenext"))
-hl.bind(mainMod .. " + K",         hl.dsp.layout("cycleprev"))
-hl.bind(mainMod .. " + SHIFT + J", hl.dsp.layout("swapnext"))
-hl.bind(mainMod .. " + SHIFT + K", hl.dsp.layout("swapprev"))
-hl.bind(mainMod .. " + O",         hl.dsp.layout("orientationcycle left top"))
-
--- Master swap
-hl.bind(mainMod .. " + Return", hl.dsp.layout("swapwithmaster"))
-
--- Toggle Fullscreen
-hl.bind(mainMod .. " + F", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
-
--- Example special workspace (scratchpad)
-hl.bind(mainMod .. " + S",         hl.dsp.workspace.toggle_special("magic"))
-hl.bind(mainMod .. " + SHIFT + S", hl.dsp.window.move({ workspace = "special:magic" }))
-
--- Switch workspaces with mainMod + [0-9]
--- Move active window to a workspace with mainMod + SHIFT + [0-9]
-for i = 1, 10 do
-    local key = i % 10 -- 10 maps to key 0
-    hl.bind(mainMod .. " + " .. key,         hl.dsp.focus({ workspace = i }))
-    hl.bind(mainMod .. " + SHIFT + " .. key, hl.dsp.window.move({ workspace = i }))
+-- bind(keys, description, dispatcher[, options])
+local function bind(keys, description, dispatcher, options)
+    options = options or {}
+    options.description = description
+    hl.bind(keys, dispatcher, options)
 end
 
+local function exec(cmd)
+    return hl.dsp.exec_cmd(cmd)
+end
+
+-------------------------------------------------------------------------------
+-- Apps and session
+-------------------------------------------------------------------------------
+
+bind(mainMod .. " + SHIFT + Return", "Terminal",            exec(programs.terminal))
+bind(mainMod .. " + P",              "App launcher",        exec(programs.menu))
+bind(mainMod .. " + E",              "File manager",        exec(programs.fileManager))
+bind(mainMod .. " + SHIFT + W",      "Omawrite (Markdown writer)", exec("omawrite"))
+bind(mainMod .. " + SHIFT + C",      "Close window",        hl.dsp.window.close()) -- killactive
+-- Logout (exit Hyprland). hyprshutdown closes apps gracefully first; fallback exits directly.
+-- `hyprctl dispatch exit` no longer works with a Lua config; hyprctl dispatch takes Lua now
+bind(mainMod .. " + SHIFT + Q",      "Log out",             exec("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
+bind(mainMod .. " + R",              "Restart waybar and swaync", exec("~/.config/waybar/scripts/launch.sh"))
+bind(mainMod .. " + SHIFT + Space",  "Hide/show the bar",   exec("pkill -SIGUSR1 waybar")) -- (Omarchy)
+bind(mainMod .. " + F1",             "Show keybindings",    exec(scripts .. "keybinds.sh"))
+bind(mainMod .. " + N",              "Notification center", exec("swaync-client -t"))
+
+-------------------------------------------------------------------------------
+-- Windows and layout
+-------------------------------------------------------------------------------
+
+bind(mainMod .. " + T", "Toggle floating",   hl.dsp.window.float({ action = "toggle" }))
+bind(mainMod .. " + F", "Toggle fullscreen", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+
+-- Master layout
+bind(mainMod .. " + J",         "Focus next window",     hl.dsp.layout("cyclenext"))
+bind(mainMod .. " + K",         "Focus previous window", hl.dsp.layout("cycleprev"))
+bind(mainMod .. " + SHIFT + J", "Swap with next window", hl.dsp.layout("swapnext"))
+bind(mainMod .. " + SHIFT + K", "Swap with previous window", hl.dsp.layout("swapprev"))
+bind(mainMod .. " + O",         "Cycle master orientation", hl.dsp.layout("orientationcycle left top"))
+bind(mainMod .. " + Return",    "Swap with master",      hl.dsp.layout("swapwithmaster"))
+bind(mainMod .. " + H", "Shrink master area", hl.dsp.layout("mfact -0.02"), { repeating = true })
+bind(mainMod .. " + L", "Grow master area",   hl.dsp.layout("mfact +0.02"), { repeating = true })
+
+-- Arrow keys: focus / swap in a direction (Omarchy)
+for key, dir in pairs({ LEFT = "l", RIGHT = "r", UP = "u", DOWN = "d" }) do
+    bind(mainMod .. " + " .. key,             "Focus window " .. key:lower(), hl.dsp.focus({ direction = dir }))
+    bind(mainMod .. " + SHIFT + " .. key,     "Swap window " .. key:lower(),  hl.dsp.window.swap({ direction = dir }))
+    bind(mainMod .. " + ALT + " .. key,       "Move window into group " .. key:lower(), hl.dsp.window.move({ into_group = dir }))
+end
+
+-- Alt+Tab: cycle windows on this workspace and raise the one you land on (Omarchy)
+bind("ALT + TAB", "Next window on workspace", function()
+    hl.dispatch(hl.dsp.window.cycle_next())
+    hl.dispatch(hl.dsp.window.bring_to_top())
+end)
+bind("ALT + SHIFT + TAB", "Previous window on workspace", hl.dsp.window.cycle_next({ next = false }))
+
+-- Window groups (tabs) (Omarchy)
+bind(mainMod .. " + G",               "Toggle window group",       hl.dsp.group.toggle())
+bind(mainMod .. " + ALT + G",         "Move window out of group",  hl.dsp.window.move({ out_of_group = true }))
+bind(mainMod .. " + ALT + TAB",       "Next window in group",      hl.dsp.group.next())
+bind(mainMod .. " + ALT + SHIFT + TAB", "Previous window in group", hl.dsp.group.prev())
+bind(mainMod .. " + ALT + mouse_down", "Next window in group",     hl.dsp.group.next())
+bind(mainMod .. " + ALT + mouse_up",   "Previous window in group", hl.dsp.group.prev())
+
+-- Per-window transparency: toggles the "transparent" tag; the rule is in windowrules.lua (Omarchy)
+bind(mainMod .. " + BACKSPACE", "Toggle window transparency", hl.dsp.window.tag({ tag = "transparent" }))
+
+-- Gaps on/off for all windows (Omarchy). Values must match decoration.lua.
+local gaps_off = false
+bind(mainMod .. " + SHIFT + BACKSPACE", "Toggle gaps and borders", function()
+    gaps_off = not gaps_off
+    if gaps_off then
+        hl.config({ general = { gaps_in = 0, gaps_out = 0, border_size = 0 }, decoration = { rounding = 0 } })
+    else
+        hl.config({ general = { gaps_in = 8, gaps_out = 12, border_size = 2 }, decoration = { rounding = 4 } })
+    end
+end)
+
+-------------------------------------------------------------------------------
+-- Workspaces
+-------------------------------------------------------------------------------
+
+-- Super+[0-9] switch, Super+Shift+[0-9] move window and follow,
+-- Super+Shift+Alt+[0-9] move window and stay here (Omarchy)
+for i = 1, 10 do
+    local key = i % 10 -- 10 maps to key 0
+    bind(mainMod .. " + " .. key,               "Go to workspace " .. i,           hl.dsp.focus({ workspace = i }))
+    bind(mainMod .. " + SHIFT + " .. key,       "Move window to workspace " .. i,  hl.dsp.window.move({ workspace = i }))
+    bind(mainMod .. " + SHIFT + ALT + " .. key, "Send window to workspace " .. i .. " (stay)", hl.dsp.window.move({ workspace = i, follow = false }))
+end
+
+-- Next / previous / last-used workspace on this monitor (Omarchy)
+bind(mainMod .. " + TAB",         "Next workspace",      hl.dsp.focus({ workspace = "m+1" }))
+bind(mainMod .. " + SHIFT + TAB", "Previous workspace",  hl.dsp.focus({ workspace = "m-1" }))
+bind(mainMod .. " + CTRL + TAB",  "Last-used workspace", hl.dsp.focus({ workspace = "previous_per_monitor" }))
+
 -- Scroll through existing workspaces with mainMod + scroll
-hl.bind(mainMod .. " + mouse_down", hl.dsp.focus({ workspace = "e+1" }))
-hl.bind(mainMod .. " + mouse_up",   hl.dsp.focus({ workspace = "e-1" }))
+bind(mainMod .. " + mouse_down", "Next workspace",     hl.dsp.focus({ workspace = "e+1" }))
+bind(mainMod .. " + mouse_up",   "Previous workspace", hl.dsp.focus({ workspace = "e-1" }))
 
--- Resize master area
-hl.bind(mainMod .. " + H", hl.dsp.layout("mfact -0.02"), { repeating = true })
-hl.bind(mainMod .. " + L", hl.dsp.layout("mfact +0.02"), { repeating = true })
+-- Scratchpad
+bind(mainMod .. " + S",         "Toggle scratchpad",         hl.dsp.workspace.toggle_special("magic"))
+bind(mainMod .. " + SHIFT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:magic" }))
 
--- Laptop multimedia keys for volume and LCD brightness
-hl.bind("XF86AudioRaiseVolume",  hl.dsp.exec_cmd("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
-hl.bind("XF86AudioLowerVolume",  hl.dsp.exec_cmd("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
-hl.bind("XF86AudioMute",         hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
-hl.bind("XF86AudioMicMute",      hl.dsp.exec_cmd("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessUp",   hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
-hl.bind("XF86MonBrightnessDown", hl.dsp.exec_cmd("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
+-- Drop-down terminal (code:49 = the key above Tab); set up in console.lua (Omarchy)
+bind(mainMod .. " + code:49",         "Drop-down terminal",               hl.dsp.workspace.toggle_special("qconsole"))
+bind(mainMod .. " + SHIFT + code:49", "Move window to drop-down terminal", hl.dsp.window.move({ workspace = "special:qconsole", follow = false }))
+
+-------------------------------------------------------------------------------
+-- Universal clipboard: Super+C/V/X/A work in terminals and everywhere else (Omarchy)
+-------------------------------------------------------------------------------
+
+-- Press and release the shortcut on the focused window. Released after 50 ms
+-- because Hyprland's send_shortcut can leave a key stuck down otherwise.
+local function send_shortcut(mods, key)
+    return function()
+        hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "down" }))
+        hl.timer(function()
+            hl.dispatch(hl.dsp.send_key_state({ mods = mods, key = key, state = "up" }))
+        end, { timeout = 50, type = "oneshot" })
+    end
+end
+
+local terminals = { Alacritty = true, kitty = true, qconsole = true }
+
+local function terminal_aware(key)
+    return function()
+        local window = hl.get_active_window()
+        if window and terminals[window.class] then
+            send_shortcut("CTRL SHIFT", key)()
+        else
+            send_shortcut("CTRL", key)()
+        end
+    end
+end
+
+bind(mainMod .. " + C", "Copy",       terminal_aware("C"))
+bind(mainMod .. " + V", "Paste",      terminal_aware("V"))
+bind(mainMod .. " + X", "Cut",        send_shortcut("CTRL", "X"))
+bind(mainMod .. " + A", "Select all", send_shortcut("CTRL", "A"))
+bind(mainMod .. " + SHIFT + V", "Clipboard history", exec([[sh -c 'cliphist list | rofi -dmenu -display-columns 2 -p "Clipboard" -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi" | cliphist decode | wl-copy']]))
+
+-------------------------------------------------------------------------------
+-- Capture
+-------------------------------------------------------------------------------
+
+bind("Print",                         "Screenshot: region",       exec("hyprshot -m region"))
+bind(mainMod .. " + Print",           "Screenshot: full screen",  exec("hyprshot -m output"))
+bind(mainMod .. " + SHIFT + Print",   "Screenshot: active window", exec("hyprshot -m window"))
+bind(mainMod .. " + CTRL + Print",    "Copy text from screen (OCR)", exec(scripts .. "ocr.sh"))   -- (Omarchy)
+bind(mainMod .. " + ALT + Print",     "Color picker",             exec("pkill hyprpicker || hyprpicker -a")) -- (Omarchy)
+bind("ALT + Print",                   "Start/stop screen recording", exec(scripts .. "record.sh")) -- (Omarchy)
+
+-------------------------------------------------------------------------------
+-- Hardware keys
+-------------------------------------------------------------------------------
+
+bind("XF86AudioRaiseVolume",  "Volume up",       exec("wpctl set-volume -l 1 @DEFAULT_AUDIO_SINK@ 5%+"), { locked = true, repeating = true })
+bind("XF86AudioLowerVolume",  "Volume down",     exec("wpctl set-volume @DEFAULT_AUDIO_SINK@ 5%-"),      { locked = true, repeating = true })
+bind("XF86AudioMute",         "Mute",            exec("wpctl set-mute @DEFAULT_AUDIO_SINK@ toggle"),     { locked = true, repeating = true })
+bind("XF86AudioMicMute",      "Mute microphone", exec("wpctl set-mute @DEFAULT_AUDIO_SOURCE@ toggle"),   { locked = true, repeating = true })
+bind("XF86MonBrightnessUp",   "Brightness up",   exec("brightnessctl -e4 -n2 set 5%+"),                  { locked = true, repeating = true })
+bind("XF86MonBrightnessDown", "Brightness down", exec("brightnessctl -e4 -n2 set 5%-"),                  { locked = true, repeating = true })
 
 -- Requires playerctl
-hl.bind("XF86AudioNext",  hl.dsp.exec_cmd("playerctl next"),       { locked = true })
-hl.bind("XF86AudioPause", hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPlay",  hl.dsp.exec_cmd("playerctl play-pause"), { locked = true })
-hl.bind("XF86AudioPrev",  hl.dsp.exec_cmd("playerctl previous"),   { locked = true })
+bind("XF86AudioNext",  "Next track",     exec("playerctl next"),       { locked = true })
+bind("XF86AudioPause", "Play/pause",     exec("playerctl play-pause"), { locked = true })
+bind("XF86AudioPlay",  "Play/pause",     exec("playerctl play-pause"), { locked = true })
+bind("XF86AudioPrev",  "Previous track", exec("playerctl previous"),   { locked = true })
 
--- Notification
-hl.bind(mainMod .. " + N", hl.dsp.exec_cmd("swaync-client -t"))
-
--- Clipboard
-hl.bind(mainMod .. " + SHIFT + V", hl.dsp.exec_cmd([[sh -c 'cliphist list | rofi -dmenu -display-columns 2 -p "Clipboard" -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi" | cliphist decode | wl-copy']]))
-
--- Screenshots
-hl.bind(mainMod .. " + Print",         hl.dsp.exec_cmd("hyprshot -m output")) -- Full screen
-hl.bind("Print",                       hl.dsp.exec_cmd("hyprshot -m region")) -- Select region
-hl.bind(mainMod .. " + SHIFT + Print", hl.dsp.exec_cmd("hyprshot -m window")) -- Active window
-
--- Hyprsunset
-hl.bind(mainMod .. " + F5",         hl.dsp.exec_cmd("pkill hyprsunset; hyprsunset -t 6500"))
-hl.bind(mainMod .. " + SHIFT + F5", hl.dsp.exec_cmd("pkill hyprsunset; hyprsunset -t 3000"))
+-- Night light on/off (hyprsunset at 3000K)
+bind(mainMod .. " + F5", "Toggle night light", exec(scripts .. "nightlight.sh"))
