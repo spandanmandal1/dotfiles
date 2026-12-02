@@ -1,7 +1,10 @@
 # 📁 Dir Nav
-alias ll='ls -alF'
-alias la='ls -A'
-alias l='ls -CF'
+# ll/la/l/lt use eza (icons, git status, folders first); plain `ls` is unchanged
+alias ll='eza -lah --group-directories-first --icons=auto --git'
+alias la='eza -a --group-directories-first --icons=auto'
+alias l='eza --group-directories-first --icons=auto'
+alias lt='eza --tree --level=2 --group-directories-first --icons=auto --git-ignore'
+alias lg='lazygit'
 alias ..='cd ..'
 alias ...='cd ../..'
 

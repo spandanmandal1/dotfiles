@@ -62,6 +62,18 @@ zsh startup: `~/.zshenv` (written by `home.nix`) sets `ZDOTDIR=~/.config/zsh` an
 
 zsh plugins (powerlevel10k, zsh-autosuggestions, zsh-history-substring-search, fzf-tab, F-Sy-H) come from nixpkgs (`home.packages`), not the repo; `.zshrc` sources them from `~/.nix-profile/share`. They update with `nix flake update`. The prompt config stays in `.config/zsh/.p10k.zsh`.
 
+### Shell tools
+
+From Omarchy's defaults, all from Nix (`home.packages`), set up in `.config/zsh`:
+
+| Tool | Use |
+|---|---|
+| zoxide | `z part-of-path` jumps to a folder you've been to; `zi` picks one with fzf. `cd` is unchanged |
+| eza | `ll` (long, git column), `la`, `l`, `lt` (tree, 2 levels). Plain `ls` is unchanged |
+| bat | `bat file`: cat with syntax colors. Uses the terminal's 16 colors (`~/.config/bat/config`), so it follows the theme |
+| fd | `fd name` (skips hidden folders and .gitignored files; `-H` includes hidden). Also fzf's file source: `FZF_DEFAULT_COMMAND` / Ctrl+T / Alt+C in `home.sessionVariables` |
+| lazygit | `lg`: git in a terminal UI |
+
 ## Themes
 
 Colors come from one theme across the desktop (GTK apps stay Adwaita-dark, see Fonts and GTK theme). Switch with **Super+Space → Style → Theme**, or:

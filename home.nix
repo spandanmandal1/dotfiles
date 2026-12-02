@@ -92,6 +92,13 @@ in
     zsh-autosuggestions
     zsh-history-substring-search
     zsh-fzf-tab
+
+    # shell tools from Omarchy's defaults (set up in .config/zsh: .zshrc, aliasrc)
+    zoxide            # z <dir>: jump to a folder you've visited; zi: pick with fzf
+    eza               # ll / la / l / lt: ls with icons, git status, folders first
+    bat               # cat with syntax colors (terminal's 16 colors, so it follows the theme)
+    fd                # simpler, faster find; also fzf's file source (Ctrl+T)
+    lazygit           # git in a terminal UI (lg)
     zsh-f-sy-h
     nix-zsh-completions   # tab completion for nix-build, nix-shell, nix-collect-garbage...
 
@@ -161,6 +168,10 @@ in
     # ranger previews code with pygmentize (`-O style=$PYGMENTIZE_STYLE`). "theme" makes the
     # pygmentize wrapper above use the current theme's style (dark or light), not "autumn".
     PYGMENTIZE_STYLE = "theme";
+    # fzf lists files with fd: faster, includes dotfiles, skips .git
+    FZF_DEFAULT_COMMAND = "fd --type f --hidden --exclude .git";
+    FZF_CTRL_T_COMMAND = "fd --type f --hidden --exclude .git";
+    FZF_ALT_C_COMMAND = "fd --type d --hidden --exclude .git";
   };
 
   ##################################################
@@ -345,6 +356,11 @@ in
   ##################################################
 
   home.file.".hushlogin".text = "";
+
+  # bat: use the terminal's 16 colors, so it follows the theme switcher
+  xdg.configFile."bat/config".text = ''
+    --theme=ansi
+  '';
 
   ##################################################
   # Theme switcher (colors for every app; see README "Themes")

@@ -59,11 +59,14 @@ setopt hist_find_no_dups
 zstyle ':completion:*' matcher-list 'm:{a-z}={A-Za-z}'
 zstyle ':completion:*' list-colors "${(s.:.)LS_COLORS}"
 # zstyle ':completion:*' menu no
-zstyle ':fzf-tab:complete:cd:*' fzf-preview 'ls --color $realpath'
+zstyle ':fzf-tab:complete:cd:*' fzf-preview 'eza -1 --color=always --icons=auto $realpath'
 
 # Shell integrations
 eval "$(fzf --zsh)"
 bindkey '^R' fzf-history-widget
+
+# zoxide: `z part-of-path` jumps to a folder you've been to; `zi` picks with fzf
+eval "$(zoxide init zsh)"
 
 # Open buffer line in editor
 autoload -Uz edit-command-line
