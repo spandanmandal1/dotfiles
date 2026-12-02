@@ -12,14 +12,14 @@
     // Same order as Omarchy's shell bar (config/omarchy/shell.json): status icons before
     // the clock, extras after it; right: tray, bluetooth, audio, network, display, power.
     // Mic sits with audio; CPU and power profile (part of Omarchy's power widget) before battery.
+    // Icons appear only when they matter (bluetooth on, mic live, profile not balanced,
+    // apps in the tray). Brightness and CPU live on keys: brightness keys, Super+Shift+T.
     "modules-right": [
-        "group/tray-expander",
+        "tray",
         "bluetooth",
         "pulseaudio#mic",
         "pulseaudio",
         "network",
-        "custom/brightness",
-        "cpu",
         "power-profiles-daemon",
         "battery"
     ],
@@ -87,19 +87,7 @@
         "on-click": "swaync-client -d && pkill -RTMIN+8 waybar"
     },
 
-    // App tray icons hide in a drawer: hover the arrow to open it
-    "group/tray-expander": {
-        "orientation": "inherit",
-        "drawer": {
-            "transition-duration": 600,
-            "children-class": "tray-group-item"
-        },
-        "modules": ["custom/expand-icon", "tray"]
-    },
-    "custom/expand-icon": {
-        "format": "",
-        "tooltip": false
-    },
+    // Tray apps show directly; the module disappears when no app is in the tray
     "tray": {
         "icon-size": 12,
         "spacing": 17
@@ -107,8 +95,8 @@
 
     "bluetooth": {
         "format": "",
-        "format-off": "󰂲",
-        "format-disabled": "󰂲",
+        "format-off": "",          // hidden while off: turn on via Super+Space -> Toggle -> Bluetooth
+        "format-disabled": "",
         "format-connected": "󰂱",
         "format-no-controller": "",
         "tooltip-format": "Bluetooth on, nothing connected\nClick: devices · Right-click: turn off",
@@ -166,24 +154,12 @@
         "on-scroll-down": "playerctl next"
     },
 
-    // Screen brightness: scroll to change; click toggles night light (brightnessctl curve, swayosd pop-up; see hypr/scripts/brightness.sh)
-    "custom/brightness": {
-        "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
-        "exec": "~/.config/hypr/scripts/brightness.sh status",
-        "return-type": "json",
-        "interval": 10,
-        "signal": 9,
-        "on-click": "~/.config/hypr/scripts/nightlight.sh", // click: night light on/off
-        "on-scroll-up": "~/.config/hypr/scripts/brightness.sh up",
-        "on-scroll-down": "~/.config/hypr/scripts/brightness.sh down"
-    },
-
     // Microphone: click to mute, scroll for input volume
     "pulseaudio#mic": {
         "smooth-scrolling-threshold": 2, // touchpad: one swipe = one step, not dozens
         "format": "{format_source}",
         "format-source": "",
-        "format-source-muted": "",
+        "format-source-muted": "",   // hidden while muted; shown (red) while live
         "tooltip-format": "Microphone {source_volume}%",
         "on-click": "~/.config/hypr/scripts/mic-mute.sh",
         "on-scroll-up": "swayosd-client --input-volume +5",
@@ -197,16 +173,9 @@
         "format-icons": {
             "default": "󰓅",
             "performance": "󰓅",
-            "balanced": "󰾅",
+            "balanced": "",          // hidden on balanced; shown for performance / power saver
             "power-saver": "󰌪"
         }
-    },
-
-    "cpu": {
-        "interval": 5,
-        "format": "󰍛",
-        "tooltip-format": "CPU {usage}%",
-        "on-click": "~/.config/waybar/scripts/tui.sh btop"
     },
 
     "battery": {

@@ -42,6 +42,7 @@ bind(mainMod .. " + SHIFT + Q",      "Log out",             exec("command -v hyp
 bind(mainMod .. " + R",              "Restart waybar and swaync", exec("~/.config/waybar/scripts/launch.sh"))
 bind(mainMod .. " + SHIFT + Space",  "Hide/show the bar",   exec("pkill -SIGUSR1 waybar")) -- (Omarchy)
 bind(mainMod .. " + F1",             "Show keybindings",    exec(scripts .. "keybinds.sh"))
+bind(mainMod .. " + SHIFT + T",      "Activity monitor (btop)", exec("~/.config/waybar/scripts/tui.sh btop")) -- (Omarchy)
 bind(mainMod .. " + N",              "Notification center", exec("swaync-client -t"))
 bind(mainMod .. " + CTRL + L",       "Lock screen",         exec("pidof hyprlock || hyprlock")) -- (Omarchy)
 bind(mainMod .. " + ESCAPE",         "Power menu",          exec(scripts .. "powermenu.sh"))          -- (Omarchy)

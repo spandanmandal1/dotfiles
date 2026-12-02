@@ -30,12 +30,9 @@ tooltip {
 }
 
 /* Icons: 13px glyph, centered in a 27px slot, no extra margins, so gaps are even */
-#custom-expand-icon,
 #bluetooth,
 #network,
-#custom-brightness,
 #pulseaudio,
-#cpu,
 #power-profiles-daemon,
 #battery {
   min-width: 27px;
@@ -106,11 +103,9 @@ tooltip {
   opacity: 0.6;
 }
 
-/* Microphone and Bluetooth: dimmed while muted / off */
-#pulseaudio.mic.source-muted,
-#bluetooth.off,
-#bluetooth.disabled {
-  opacity: 0.5;
+/* Microphone: only shown while live, in red as a privacy warning */
+#pulseaudio.mic {
+  color: @red;
 }
 
 #battery.warning {
@@ -119,4 +114,11 @@ tooltip {
 
 #battery.critical {
   color: @red;
+}
+
+/* Power profile: no icon on balanced, so don't keep its slot either */
+#power-profiles-daemon.balanced {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
 }

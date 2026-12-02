@@ -28,7 +28,7 @@ capture() {
 toggle() {
   idle=$(pgrep -x hypridle >/dev/null && echo on || echo off)
   case $(pick "Toggle" "󰖚  Night light" "󰂛  Do not disturb" "󰍜  Top bar" "󰒲  Idle lock (now: $idle)" \
-    "󰂵  Window transparency" "󰍉  Reset zoom" "󰾆  Performance mode" "󰊓  Full-screen desktop") in
+    "󰂵  Window transparency" "󰍉  Reset zoom" "󰾆  Performance mode" "󰊓  Full-screen desktop" "󰂯  Bluetooth" "󰍬  Microphone" "󰓅  Power profile") in
     *Night*)   "$scripts/nightlight.sh" ;;
     *disturb)  swaync-client -d >/dev/null && pkill -RTMIN+8 waybar ;;
     *bar)      pkill -SIGUSR1 waybar ;;
@@ -38,6 +38,10 @@ toggle() {
     *zoom)     hyprctl dispatch 'function() hl.config({ cursor = { zoom_factor = 1 } }) end' >/dev/null ;;
     *Performance*) hyprctl dispatch performance_toggle >/dev/null ;;
     *Full-screen*) hyprctl dispatch fullscreen_desktop_toggle >/dev/null ;;
+    *Bluetooth) if bluetoothctl show | grep -q 'Powered: yes'; then bluetoothctl power off >/dev/null && notify-send -a Bluetooth "Bluetooth off"
+                else bluetoothctl power on >/dev/null && notify-send -a Bluetooth "Bluetooth on"; fi ;;
+    *Microphone) "$scripts/mic-mute.sh" ;;
+    *"Power profile") "$scripts/power-profile.sh" ;;
     *) back ;;
   esac
 }
