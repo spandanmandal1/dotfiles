@@ -33,6 +33,17 @@ run "update-appimages.sh" bash -n update-appimages.sh
 run "rofi/launcher.sh" bash -n .config/rofi/launcher.sh
 run "waybar/scripts/launch.sh" bash -n .config/waybar/scripts/launch.sh
 
+# pacman package lists: a warning, not a failure (the switch still goes ahead)
+if command -v pacman >/dev/null; then
+  if [ "$(pacman -Qqen)" = "$(cat pkglist.txt)" ] &&
+     [ "$(pacman -Qqem | grep -v -- '-debug$')" = "$(cat pkglist-aur.txt)" ]; then
+    echo "ok    pacman package lists"
+  else
+    echo "warn  pacman package lists are out of date. Update them with:"
+    echo "      pacman -Qqen > pkglist.txt && pacman -Qqem | grep -v -- '-debug\$' > pkglist-aur.txt"
+  fi
+fi
+
 if [ $fail -eq 0 ]; then
   echo "All checks passed."
 else

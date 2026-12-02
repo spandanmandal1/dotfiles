@@ -55,6 +55,15 @@ in
 
   programs.home-manager.enable = true;
 
+  # Weekly: delete Home Manager generations older than 30 days, then unused store paths.
+  # Rollback still works within the last 30 days. Run now: systemctl --user start nix-gc
+  nix.gc = {
+    automatic = true;
+    dates = "weekly";
+    options = "--delete-older-than 30d";
+    randomizedDelaySec = "1h";
+  };
+
   ##################################################
   # Packages
   ##################################################

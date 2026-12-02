@@ -11,6 +11,8 @@ dotfiles/
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
 ├── check.sh             # checks config before switching (run by the `hms` alias)
+├── pkglist.txt          # pacman packages installed explicitly (official repos)
+├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
 ├── .config/
 │   ├── hypr/            # Hyprland (Lua, 0.57+)
 │   │   ├── hyprland.lua # entry point, requires modules in order
@@ -101,6 +103,29 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
 
 After moving a tool to Nix, the pacman copy can be removed with `sudo pacman -Rs <name>`.
+
+### pacman package lists
+
+Nix rebuilds its half from `home.nix`; the pacman half is recorded in `pkglist.txt` (official repos) and `pkglist-aur.txt` (AUR, `-debug` packages left out). `check.sh` prints a `warn` line when they no longer match what's installed. That's only a warning: `hms` still switches.
+
+```bash
+# update after installing/removing packages
+pacman -Qqen > pkglist.txt && pacman -Qqem | grep -v -- '-debug$' > pkglist-aur.txt
+
+# new machine (after installing paru)
+sudo pacman -S --needed - < pkglist.txt
+paru -S --needed - < pkglist-aur.txt
+```
+
+### Nix garbage collection
+
+`nix.gc` in `home.nix` runs a weekly user timer: it deletes Home Manager generations older than 30 days, then removes store paths nothing uses. Rollback to any generation from the last 30 days still works.
+
+```bash
+systemctl --user start nix-gc          # run now
+systemctl --user list-timers nix-gc
+journalctl --user -u nix-gc
+```
 
 ## Default apps
 
