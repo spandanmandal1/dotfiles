@@ -11,6 +11,10 @@ hl.config({
         kb_options = "",
         kb_rules   = "",
 
+        -- Faster key repeat, as in Omarchy: 40 per second after 250 ms
+        repeat_rate  = 40,
+        repeat_delay = 250,
+
         follow_mouse = 1,
 
         sensitivity = 0, -- -1.0 - 1.0, 0 means no modification.

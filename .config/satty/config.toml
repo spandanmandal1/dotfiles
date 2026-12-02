@@ -1,0 +1,10 @@
+# Screenshot editor (Shift+Print: select a region, then annotate). Idea from Omarchy.
+# Ctrl+C copies, Ctrl+S saves to the same folder as hyprshot (HYPRSHOT_DIR).
+[general]
+early-exit = true
+initial-tool = "arrow"
+copy-command = "wl-copy"
+output-filename = "~/Pictures/screenshorts/satty-%Y-%m-%d_%H-%M-%S.png"
+
+[font]
+family = "JetBrainsMono Nerd Font"

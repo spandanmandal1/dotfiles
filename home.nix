@@ -183,6 +183,7 @@ in
   home.file.".config/zsh".source = ./.config/zsh;
   home.file.".config/alacritty".source = ./.config/alacritty;
   home.file.".config/swayosd".source = ./.config/swayosd;
+  home.file.".config/satty".source = ./.config/satty;
   home.file.".config/ranger/rc.conf".source = ./.config/ranger/rc.conf;
   home.file.".config/ranger/plugins/__init__.py".text = "";
   home.file.".config/ranger/plugins/ranger_devicons".source = ranger-devicons;  # flake input

@@ -10,6 +10,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("awww-daemon")
     hl.exec_cmd("waybar")
     hl.exec_cmd("swaync") -- notifications; from Nix, nothing else starts it (Super+R restarts both)
+    hl.exec_cmd("hypridle") -- lock after 5 min idle, screen off after 5.5, lock before suspend (hypridle.conf)
     hl.exec_cmd("swayosd-server") -- volume/brightness pop-ups (swayosd-client in keybinding.lua)
 
     -- Clipboard

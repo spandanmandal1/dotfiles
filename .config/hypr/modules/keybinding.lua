@@ -42,6 +42,15 @@ bind(mainMod .. " + R",              "Restart waybar and swaync", exec("~/.confi
 bind(mainMod .. " + SHIFT + Space",  "Hide/show the bar",   exec("pkill -SIGUSR1 waybar")) -- (Omarchy)
 bind(mainMod .. " + F1",             "Show keybindings",    exec(scripts .. "keybinds.sh"))
 bind(mainMod .. " + N",              "Notification center", exec("swaync-client -t"))
+bind(mainMod .. " + CTRL + L",       "Lock screen",         exec("pidof hyprlock || hyprlock")) -- (Omarchy)
+bind(mainMod .. " + ESCAPE",         "Power menu",          exec(scripts .. "powermenu.sh"))          -- (Omarchy)
+
+-- Notifications (Omarchy); xkb names the comma key "comma"
+bind(mainMod .. " + comma",               "Notification: open / run its action", exec("swaync-client -a 0"))
+bind(mainMod .. " + ALT + comma",         "Notification: dismiss latest",        exec("swaync-client --close-latest"))
+bind(mainMod .. " + SHIFT + comma",       "Notifications: dismiss all",          exec("swaync-client -C"))
+bind(mainMod .. " + SHIFT + ALT + comma", "Notification history",                exec("swaync-client -t"))
+bind(mainMod .. " + CTRL + ALT + comma",  "Do not disturb on/off",               exec("swaync-client -d && pkill -RTMIN+8 waybar"))
 
 -------------------------------------------------------------------------------
 -- Windows and layout
@@ -167,6 +176,7 @@ bind(mainMod .. " + SHIFT + V", "Clipboard history", exec([[sh -c 'cliphist list
 bind("Print",                         "Screenshot: region",       exec("hyprshot -m region"))
 bind(mainMod .. " + Print",           "Screenshot: full screen",  exec("hyprshot -m output"))
 bind(mainMod .. " + SHIFT + Print",   "Screenshot: active window", exec("hyprshot -m window"))
+bind("SHIFT + Print",                 "Screenshot: region, then edit (satty)", exec("hyprshot -m region --raw | satty --filename -")) -- (Omarchy)
 bind(mainMod .. " + CTRL + Print",    "Copy text from screen (OCR)", exec(scripts .. "ocr.sh"))   -- (Omarchy)
 bind(mainMod .. " + ALT + Print",     "Color picker",             exec("pkill hyprpicker || hyprpicker -a")) -- (Omarchy)
 bind("ALT + Print",                   "Start/stop screen recording", exec(scripts .. "record.sh")) -- (Omarchy)

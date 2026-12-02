@@ -20,7 +20,7 @@ dotfiles/
 │   │   │                # keybinding, layout, misc, monitors, permission,
 │   │   │                # programs, windowrules
 │   │   └── scripts/     # ocr, record, nightlight, keybinds (bound in keybinding.lua)
-│   ├── waybar/  rofi/  swaync/  swayosd/  zsh/  newsboat/  alacritty/
+│   ├── waybar/  rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
 │   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); theme from the flake input
 │   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
@@ -187,6 +187,13 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Alt+Print` | Start / stop screen recording of the focused monitor with audio, to `~/Videos` |
 | `Super+F5` | Night light on/off (hyprsunset 3000K) |
 | `Super+Shift+W` | Omawrite (Markdown writer) |
+| `Super+Ctrl+L` | Lock screen (hyprlock, `hypr/hyprlock.conf`) |
+| `Super+Escape` | Power menu: lock, suspend, log out, restart, shut down (`hypr/scripts/powermenu.sh`) |
+| `Super+,` / `Super+Alt+,` / `Super+Shift+,` | Notification: run its action / dismiss latest / dismiss all |
+| `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
+| `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
+
+Idle (`hypr/hypridle.conf`, hypridle started in autostart): lock after 5 minutes, screen off 30 s later, and lock before suspend. Key repeat is 40/s after 250 ms (`input.lua`), as in Omarchy. hyprlock, hypridle and satty come from pacman; hyprlock and hypridle still use the classic `.conf` format, not Lua.
 
 Bar: Omarchy's classic Waybar look (thin, full width, icons only; ported from Omarchy v3.8.4, its last Waybar release). Left: Arch icon (click: apps, right-click: terminal) and workspaces (scroll to switch). Center, as in Omarchy: status icons before the clock, then the clock (hover: calendar, click: date, scroll: other timezones, set in `timezones`), status icons that appear only while recording, night light or do-not-disturb is on (click one to turn it off), and now playing when a player is running (click: play/pause, middle: next, scroll: previous/next). Right, in Omarchy's order: tray apps behind the arrow (hover to open), bluetooth (click: `bluetui`, right-click: radio on/off), microphone (click: mute via `hypr/scripts/mic-mute.sh`, since swayosd 0.3.1 can't mute the mic; scroll: input volume), audio (click: pavucontrol, right-click: mute, scroll: volume), network (click: `nmtui`), brightness (scroll; click: night light on/off; `hypr/scripts/brightness.sh`: brightnessctl on a curve, swayosd only shows the pop-up, since swayosd's own brightness is linear with a 5% floor), CPU (click: btop), power profile (click: cycle; needs `tlp-pd`), battery (hover: time left, click: percentage). The TUIs open floating via `waybar/scripts/tui.sh`. No sliders in the bar: Waybar's slider modules jump while dragging (the level reported back lags behind), so use scroll or pavucontrol; Omarchy also keeps sliders in separate panels.
 
