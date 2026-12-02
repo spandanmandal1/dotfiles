@@ -11,6 +11,7 @@ dotfiles/
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
 ├── check.sh             # checks config before switching (run by the `hms` alias)
+├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
 ├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
 ├── .config/
@@ -167,6 +168,18 @@ systemctl --user start nix-gc          # run now
 systemctl --user list-timers nix-gc
 journalctl --user -u nix-gc
 ```
+
+## Firewall
+
+`firewall.sh` sets up ufw like Omarchy's firewall: everything incoming is blocked, everything outgoing allowed, and only these are open: LocalSend (53317), Syncthing (22000, 21027/udp) and mDNS (5353/udp, printers and devices). It's system-wide, so it's a script you run rather than part of `home.nix`:
+
+```bash
+sudo pacman -S ufw          # once
+sudo ./firewall.sh          # apply (re-running resets to exactly these rules)
+sudo ufw status verbose     # see what's open
+```
+
+To open something else: `sudo ufw allow <port>`, then add the same line to `firewall.sh` so a new machine gets it. Ports published with `docker run -p` bypass ufw (Docker writes its own rules).
 
 ## Default apps
 
