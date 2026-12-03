@@ -412,6 +412,17 @@ in
   home.file.".config/swaync/style.css".source    = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/swaync/style.css";
   home.file.".config/swaync/icons".source        = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/swaync/icons";
   home.file.".config/swaync/themes".source       = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/swaync/themes";
+  # these three used to be real folders of Nix store links; Home Manager won't put a link
+  # where a folder is, so remove such a folder first, but only if it holds nothing else
+  home.activation.liveLinkFolders = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+    for d in waybar/scripts swaync/icons swaync/themes; do
+      p="$HOME/.config/$d"
+      if [ -d "$p" ] && [ ! -L "$p" ] &&
+         [ -z "$(${pkgs.findutils}/bin/find "$p" -not -type d -not -lname '/nix/store/*')" ]; then
+        run rm -r "$p"
+      fi
+    done
+  '';
   home.file.".config/swayosd" = { source = ./.config/swayosd; recursive = true; };
   home.file.".config/waybar/theme.css".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/theme/current/waybar.css";
