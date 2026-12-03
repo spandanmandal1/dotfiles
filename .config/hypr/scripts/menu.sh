@@ -57,7 +57,7 @@ style() {
 }
 
 main() {
-  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰀠  Reminders" "󰌌  Keybindings" "󰐥  System") in
+  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰀠  Reminders" "󰌌  Keybindings" "󰁨  Fix it" "󰐥  System") in
     *Apps)        exec bash "$HOME/.config/rofi/launcher.sh" ;;
     *Capture)     capture ;;
     *Share)       exec "$scripts/share.sh" ;;
@@ -69,6 +69,7 @@ main() {
                     *) back ;;
                   esac ;;
     *Keybindings) exec "$scripts/keybinds.sh" ;;
+    *"Fix it")    exec "$scripts/fixit.sh" ;;
     *System)      exec "$scripts/powermenu.sh" ;;
   esac
 }
