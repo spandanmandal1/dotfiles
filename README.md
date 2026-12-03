@@ -41,7 +41,7 @@ git add -N .                                       # only after creating new fil
 hms                                                # check, switch, apply
 ```
 
-`hms` (function in `.config/zsh/functionrc`) registers new files with git (`git add -N .`: the flake only sees files git knows, and this marks them without staging their content), runs `./check.sh`, and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. Then it applies the result: Hyprland reloads its config and the bar and notifications restart (as Super+R). `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
+`hms` (`hms.sh`, alias in `.config/zsh/aliasrc`; `update` runs it too) registers new files with git (`git add -N .`: the flake only sees files git knows, and this marks them without staging their content), runs `./check.sh`, and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. Then it applies the result: Hyprland reloads its config and the bar and notifications restart (as Super+R). `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
 
 | Check | Catches |
 |---|---|

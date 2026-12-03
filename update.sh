@@ -5,7 +5,7 @@
 #   1. checks free space (stops below 3 GB) and asks for the sudo password once
 #   2. pacman: keyring first, then the whole system (pacman shows the list and asks)
 #   3. AUR packages (paru)
-#   4. Nix: `nix flake update`, then check.sh + home-manager switch. If a check
+#   4. Nix: `nix flake update`, then hms.sh (check, switch, apply). If a check
 #      fails, flake.lock goes back to how it was and nothing is switched.
 #   5. lists orphaned packages and offers to remove them
 #   6. rewrites pkglist.txt / pkglist-aur.txt; commits them with flake.lock (local
@@ -68,7 +68,7 @@ if (( nix )); then
   if nix flake update; then
     if git diff --quiet flake.lock; then
       echo "flake.lock already up to date"
-    elif ./check.sh && home-manager switch --flake "$PWD#spandan"; then
+    elif ./hms.sh; then   # check, switch, reload Hyprland, restart the bar
       echo "Switched to the new packages"
     else
       git checkout -- flake.lock
