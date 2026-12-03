@@ -150,6 +150,7 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - anything not open source (e.g. terraform)
 - `nodejs`/`npm` (with Nix, `npm install -g` can't write to the store)
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
+- `zbar` (QR reader for `hypr/scripts/qr.sh`): Nix's build pulls in ~360 MB of ImageMagick/Qt, pacman's is under 1 MB plus graphicsmagick
 
 After moving a tool to Nix, the pacman copy can be removed with `sudo pacman -Rs <name>`.
 
@@ -266,6 +267,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Shift+Backspace` | Gaps and borders on/off |
 | `Super+Shift+Space` | Hide / show the bar |
 | `Super+Ctrl+Print` | Copy text from a screen area (OCR, tesseract English only) |
+| `Super+Shift+Alt+Print` | Read a QR code in a screen area (also Super+Space → Capture): copied to the clipboard only, never shown in the notification, since QR codes often hold 2FA secrets or Wi-Fi passwords (`hypr/scripts/qr.sh`, zbar from pacman) |
 | `Super+Alt+Print` | Color picker (hyprpicker, copies the color) |
 | `Alt+Print` | Start / stop screen recording of the focused monitor with audio, to `~/Videos` |
 | `Super+F5` | Night light on/off (hyprsunset 3000K) |
@@ -285,7 +287,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Alt+Shift+L` / `Alt+Shift+D` | With a browser focused: copy the page's URL / download its video with yt-dlp into `~/Videos` (`hypr/scripts/browser-url.sh` sends Ctrl+L, Ctrl+C, Esc; logs: `journalctl --user -u 'video-dl-*'`) |
 | `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it into the focused window, Shift+Enter shows more actions such as copy) |
 | `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
-| `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
+| `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive; also *Wi-Fi QR code*, which shows the current network as a QR code a phone can scan to join (`hypr/scripts/wifi-qr.sh`, also right-click the bar's network icon) (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
 
 Text size: **Super+Space → Style → Text size** (or `textsize 125`, `textsize up`/`down`) scales GTK apps, the bar, Alacritty, kitty and rofi together from one percentage (`hypr/scripts/textsize.sh`, from Omarchy's idea). GTK apps and the bar follow `text-scaling-factor` (the bar's font sizes are in pt for that); the terminals and rofi import files from `~/.local/state/textsize/` (at 100%: terminals 16, rofi 12). `home.nix` writes 100% once on a new machine.
 

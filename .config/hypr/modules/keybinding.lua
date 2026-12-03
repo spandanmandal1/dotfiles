@@ -232,6 +232,7 @@ bind(mainMod .. " + SHIFT + Print",   "Screenshot: active window", exec("hyprsho
 bind("SHIFT + Print",                 "Screenshot: region, then edit (satty)", exec("hyprshot -m region --raw | satty --filename -")) -- (Omarchy)
 bind(mainMod .. " + CTRL + Print",    "Copy text from screen (OCR)", exec(scripts .. "ocr.sh"))   -- (Omarchy)
 bind(mainMod .. " + ALT + Print",     "Color picker",             exec("pkill hyprpicker || hyprpicker -a")) -- (Omarchy)
+bind(mainMod .. " + SHIFT + ALT + Print", "Read a QR code on screen (copies it)", exec(scripts .. "qr.sh")) -- (Omarchy)
 bind("ALT + Print",                   "Start/stop screen recording", exec(scripts .. "record.sh")) -- (Omarchy)
 
 -------------------------------------------------------------------------------
