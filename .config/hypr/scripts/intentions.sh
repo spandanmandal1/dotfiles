@@ -40,7 +40,7 @@ if [[ ${1:-} == add ]]; then
   fi
   # each choice shows when to use it; the name (before " — ") goes into the note as a [[link]]
   status=$(pick "Status: where is it now?" \
-    "Current — doing it now (Paused after 14 days untouched)" \
+    "Current — doing it now" \
     "Completed — finished" \
     "Planning — want to do it, not started yet" \
     "Dropped — decided not to do it") || exit 0
