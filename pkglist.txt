@@ -33,6 +33,7 @@ git
 gnome-calendar
 gnome-keyring
 grub
+gvfs
 hypridle
 hyprland
 hyprlock
@@ -46,6 +47,7 @@ jdk-openjdk
 jq
 kdeconnect
 kdenlive
+kernel-modules-hook
 kitty
 lact
 lib32-gcc-libs

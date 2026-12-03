@@ -11,7 +11,7 @@ dotfiles/
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
-├── check.sh             # checks config before switching (run by the `hms` alias)
+├── check.sh             # checks config before switching (run by `hms`)
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
 ├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
@@ -38,10 +38,10 @@ dotfiles/
 ```bash
 cd ~/dotfiles
 git add -N .                                       # only after creating new files: lets the flake see them (stages nothing)
-hms                                                # check, then switch
+hms                                                # check, switch, apply
 ```
 
-`hms` (alias in `.config/zsh/aliasrc`) runs `./check.sh` and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
+`hms` (function in `.config/zsh/functionrc`) registers new files with git (`git add -N .`: the flake only sees files git knows, and this marks them without staging their content), runs `./check.sh`, and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. Then it applies the result: Hyprland reloads its config and the bar and notifications restart (as Super+R). `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
 
 | Check | Catches |
 |---|---|
@@ -54,7 +54,7 @@ hms                                                # check, then switch
 
 A failed check prints `FAIL` with the error and nothing is switched. Plain `home-manager switch` still works if you need to skip the checks.
 
-Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `btop/btop.conf` and `kitty` are live-linked: `~/.config/<name>` *is* the folder here, so edits work without `hms`, and anything the app writes itself (btop settings, `kitten themes`) shows up in `git status` here.
+Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `btop/btop.conf`, `kitty`, and the files of `waybar` and `swaync` are live-linked: `~/.config/<name>` *is* the file or folder here, so edits work without `hms`, and anything the app writes itself (btop settings, `kitten themes`) shows up in `git status` here. Waybar reloads `style.css` as soon as you save; its `config.jsonc` and scripts, and swaync, take **Super+R**. Live-linked files skip `check.sh`, so a typo shows up straight away instead of at the next `hms`.
 
 Keep Home Manager config in `home.nix` (one `####` section per topic). Don't split it into extra `.nix` modules.
 
@@ -150,6 +150,9 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - anything not open source (e.g. terraform)
 - `nodejs`/`npm` (with Nix, `npm install -g` can't write to the store)
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
+- `polkit-gnome`: the password prompt for GUI apps that need root, started in `modules/autostart.lua`
+- `gvfs`: Thunar's drives in the sidebar, Trash and eject button (USB drives mount by themselves via `udiskie`, started in `modules/autostart.lua`)
+- `kernel-modules-hook` (+ `sudo systemctl enable linux-modules-cleanup`): after a kernel update the running kernel keeps its modules, so USB drives, Wi-Fi and Bluetooth keep working until you reboot, whenever suits you
 - `zbar` (QR reader for `hypr/scripts/qr.sh`): Nix's build pulls in ~360 MB of ImageMagick/Qt, pacman's is under 1 MB plus graphicsmagick
 
 After moving a tool to Nix, the pacman copy can be removed with `sudo pacman -Rs <name>`.

@@ -403,8 +403,27 @@ in
 
   home.file.".config/theme".source = ./.config/theme;
 
-  home.file.".config/waybar" = { source = ./.config/waybar; recursive = true; };
-  home.file.".config/swaync" = { source = ./.config/swaync; recursive = true; };
+  # waybar and swaync: live links to the repo, file by file (their colors file above sits
+  # in the same folder), so an edit applies without hms: waybar reloads style.css by
+  # itself; config.jsonc / scripts take Super+R; swaync: Super+R (or swaync-client -rs)
+  home.file.".config/waybar/config.jsonc".source = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/waybar/config.jsonc";
+  home.file.".config/waybar/style.css".source    = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/waybar/style.css";
+  home.file.".config/waybar/scripts".source      = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/waybar/scripts";
+  home.file.".config/swaync/config.json".source  = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/swaync/config.json";
+  home.file.".config/swaync/style.css".source    = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/swaync/style.css";
+  home.file.".config/swaync/icons".source        = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/swaync/icons";
+  home.file.".config/swaync/themes".source       = config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/swaync/themes";
+  # these three used to be real folders of Nix store links; Home Manager won't put a link
+  # where a folder is, so remove such a folder first, but only if it holds nothing else
+  home.activation.liveLinkFolders = lib.hm.dag.entryBefore [ "checkLinkTargets" ] ''
+    for d in waybar/scripts swaync/icons swaync/themes; do
+      p="$HOME/.config/$d"
+      if [ -d "$p" ] && [ ! -L "$p" ] &&
+         [ -z "$(${pkgs.findutils}/bin/find "$p" -not -type d -not -lname '/nix/store/*')" ]; then
+        run rm -r "$p"
+      fi
+    done
+  '';
   home.file.".config/swayosd" = { source = ./.config/swayosd; recursive = true; };
   home.file.".config/waybar/theme.css".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/theme/current/waybar.css";
@@ -413,10 +432,14 @@ in
   home.file.".config/swayosd/theme.css".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/theme/current/swayosd.css";
 
-  # New machine: write the default theme (Catppuccin) once, so every app has its colors.
-  # After that, the chosen theme stays across switches.
+  # Theme colors: a new machine gets the default theme (Catppuccin); after that the chosen
+  # theme is kept, but its files are written again on every switch, so changes to the
+  # templates (e.g. a new color in waybar.css.tpl) apply without switching themes.
+  # --no-reload: only files are written; apps and the wallpaper are left alone.
   home.activation.theme = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    if [ ! -e "$HOME/.local/state/theme/current/name" ]; then
+    if [ -e "$HOME/.local/state/theme/current/name" ]; then
+      run ${pkgs.bash}/bin/bash ${./.config/theme}/theme.sh set "$(cat "$HOME/.local/state/theme/current/name")" --no-reload
+    else
       run ${pkgs.bash}/bin/bash ${./.config/theme}/theme.sh set catppuccin --no-reload
     fi
     # same for the text size (Super+Space -> Style -> Text size): terminals and rofi

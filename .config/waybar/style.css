@@ -1,12 +1,15 @@
 /* Look ported from Omarchy (https://github.com/omacom/omarchy, MIT): the v3.8.4 Waybar
    style, with sizes matched to the current Omarchy shell bar (shell/Commons/Style.qml):
    26px bar, 12px text, 8px edges, 13px icon glyphs centered in 27px slots,
-   20px workspace buttons, 21px status-icon slots. Colors: theme.css (theme switcher). */
+   20px workspace buttons, 21px status-icon slots. Colors: theme.css (theme switcher).
+   Riced on top: floating islands (transparent bar, the left / center / right groups are
+   rounded blocks; the gap to the screen edges is margin-* in config.jsonc), the active
+   workspace in an accent pill, hover highlights, tooltips like the notifications. */
 
 @import "theme.css"; /* colors from the theme switcher (~/.config/theme/theme.sh) */
 
 * {
-  background-color: @background;
+  background-color: transparent;
   color: @foreground;
 
   border: none;
@@ -17,17 +20,47 @@
   font-size: 9pt;
 }
 
-tooltip {
-  padding: 2px;
+window#waybar {
+  background-color: transparent;
 }
 
-/* 8px from the screen edges */
-.modules-left {
-  margin-left: 8px;
-}
-
+/* The three islands */
+.modules-left,
+.modules-center,
 .modules-right {
-  margin-right: 8px;
+  background-color: @background;
+  border: 1px solid @selection;
+  border-radius: 10px;
+  padding: 0 6px;
+}
+
+/* Tooltips: flat, like the notifications and the launcher */
+tooltip {
+  background-color: @background;
+  border: 2px solid @selection;
+  border-radius: 4px;
+}
+
+tooltip label {
+  padding: 4px 6px;
+}
+
+/* Hover: a soft highlight behind whatever is under the pointer */
+#custom-controls-arrow:hover,
+#bluetooth:hover,
+#network:hover,
+#pulseaudio:hover,
+#power-profiles-daemon:hover,
+#battery:hover,
+#clock:hover,
+#mpris:hover,
+#custom-recording:hover,
+#custom-nightlight:hover,
+#custom-reminder:hover,
+#custom-dnd:hover,
+#custom-updates:hover {
+  background-color: alpha(@foreground, 0.1);
+  border-radius: 6px;
 }
 
 /* Icons: 13px glyph, centered in a 27px slot, no extra margins, so gaps are even */
@@ -45,9 +78,9 @@ tooltip {
   font-size: 9.75pt;
 }
 
-/* Battery shows "NN% icon" when plugged in: keep it from touching the edge */
+/* Battery: always "icon NN%" */
 #battery {
-  padding: 0 2px;
+  padding: 0 4px;
 }
 
 /* Tray apps (inside the drawer) */
@@ -55,12 +88,13 @@ tooltip {
   margin: 0 4px;
 }
 
-/* Workspaces: 20px buttons, 1px apart */
+/* Workspaces: round buttons; the active one is an accent pill with its number */
 #workspaces button {
   all: initial;
-  min-width: 20px;
-  margin: 0 0.5px;
+  min-width: 22px;
+  margin: 4px 1px;
   padding: 0;
+  border-radius: 999px;
 }
 
 #workspaces button label {
@@ -71,9 +105,25 @@ tooltip {
   opacity: 0.5;
 }
 
+#workspaces button:hover {
+  background-color: alpha(@foreground, 0.1);
+}
+
+#workspaces button.active {
+  background-color: @accent;
+  min-width: 30px;
+  opacity: 1;
+}
+
+#workspaces button.active label {
+  color: @background;
+  font-weight: bold;
+}
+
 /* Clock: text size, centered as one block */
 #clock {
-  margin: 0 6px;
+  margin: 0 4px;
+  padding: 0 4px;
 }
 
 /* Status icons (recording, night light, reminders, do not disturb, updates): 21px slot, 13px glyph,
@@ -105,7 +155,8 @@ tooltip {
 
 /* Now playing, next to the clock */
 #mpris {
-  margin-left: 8px;
+  margin-left: 4px;
+  padding: 0 4px;
 }
 
 #mpris.paused {
