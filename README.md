@@ -266,6 +266,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
 | `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, keybindings, system. Esc in a submenu goes back |
+| `Super+Space` → Fix it | Wi-Fi (unblock, radio on, rescan), audio (restart PipeWire/WirePlumber), Bluetooth (unblock, `sudo systemctl restart bluetooth` in a small terminal: no polkit agent), restart the focused app (asks first; AppImages restart from their file) (`hypr/scripts/fixit.sh`) |
 | `Super+Alt+O` | Pop the window out: float 1300x900, centered, pinned on every workspace (e.g. a video); again to put it back |
 | `Super+Ctrl+R` / `Super+Ctrl+Alt+R` | Reminder: a guided menu: pick *5 minutes … 2 hours*, *At a specific time…* or *Other duration…* (or type a time into the list), then type what to be reminded of. Times can be written naturally: `25`, `25 min`, `1h30m`, `2 hours`, `17:45`, `5pm`. / List and cancel (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |
 | `Super+Ctrl+Alt+T` / `Super+Ctrl+Alt+B` | Notice: date and time / battery, time left, power profile (`hypr/scripts/notices.sh`) |
