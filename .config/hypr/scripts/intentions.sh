@@ -4,8 +4,9 @@
 # intentions timer (home.nix); catches up at login if the laptop was off.
 #   intentions.sh           notify about items that newly went Paused or Dropped
 #   intentions.sh status    print every item with its status (changes nothing)
+#   intentions.sh add       add an item from rofi (name, status, pattern; last = today)
 #
-# Read-only: it never edits notes (no Syncthing conflicts with the phone). The status
+# Apart from `add`, read-only: it never edits notes (no Syncthing conflicts with the phone). The status
 # rules are the same as the Base's formulas, so both show the same thing:
 #   an item = a note with categories [[Intentions]], or a `Pending -` note
 #   touched = its `last` date, else when the note file was last changed
@@ -16,6 +17,44 @@
 
 export INTENTIONS_VAULT="${INTENTIONS_VAULT:-$HOME/Documents/Obsidian/understanding}"
 export INTENTIONS_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/intentions"
+
+# add (Super+Space -> Intentions -> Add): asks in rofi for the name, status and pattern,
+# then creates References/<name>.md with last = today. The only time this script writes
+# to the vault, and only a new note, never an existing one.
+if [[ ${1:-} == add ]]; then
+  theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi"
+  pick() { printf '%s\n' "${@:2}" | rofi -dmenu -i -no-custom -p "" -theme "$theme" \
+    -theme-str "entry { width: 420px; placeholder: \"$1\"; }"; }
+  ask() { rofi -dmenu -p "" -theme "$theme" \
+    -theme-str "listview { enabled: false; } entry { width: 420px; placeholder: \"$1\"; }" </dev/null; }
+
+  name=$(ask "Name (book, course, project…)") || exit 0
+  # characters Obsidian can't use in note names or links, or Android can't store
+  name=$(printf '%s' "$name" | tr -d '/\\:*?"<>|#^[]' | tr -s ' ' | sed 's/^ *//; s/ *$//')
+  [[ -n $name ]] || exit 0
+  file="$INTENTIONS_VAULT/References/$name.md"
+  if [[ -e $file ]]; then
+    notify-send -a Intentions "Already on the list" "$name"
+    exit 1
+  fi
+  status=$(pick "Status" "[[Current]]" "[[Completed]]" "[[Planning]]" "[[Dropped]]") || exit 0
+  pattern=$(pick "Pattern (Esc: none)" "[[Collecting]]" "[[Preparing]]" "[[Consuming]]" "[[Planning]]" "[[Postponing]]") || pattern=""
+  why=""
+  if [[ $status == "[[Dropped]]" ]]; then why=$(ask "Why dropped? (optional)") || why=""; fi
+  today=$(date +%F)
+
+  mkdir -p "$INTENTIONS_VAULT/References"
+  {
+    printf -- '---\ncategories:\n  - "[[Intentions]]"\n'
+    printf 'status: "%s"\n' "$status"
+    if [[ -n $pattern ]]; then printf 'pattern: "%s"\n' "$pattern"; else printf 'pattern:\n'; fi
+    printf 'last: %s\n' "$today"
+    if [[ -n $why ]]; then printf 'why: "%s"\n' "${why//\"/\'}"; else printf 'why:\n'; fi
+    printf 'topics: []\ncreated: %s\n---\n' "$today"
+  } >"$file"
+  notify-send -a Intentions "Added: $name" "${status//[\[\]]/}${pattern:+ · ${pattern//[\[\]]/}}"
+  exit 0
+fi
 
 exec python3 -I - "${1:-notify}" <<'EOF'
 import datetime as dt, json, os, re, subprocess, sys

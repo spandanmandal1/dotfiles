@@ -65,7 +65,7 @@ style() {
 }
 
 main() {
-  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰀠  Reminders" "󰌌  Keybindings" "󰁨  Fix it" "󰐥  System") in
+  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰀠  Reminders" "󰄲  Intentions" "󰌌  Keybindings" "󰁨  Fix it" "󰐥  System") in
     *Apps)        exec bash "$HOME/.config/rofi/launcher.sh" ;;
     *Capture)     capture ;;
     *Share)       exec "$scripts/share.sh" ;;
@@ -74,6 +74,11 @@ main() {
     *Reminders)   case $(pick "Reminders" "󰀠  Set a reminder" "󰄉  Pending reminders") in
                     *Set*) exec "$scripts/reminder.sh" set ;;
                     *Pending*) exec "$scripts/reminder.sh" list ;;
+                    *) back ;;
+                  esac ;;
+    *Intentions)  case $(pick "Intentions" "󰐕  Add" "󰄲  Open the list") in
+                    *Add)  exec "$scripts/intentions.sh" add ;;
+                    *list) exec xdg-open "obsidian://open?vault=understanding&file=Categories%2FIntentions" ;;
                     *) back ;;
                   esac ;;
     *Keybindings) exec "$scripts/keybinds.sh" ;;
