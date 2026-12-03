@@ -10,6 +10,7 @@ dotfiles/
 ├── home.nix             # packages, env vars, symlinks, AppImages, noisy user service
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
+├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
 ├── check.sh             # checks config before switching (run by the `hms` alias)
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
@@ -291,8 +292,13 @@ Omawrite comes from the AUR (`paru -S omawrite`), hyprpicker from pacman. Omawri
 ## Updates
 
 ```bash
-sudo pacman -Syu        # upgrades hyprland + its libs together
+update                  # everything (alias for ./update.sh)
+update --no-nix         # only pacman + AUR
 ```
+
+`update.sh` (steps adapted from Omarchy's `omarchy-update`): checks there are 3 GB free, asks for the sudo password once, updates the keyring then the whole system with pacman (it shows the list and asks), AUR packages with paru, then `nix flake update` followed by `check.sh` and `home-manager switch` (if a check fails, `flake.lock` is put back and nothing is switched). Then it lists orphaned packages and offers to remove them, rewrites `pkglist*.txt`, commits `flake.lock` and the lists locally (not pushed), and says whether to reboot (new kernel) or log out (new Hyprland). It won't start the Nix step on uncommitted changes in the repo. pacman's own log is `/var/log/pacman.log`.
+
+`sudo pacman -Syu` on its own still works; it upgrades hyprland and its libs together.
 
 Use official repos, not AUR, for hyprland, aquamarine, hyprgraphics, hyprtoolkit, hyprland-guiutils.
 
