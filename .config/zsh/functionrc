@@ -106,3 +106,35 @@ transcode() {
   esac || return 1
   echo "$out  ($(du -h "$in" | cut -f1) -> $(du -h "$out" | cut -f1))"
 }
+
+# 💿 iso2sd <file.iso> [/dev/sdX]: write a bootable ISO to a USB stick / SD card (Omarchy)
+# Only USB or removable drives are offered (never internal disks like the SATA /dev/sda,
+# nor the disk / is on). Shows the drive, asks you to type "yes", unmounts it, writes
+# with dd, then ejects it. Everything on the drive is erased.
+iso2sd() {
+  local iso=$1 drive=$2 root list line
+  [[ -f $iso ]] || { echo "Usage: iso2sd <file.iso> [device]" >&2; return 1; }
+  root=$(lsblk -no PKNAME "$(findmnt -no SOURCE /)" 2>/dev/null)
+  # whole disks that are USB / removable / hotplug, as NAME<tab>SIZE<tab>MODEL;
+  # `eval local $line` sets NAME SIZE TRAN RM HOTPLUG TYPE MODEL (lsblk -P quotes them)
+  list=$(lsblk -dpnP -o NAME,SIZE,TRAN,RM,HOTPLUG,TYPE,MODEL | while read -r line; do
+    eval "local $line"
+    [[ $TYPE == disk && ${NAME#/dev/} != "$root" ]] || continue
+    [[ $TRAN == usb || $RM == 1 || $HOTPLUG == 1 ]] || continue
+    printf '%s\t%s\t%s\n' "$NAME" "$SIZE" "${MODEL:-?}"
+  done)
+  if [[ -z $drive ]]; then
+    [[ -n $list ]] || { echo "iso2sd: no USB or removable drive found (plug one in)" >&2; return 1; }
+    drive=$(fzf --prompt 'write to> ' --header 'USB / removable drives' <<<"$list" | cut -f1) || return 1
+  fi
+  grep -q "^$drive	" <<<"$list" || { echo "iso2sd: $drive is not a USB/removable drive; refusing" >&2; return 1; }
+  echo "Write $(basename "$iso") ($(du -h "$iso" | cut -f1)) to:"
+  grep "^$drive	" <<<"$list" | sed 's/^/  /'
+  read "?Everything on $drive will be erased. Type yes to continue: " line
+  [[ $line == yes ]] || { echo "Cancelled"; return 1; }
+  for p in $(lsblk -lnpo NAME,MOUNTPOINT "$drive" | awk '$2 {print $1}'); do
+    udisksctl unmount -b "$p" >/dev/null 2>&1 || sudo umount "$p" || return 1
+  done
+  sudo dd if="$iso" of="$drive" bs=4M status=progress oflag=sync conv=fsync &&
+    sync && sudo eject "$drive" && echo "Done: $drive ejected, safe to unplug"
+}
