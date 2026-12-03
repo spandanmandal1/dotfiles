@@ -184,7 +184,7 @@ bind(mainMod .. " + mouse_up",   "Previous workspace", hl.dsp.focus({ workspace 
 
 -- Scratchpad
 bind(mainMod .. " + S",         "Toggle scratchpad",         hl.dsp.workspace.toggle_special("magic"))
-bind(mainMod .. " + SHIFT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:magic" }))
+bind(mainMod .. " + SHIFT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
 
 -- Drop-down terminal (code:49 = the key above Tab); set up in console.lua (Omarchy)
 bind(mainMod .. " + code:49",         "Drop-down terminal",               hl.dsp.workspace.toggle_special("qconsole"))
