@@ -18,16 +18,14 @@ dotfiles/
 ├── .config/
 │   ├── hypr/            # Hyprland (Lua, 0.57+)
 │   │   ├── hyprland.lua # entry point, requires modules in order
-│   │   ├── modules/     # animation, autostart, console, decoration, env, input,
-│   │   │                # keybinding, layout, misc, monitors, performance,
-│   │   │                # permission, programs, windowrules
-│   │   ├── scripts/     # helpers bound in keybinding.lua or run by timers: menu, powermenu,
-│   │   │                # reminder, notices, share, ocr, record, nightlight, keybinds,
-│   │   │                # brightness, mic-mute, power-profile, browser-url,
-│   │   │                # firmware-update, battery-warn
+│   │   ├── modules/     # one .lua per topic (keybinding, windowrules, autostart...); the
+│   │   │                # require() list in hyprland.lua is the full set, in load order
+│   │   ├── scripts/     # helpers run by keys, menus, the bar or timers; each starts with a
+│   │   │                # comment saying what it does and what runs it
 │   │   └── hyprlock.conf, hypridle.conf  # still classic .conf format
-│   ├── theme/           # theme switcher: themes/ (24 palettes), templates/, theme.sh
-│   ├── waybar/  rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
+│   ├── theme/           # theme switcher: themes/ (one palette each), templates/, theme.sh
+│   ├── waybar/          # bar; scripts/ holds its helpers (indicators, updates, tui.sh, launch.sh)
+│   ├── rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
 │   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); colors from the theme switcher
 │   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
@@ -91,7 +89,7 @@ Colors come from one theme across the desktop (GTK apps stay Adwaita-dark, see F
 ```bash
 ~/.config/theme/theme.sh                 # pick in rofi
 ~/.config/theme/theme.sh set tokyo-night # switch directly
-~/.config/theme/theme.sh list            # all 24 themes
+~/.config/theme/theme.sh list            # all themes
 ~/.config/theme/theme.sh current
 ```
 
@@ -216,6 +214,10 @@ To open something else: `sudo ufw allow <port>`, then add the same line to `fire
 | `obsidian://`, `tg://`, `claude-cli://` | Obsidian, Telegram, Claude Code |
 
 Types not listed use what the installed apps register (e.g. LibreOffice for Office files, Foliate for MOBI/comics). ZIP/TAR/7z are kept away from zathura's comic reader; there's no archive app.
+
+## Launcher cleanup
+
+`hiddenLauncherEntries` at the top of `home.nix` lists app-launcher entries to hide from rofi (Qt/Java developer tools, X11-only and test tools, settings panels that `home.nix` now controls, rofi's own entries). Each gets an override in `~/.local/share/applications` with `NoDisplay=true`; the program stays installed. To hide another one, add its id (the `.desktop` file name, from `ls /usr/share/applications ~/.nix-profile/share/applications`) and run `hms`; remove it from the list to bring the entry back. Xfce's own panels don't need listing: they are marked "Xfce only" and rofi already skips them under Hyprland.
 
 ## GPU
 

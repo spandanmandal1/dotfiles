@@ -25,6 +25,33 @@ let
     };
   };
 
+  # Launcher cleanup: rofi entries to hide (developer tools pulled in as dependencies,
+  # X11-only or test tools, settings panels home.nix now controls, rofi duplicates).
+  # Each gets a ~/.local/share/applications/<id>.desktop with NoDisplay=true, which
+  # overrides the system one: the app stays installed and runs from a terminal.
+  # Find an entry's id: ls /usr/share/applications ~/.nix-profile/share/applications
+  hiddenLauncherEntries = [
+    # Qt and Java developer tools
+    "assistant" "designer" "linguist" "qdbusviewer" "qv4l2" "qvidcap"
+    "jconsole-java-openjdk" "jshell-java-openjdk"
+    # hardware/GPS/TeX test viewers
+    "lstopo" "xgps" "xgpsspeed" "xdvi"
+    # don't work here or are replaced: Redshift (X11; night light is hyprsunset),
+    # Xfce screenshot/app finder (hyprshot, rofi), GTK Settings (nwg-look can't save:
+    # GTK is set in home.nix), GVim (no GUI in Nix's vim), lftp (terminal tool)
+    "redshift-gtk" "xfce4-screenshooter" "xfce4-appfinder" "nwg-look" "gvim" "lftp"
+    # rofi itself and its theme picker (themes come from the theme switcher)
+    "rofi" "rofi-theme-selector"
+    # settings panels and helper entries of apps that stay listed
+    "thunar-settings" "thunar-volman-settings"
+    "org.kde.kdeconnect.nonplasma" "org.kde.kdeconnect.sms"
+  ];
+
+  hiddenEntries = builtins.listToAttrs (map (id: {
+    name = "applications/${id}.desktop";
+    value.text = "[Desktop Entry]\nType=Application\nName=${id}\nNoDisplay=true\n";
+  }) hiddenLauncherEntries);
+
   # fetchurl output isn't executable; copy it with +x
   mkAppImage = id: app:
     pkgs.runCommand "${id}-${app.version}.AppImage" { } ''
@@ -283,16 +310,18 @@ in
 
   # Text files open in vim inside Alacritty (hidden from rofi; vim itself is listed there).
   # A plain file, because xdg.desktopEntries is already set by the AppImages section.
-  xdg.dataFile."applications/vim-alacritty.desktop".text = ''
-    [Desktop Entry]
-    Type=Application
-    Name=Vim (Alacritty)
-    Exec=alacritty -e vim %F
-    Icon=vim
-    Terminal=false
-    NoDisplay=true
-    MimeType=text/plain;
-  '';
+  xdg.dataFile = hiddenEntries // {   # hiddenEntries: launcher cleanup (top of file)
+    "applications/vim-alacritty.desktop".text = ''
+      [Desktop Entry]
+      Type=Application
+      Name=Vim (Alacritty)
+      Exec=alacritty -e vim %F
+      Icon=vim
+      Terminal=false
+      NoDisplay=true
+      MimeType=text/plain;
+    '';
+  };
 
   xdg.mimeApps = {
     enable = true;
