@@ -1,5 +1,6 @@
 #!/bin/bash
-# Main menu (Super+Space): apps, capture, share, toggles, style, keybindings, system.
+# Main menu (Super+Space): apps, capture, share, toggles, style, to do (reminders +
+# intentions), keybindings, system.
 # Nested rofi menus; Esc in a submenu goes back. Idea from Omarchy's menu
 # (https://github.com/omacom/omarchy, MIT). Usage: menu.sh [submenu]
 
@@ -65,20 +66,17 @@ style() {
 }
 
 main() {
-  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰀠  Reminders" "󰄲  Intentions" "󰌌  Keybindings" "󰁨  Fix it" "󰐥  System") in
+  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰄲  To do" "󰌌  Keybindings" "󰁨  Fix it" "󰐥  System") in
     *Apps)        exec bash "$HOME/.config/rofi/launcher.sh" ;;
     *Capture)     capture ;;
     *Share)       exec "$scripts/share.sh" ;;
     *Toggle)      toggle ;;
     *Style)       style ;;
-    *Reminders)   case $(pick "Reminders" "󰀠  Set a reminder" "󰄉  Pending reminders") in
-                    *Set*) exec "$scripts/reminder.sh" set ;;
-                    *Pending*) exec "$scripts/reminder.sh" list ;;
-                    *) back ;;
-                  esac ;;
-    *Intentions)  case $(pick "Intentions" "󰐕  Add" "󰄲  Open the list") in
-                    *Add)  exec "$scripts/intentions.sh" add ;;
-                    *list) exec xdg-open "obsidian://open?vault=understanding&file=Categories%2FIntentions" ;;
+    *"To do")     case $(pick "To do" "󰀠  Remind me at a time…" "󰄉  See / cancel reminders" "󰐕  Add something I mean to do" "󰄲  Open my list") in
+                    *"at a time…") exec "$scripts/reminder.sh" set ;;
+                    *reminders)    exec "$scripts/reminder.sh" list ;;
+                    *"mean to do") exec "$scripts/intentions.sh" add ;;
+                    *list)         exec xdg-open "obsidian://open?vault=understanding&file=Categories%2FIntentions" ;;
                     *) back ;;
                   esac ;;
     *Keybindings) exec "$scripts/keybinds.sh" ;;

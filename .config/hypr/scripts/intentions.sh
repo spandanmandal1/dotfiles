@@ -18,7 +18,7 @@
 export INTENTIONS_VAULT="${INTENTIONS_VAULT:-$HOME/Documents/Obsidian/understanding}"
 export INTENTIONS_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/intentions"
 
-# add (Super+Space -> Intentions -> Add): asks in rofi for the name, status and pattern,
+# add (Super+Space -> To do -> Add something I mean to do): asks in rofi for the name, status and pattern,
 # then creates <name>.md in the vault root (I write in it) with last = today. The only time this script writes
 # to the vault, and only a new note, never an existing one.
 if [[ ${1:-} == add ]]; then
