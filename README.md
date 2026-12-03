@@ -148,6 +148,7 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - anything not open source (e.g. terraform)
 - `nodejs`/`npm` (with Nix, `npm install -g` can't write to the store)
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
+- `xarchiver`, `thunar-archive-plugin`: archives (zip, tar, 7z, rar) open in xarchiver; right-click in Thunar for "Extract here" / "Compress"
 - `polkit-gnome`: the password prompt for GUI apps that need root, started in `modules/autostart.lua`
 - `gvfs`: Thunar's drives in the sidebar, Trash and eject button (USB drives mount by themselves via `udiskie`, started in `modules/autostart.lua`)
 - `kernel-modules-hook` (+ `sudo systemctl enable linux-modules-cleanup`): after a kernel update the running kernel keeps its modules, so USB drives, Wi-Fi and Bluetooth keep working until you reboot, whenever suits you

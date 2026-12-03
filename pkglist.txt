@@ -116,6 +116,7 @@ texlive-pstricks
 texlive-publishers
 texlive-xetex
 thunar
+thunar-archive-plugin
 thunar-volman
 thunderbird
 tlp
@@ -134,6 +135,7 @@ wget
 wireless-regdb
 wireless_tools
 wpa_supplicant
+xarchiver
 xdg-desktop-portal-hyprland
 xdg-user-dirs
 xf86-input-elographics
