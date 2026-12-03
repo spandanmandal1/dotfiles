@@ -138,3 +138,22 @@ iso2sd() {
   sudo dd if="$iso" of="$drive" bs=4M status=progress oflag=sync conv=fsync &&
     sync && sudo eject "$drive" && echo "Done: $drive ejected, safe to unplug"
 }
+
+# hms: check, switch Home Manager, then apply it, so there is nothing to do by hand:
+#  - new files: the flake only sees files git knows, so register them first (git add -N
+#    marks them without staging their content; a forgotten new script used to fail the
+#    switch with "No such file")
+#  - after the switch Hyprland re-reads its config and the bar + notifications restart
+#    (same as Super+R), through Hyprland so they don't belong to this terminal
+hms() {
+  local d=$HOME/dotfiles
+  git -C "$d" add -N . &&
+    "$d/check.sh" &&
+    echo "Switching..." &&
+    home-manager switch --flake "$d#spandan" || return 1
+  if [[ -n $HYPRLAND_INSTANCE_SIGNATURE ]]; then
+    hyprctl reload >/dev/null &&
+      hyprctl dispatch 'hl.dsp.exec_cmd("~/.config/waybar/scripts/launch.sh")' >/dev/null &&
+      echo "Applied: Hyprland reloaded, bar and notifications restarted"
+  fi
+}
