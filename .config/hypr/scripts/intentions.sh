@@ -46,11 +46,11 @@ if [[ ${1:-} == add ]]; then
     "Dropped — decided not to do it") || exit 0
   status="[[${status%% —*}]]"
   pattern=$(pick "Pattern: which trap is it? (Esc: none)" \
-    "Collecting — got it, but owning it feels like progress" \
-    "Preparing — groundwork for something not started" \
-    "Consuming — taking in info instead of practising" \
-    "Planning — an intention not acted on yet" \
-    "Postponing — keep pushing it to later") || pattern=""
+    "Collecting — owning feels like progress" \
+    "Preparing — prep without starting" \
+    "Consuming — info instead of practice" \
+    "Planning — intention, no action" \
+    "Postponing — keep pushing to later") || pattern=""
   [[ -n $pattern ]] && pattern="[[${pattern%% —*}]]"
   why=""
   if [[ $status == "[[Dropped]]" ]]; then why=$(ask "Why dropped? (optional)") || why=""; fi
