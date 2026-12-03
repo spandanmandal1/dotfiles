@@ -281,6 +281,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Ctrl+R` / `Super+Ctrl+Alt+R` | Reminder: a guided menu: pick *5 minutes … 2 hours*, *At a specific time…* or *Other duration…* (or type a time into the list), then type what to be reminded of. Times can be written naturally: `25`, `25 min`, `1h30m`, `2 hours`, `17:45`, `5pm`. / List and cancel (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |
 | `Super+Ctrl+Alt+T` / `Super+Ctrl+Alt+B` | Notice: date and time / battery, time left, power profile (`hypr/scripts/notices.sh`) |
 | `Super+Ctrl+Alt+A` | Performance mode: blur, shadows and animations off/on (`hypr/modules/performance.lua`; kept across reloads via `~/.local/state/hypr/performance-mode`) |
+| `Super+Ctrl+F` | Tiled fullscreen: the app goes into its fullscreen mode (browser without tabs/toolbar, video without controls) but stays in its tile; again to go back (`hypr/scripts/tiled-fullscreen.sh`) |
 | `Super+Ctrl+Alt+F` | Full-screen desktop: bar and gaps off together, again to restore (also Super+Space → Toggle) |
 | `Alt+Shift+L` / `Alt+Shift+D` | With a browser focused: copy the page's URL / download its video with yt-dlp into `~/Videos` (`hypr/scripts/browser-url.sh` sends Ctrl+L, Ctrl+C, Esc; logs: `journalctl --user -u 'video-dl-*'`) |
 | `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it into the focused window, Shift+Enter shows more actions such as copy) |

@@ -81,6 +81,7 @@ bind(mainMod .. " + CTRL + ALT + comma",  "Do not disturb on/off",              
 
 bind(mainMod .. " + T", "Toggle floating",   hl.dsp.window.float({ action = "toggle" }))
 bind(mainMod .. " + F", "Toggle fullscreen", hl.dsp.window.fullscreen({ mode = "fullscreen", action = "toggle" }))
+bind(mainMod .. " + CTRL + F", "Tiled fullscreen: the app goes fullscreen inside its tile", exec(scripts .. "tiled-fullscreen.sh")) -- (Omarchy)
 
 -- Master layout
 bind(mainMod .. " + J",         "Focus next window",     hl.dsp.layout("cyclenext"))
