@@ -8,7 +8,7 @@
     "spacing": 0,
     "height": 26,
     "modules-left": ["hyprland/workspaces"], // no launcher icon: apps on Super+P / Super+Space
-    "modules-center": ["custom/recording", "custom/nightlight", "custom/reminder", "custom/dnd", "clock", "mpris"],
+    "modules-center": ["custom/recording", "custom/nightlight", "custom/reminder", "custom/dnd", "custom/updates", "clock", "mpris"],
     // Same order as Omarchy's shell bar (config/omarchy/shell.json): status icons before
     // the clock, extras after it; right: tray, bluetooth, audio, network, display, power.
     // Mic sits with audio; CPU and power profile (part of Omarchy's power widget) before battery.
@@ -87,6 +87,16 @@
         "interval": 5,
         "signal": 8,
         "on-click": "swaync-client -d && pkill -RTMIN+8 waybar"
+    },
+
+    // Updates waiting (pacman + AUR, checked every 3 hours): click runs `update` in a
+    // floating terminal. Signal 9 refreshes it (sent when the update finishes).
+    "custom/updates": {
+        "exec": "~/.config/waybar/scripts/updates.sh",
+        "return-type": "json",
+        "interval": 10800,
+        "signal": 9,
+        "on-click": "~/.config/waybar/scripts/tui.sh ~/.config/waybar/scripts/updates.sh run"
     },
 
     // Hover the ‹ arrow: Bluetooth, mic, brightness, power profile and CPU slide out,
