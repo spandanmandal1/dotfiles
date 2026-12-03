@@ -1,10 +1,12 @@
 #!/bin/bash
 # Show all keybindings in rofi, grouped (Super+F1). Lists every bind that has a
-# description in hypr/modules/keybinding.lua; type to search. Idea from Omarchy's Super+K.
+# description in hypr/modules/keybinding.lua; type to search, Enter runs the selected
+# one (as Omarchy's Super+K does), through run_bind() in keybinding.lua.
+# Idea from Omarchy's Super+K.
 # Repeats are folded (Super+1…0, arrow keys), key names made readable, and the
 # window uses a monospace font so the columns line up.
 
-hyprctl binds -j | python3 -I -c '
+choice=$(hyprctl binds -j | python3 -I -c '
 import json, re, sys
 
 MODS = [(64, "Super"), (4, "Ctrl"), (8, "Alt"), (1, "Shift")]
@@ -47,31 +49,47 @@ for b in binds:
     desc = b["description"]
     key = b["key"]
     # fold workspace numbers and arrow keys into one line each
+    real = desc   # what run_bind() knows it by; folded rows stand for several keys: none
     if re.fullmatch(r"[0-9]", key) and re.search(r"workspace \d+", desc):
         desc = re.sub(r" \d+", "", desc, count=1)
         b = dict(b, key="1…0")
+        real = ""
     elif key in ("LEFT", "RIGHT", "UP", "DOWN"):
         desc = re.sub(r" (left|right|up|down)$", "", desc)
         b = dict(b, key="ARROWS")
+        real = ""
     section = next(t for t, rx in MATCH if re.search(rx, desc))
     if b["key"].startswith("XF86"):
         section = "Media & hardware keys"
     c = combo(b).replace("ARROWS", "←↑→↓")
-    lst = rows.setdefault((section, desc), [])
+    lst, _ = rows.setdefault((section, desc), ([], real))
     if c not in lst:
         lst.append(c)
 
-width = max(len(" / ".join(v)) for v in rows.values())
+width = max(len(" / ".join(v)) for v, _ in rows.values())
 for title, _ in SECTIONS:
     items = [(d, v) for (s, d), v in rows.items() if s == title]
     if not items:
         continue
     print(f"── {title} " + "─" * max(0, width + 30 - len(title)))
-    for d, v in items:
+    for d, (v, real) in items:
         keys = " / ".join(v)
-        print(f"  {keys:<{width}}   {d}")
+        # hidden 2nd column (after a tab): the description to run, or "@keys" when folded
+        run = real or "@" + keys
+        print(f"  {keys:<{width}}   {d}\t{run}")
 ' | rofi -dmenu -i -p "Keys" -no-custom \
+    -display-columns 1 -display-column-separator '\t' \
     -theme "${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi" \
     -theme-str 'window { width: 1000px; } inputbar { background-image: none; padding: 12px; }
                 listview { lines: 24; spacing: 0px; } element { padding: 3px 12px; }
-                element-text { font: "JetBrainsMono Nerd Font 10"; }' >/dev/null
+                element-text { font: "JetBrainsMono Nerd Font 10"; }') || exit 0
+
+target=${choice#*$'\t'}
+[[ $choice == *$'\t'* && -n $target ]] || exit 0   # a section heading: nothing to run
+if [[ $target == @* ]]; then
+  # folded row (workspaces 1…0, arrow keys): one entry for several keys, so no single action
+  notify-send -a Keys "Press the key itself" "${target#@}"
+  exit 0
+fi
+# rofi has closed, so the action applies to the window that had focus before
+hyprctl eval "run_bind([==[$target]==])" >/dev/null
