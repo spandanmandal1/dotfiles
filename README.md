@@ -245,6 +245,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+F1` | All keybindings (rofi) |
 | `Super+Shift+Return` / `Super+E` | Terminal / Thunar open in the focused terminal's folder (else `~`): `hypr/scripts/terminal-cwd.sh` reads the shell's folder from `/proc` |
 | `Super+Shift+B / O / M` | Firefox / Obsidian / Telegram: focus the open window (on any workspace) instead of starting a second copy (`hypr/scripts/launch-or-focus.sh <class> <command>`) |
+| `Super+Shift+T`, bar clicks (btop, nmtui, bluetui) | Terminal tools focus their open window instead of opening a second one (`waybar/scripts/tui.sh`: class `tui-float-<tool>`) |
 | `Super+C / V / X / A` | Copy / paste / cut / select all, also in terminals (sends Ctrl+Shift+C/V there) |
 | ``Super+` `` | Drop-down terminal (`modules/console.lua`); ``Super+Shift+` `` moves a window into it |
 | `Super+Tab`, `Super+Shift+Tab`, `Super+Ctrl+Tab` | Next / previous / last-used workspace |
