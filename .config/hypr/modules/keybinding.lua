@@ -30,11 +30,21 @@ end
 -- Apps and session
 -------------------------------------------------------------------------------
 
-bind(mainMod .. " + SHIFT + Return", "Terminal",            exec(programs.terminal))
+-- Terminal and file manager open in the focused terminal's folder (else ~) (Omarchy)
+local cwd = "$(" .. scripts .. "terminal-cwd.sh)"
+bind(mainMod .. " + SHIFT + Return", "Terminal (in the focused terminal's folder)", exec(programs.terminal .. ' --working-directory "' .. cwd .. '"'))
 bind(mainMod .. " + P",              "App launcher",        exec(programs.menu))
 bind(mainMod .. " + SPACE",          "Menu: apps, capture, share, toggles, style, system", exec(scripts .. "menu.sh")) -- (Omarchy)
-bind(mainMod .. " + E",              "File manager",        exec(programs.fileManager))
+bind(mainMod .. " + E",              "File manager (in the focused terminal's folder)", exec(programs.fileManager .. ' "' .. cwd .. '"'))
 bind(mainMod .. " + SHIFT + W",      "Omawrite (Markdown writer)", exec("omawrite"))
+
+-- Apps: focus the open window (on any workspace) instead of starting a second copy (Omarchy)
+local function focus_or_launch(class, cmd)
+    return exec(scripts .. "launch-or-focus.sh " .. class .. " " .. cmd)
+end
+bind(mainMod .. " + SHIFT + B", "Firefox (focus if open)",  focus_or_launch("firefox", "firefox"))
+bind(mainMod .. " + SHIFT + O", "Obsidian (focus if open)", focus_or_launch("obsidian", "gtk-launch obsidian"))
+bind(mainMod .. " + SHIFT + M", "Telegram (focus if open)", focus_or_launch("org.telegram.desktop", "Telegram"))
 bind(mainMod .. " + SHIFT + C",      "Close window",        hl.dsp.window.close()) -- killactive
 -- Logout (exit Hyprland). hyprshutdown closes apps gracefully first; fallback exits directly.
 -- `hyprctl dispatch exit` no longer works with a Lua config; hyprctl dispatch takes Lua now
