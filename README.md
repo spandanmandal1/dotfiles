@@ -54,7 +54,7 @@ hms                                                # check, then switch
 
 A failed check prints `FAIL` with the error and nothing is switched. Plain `home-manager switch` still works if you need to skip the checks.
 
-Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `btop/btop.conf` and `kitty` are live-linked: `~/.config/<name>` *is* the folder here, so edits work without `hms`, and anything the app writes itself (btop settings, `kitten themes`) shows up in `git status` here.
+Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `btop/btop.conf`, `kitty`, and the files of `waybar` and `swaync` are live-linked: `~/.config/<name>` *is* the file or folder here, so edits work without `hms`, and anything the app writes itself (btop settings, `kitten themes`) shows up in `git status` here. Waybar reloads `style.css` as soon as you save; its `config.jsonc` and scripts, and swaync, take **Super+R**. Live-linked files skip `check.sh`, so a typo shows up straight away instead of at the next `hms`.
 
 Keep Home Manager config in `home.nix` (one `####` section per topic). Don't split it into extra `.nix` modules.
 
