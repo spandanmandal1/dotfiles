@@ -417,6 +417,11 @@ in
     if [ ! -e "$HOME/.local/state/theme/current/name" ]; then
       run ${pkgs.bash}/bin/bash ${./.config/theme}/theme.sh set catppuccin --no-reload
     fi
+    # same for the text size (Super+Space -> Style -> Text size): terminals and rofi
+    # import its files, so write 100% once
+    if [ ! -e "$HOME/.local/state/textsize/percent" ]; then
+      run ${pkgs.bash}/bin/bash ${./.config/hypr/scripts}/textsize.sh 100 --no-reload
+    fi
   '';
 
   ##################################################

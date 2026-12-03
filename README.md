@@ -281,6 +281,8 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
 | `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
 
+Text size: **Super+Space → Style → Text size** (or `textsize 125`, `textsize up`/`down`) scales GTK apps, the bar, Alacritty, kitty and rofi together from one percentage (`hypr/scripts/textsize.sh`, from Omarchy's idea). GTK apps and the bar follow `text-scaling-factor` (the bar's font sizes are in pt for that); the terminals and rofi import files from `~/.local/state/textsize/` (at 100%: terminals 16, rofi 12). `home.nix` writes 100% once on a new machine.
+
 Crash alerts: the user service `crash-watch` (`home.nix`, `hypr/scripts/crash-watch.sh`) follows the journal and notifies when one of your programs crashes ("<name> crashed (SIGSEGV)", details with `coredumpctl info <pid>`) or the kernel kills it for running out of memory. Once a minute per program at most; quiet while Hyprland isn't running (logout). Silence a program with `CRASH_IGNORE` in the service. Logs: `journalctl --user -u crash-watch`.
 
 Low battery: a user timer (`battery-warn` in `home.nix`, `hypr/scripts/battery-warn.sh`) notifies at 10% and again at 5% while discharging. Logs: `journalctl --user -u battery-warn`.

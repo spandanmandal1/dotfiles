@@ -47,11 +47,12 @@ toggle() {
 }
 
 style() {
-  case $(pick "Style" "󰏘  Theme" "󰸉  Next wallpaper (this theme)" "󰸉  Pick any wallpaper (waypaper)" "󰑓  Wallpaper follows theme: on/off") in
+  case $(pick "Style" "󰏘  Theme" "󰸉  Next wallpaper (this theme)" "󰸉  Pick any wallpaper (waypaper)" "󰑓  Wallpaper follows theme: on/off" "󰛖  Text size") in
     *Theme)     "$HOME/.config/theme/theme.sh" ;;
     *Next*)     "$HOME/.config/theme/theme.sh" wallpaper next ;;
     *waypaper*) waypaper ;;
     *follows*)  "$HOME/.config/theme/theme.sh" wallpaper follow toggle ;;
+    *"Text size") "$HOME/.config/hypr/scripts/textsize.sh" ;;
     *) back ;;
   esac
 }

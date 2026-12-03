@@ -1,6 +1,9 @@
 # Colors come from the theme switcher (~/.config/theme/theme.sh); Alacritty reloads them live.
 [general]
-import = ["~/.local/state/theme/current/alacritty.toml"]
+import = [
+  "~/.local/state/theme/current/alacritty.toml",  # colors (theme switcher)
+  "~/.local/state/textsize/alacritty.toml",       # font size (hypr/scripts/textsize.sh; 16 at 100%)
+]
 
 [env]
 TERM = "xterm-256color"
@@ -11,7 +14,7 @@ program = "/usr/bin/zsh"
 
 
 [font]
-size = 16
+# size: set by the import above (Super+Space -> Style -> Text size)
 
 [font.normal]
 family = "Noto Sans Mono"

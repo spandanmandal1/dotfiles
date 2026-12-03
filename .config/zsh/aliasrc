@@ -42,4 +42,6 @@ alias htop='btop'
 alias hms='~/dotfiles/check.sh && echo "Switching..." && home-manager switch --flake "$HOME/dotfiles#spandan"'
 # update = pacman + AUR + Nix flake + switch + orphans + package lists, then says if a reboot is needed
 alias update='~/dotfiles/update.sh'
+# textsize [percent|up|down|current]: text size in GTK apps, bar, terminals, rofi
+alias textsize='~/.config/hypr/scripts/textsize.sh'
 

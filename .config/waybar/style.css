@@ -13,7 +13,8 @@
   border-radius: 0;
   min-height: 0;
   font-family: "JetBrainsMono Nerd Font";
-  font-size: 12px;
+  /* sizes in pt (not px) so they follow the GTK text size: Super+Space -> Style -> Text size */
+  font-size: 9pt;
 }
 
 tooltip {
@@ -41,7 +42,7 @@ tooltip {
   min-width: 27px;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: 9.75pt;
 }
 
 /* Battery shows "NN% icon" when plugged in: keep it from touching the edge */
@@ -63,7 +64,7 @@ tooltip {
 }
 
 #workspaces button label {
-  font-size: 12px;
+  font-size: 9pt;
 }
 
 #workspaces button.empty {
@@ -85,7 +86,7 @@ tooltip {
   min-width: 21px;
   margin: 0;
   padding: 0;
-  font-size: 13px;
+  font-size: 9.75pt;
 }
 
 #custom-recording.on {

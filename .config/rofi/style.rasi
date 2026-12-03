@@ -14,6 +14,8 @@ configuration {
 * {
     font:                        "Google Sans Flex Font 12";
 }
+/* font size from Super+Space -> Style -> Text size (hypr/scripts/textsize.sh) */
+@import "~/.local/state/textsize/rofi.rasi"
 
 /* Colors (background, background-alt, foreground, selected, active, urgent) from the
    theme switcher (~/.config/theme/theme.sh) */
