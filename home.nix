@@ -166,6 +166,7 @@ in
     bluetui                                              # bluetooth TUI (waybar bluetooth click)
     swayosd                                              # volume/brightness pop-ups (started in hypr autostart)
     terminaltexteffects                                  # `tte`: screensaver animations (hypr/scripts/screensaver.sh)
+    lutgen                                               # repaints pictures in a theme's colors (theme.sh wallpaper recolor)
     (tesseract.override { enableLanguages = [ "eng" ]; }) # OCR for hypr/scripts/ocr.sh; English only (all languages is ~700 MB)
 
     # fonts (see "Fonts and GTK theme")
