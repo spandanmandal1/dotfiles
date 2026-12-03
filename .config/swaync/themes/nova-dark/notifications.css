@@ -28,18 +28,20 @@
   padding: 0px;
 }
 
+/* Pop-ups styled like Omarchy's (mako: solid background, 2px accent border, no shadow,
+   padding 10/15, 20px from the edge), with 4px corners to match the windows */
 .floating-notifications.background .notification-row .notification-background {
-  background: alpha(@background, .55);
-  box-shadow: 0 0 8px 0 rgba(0, 0, 0, .6);
-  border: 1px solid @selected;
-  border-radius: 24px;
-  margin: 16px;
+  background: @background-alt;
+  box-shadow: none;
+  border: 2px solid @selected;
+  border-radius: 4px;
+  margin: 10px 20px 0 20px;
   padding: 0;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification {
-  padding: 6px;
-  border-radius: 12px;
+  padding: 0;
+  border-radius: 4px;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification.critical {
@@ -47,7 +49,7 @@
 }
 
 .floating-notifications.background .notification-row .notification-background .notification .notification-content {
-  margin: 14px;
+  margin: 10px 15px;
 }
 
 .floating-notifications.background .notification-row .notification-background .notification>*:last-child>* {
