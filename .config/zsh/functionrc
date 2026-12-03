@@ -42,3 +42,24 @@ gd() {
   git worktree remove "$cwd" --force || return 1
   [[ -n $branch ]] && git branch -D "$branch"
 }
+
+# 📂 cd falls back to zoxide (Omarchy): `cd proj` goes to ./proj if it exists, otherwise
+# jumps to the folder you use most that matches "proj" (like `z proj`) and prints where.
+# `cd`, `cd -`, `cd ..` and options work as always.
+cd() {
+  if (( $# != 1 )) || [[ $1 == -* || -d $1 ]] || ! (( $+functions[__zoxide_z] )); then
+    builtin cd "$@"
+  elif z "$1" 2>/dev/null; then
+    print -P "%F{8}→ $PWD%f"
+  else
+    echo "cd: no such folder, and none like it visited before: $1" >&2
+    return 1
+  fi
+}
+
+# 🚪 open <file|url>...: open in its default app (mimeapps in home.nix), in the
+# background, without the app's messages in the terminal (Omarchy)
+open() { for f in "$@"; do xdg-open "$f" >/dev/null 2>&1 &! done; }
+
+# ✏️ eff [fd args]: fuzzy-find a file (as ff) and open it in $EDITOR (Omarchy)
+eff() { local f; f=$(ff "$@") && [[ -n $f ]] && ${EDITOR:-vim} "$f"; }
