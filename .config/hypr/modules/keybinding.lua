@@ -15,10 +15,25 @@ local programs = require("modules.programs")
 local mainMod = "SUPER" -- Sets "Windows" key as main modifier
 local scripts = "~/.config/hypr/scripts/"
 
+-- Every action is also kept by its description, so Super+F1 can run the one you pick:
+-- keybinds.sh calls `hyprctl eval 'run_bind("<description>")'` (Idea from Omarchy, whose
+-- keybindings menu runs the selection; with a Lua config, `hyprctl binds` only shows an
+-- internal reference for each action, so it can't be re-run from there.)
+BINDS = {}
+function run_bind(description)
+    local action = BINDS[description]
+    if type(action) == "function" then
+        action()
+    elseif action ~= nil then
+        hl.dispatch(action)
+    end
+end
+
 -- bind(keys, description, dispatcher[, options])
 local function bind(keys, description, dispatcher, options)
     options = options or {}
     options.description = description
+    BINDS[description] = dispatcher
     hl.bind(keys, dispatcher, options)
 end
 
