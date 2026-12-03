@@ -33,6 +33,7 @@ git
 gnome-calendar
 gnome-keyring
 grub
+gvfs
 hypridle
 hyprland
 hyprlock
