@@ -446,6 +446,23 @@ in
     Install.WantedBy = [ "timers.target" ];
   };
 
+  ##################################################
+  # Crash alerts (notify when an app crashes or is killed for memory)
+  ##################################################
+  # .config/hypr/scripts/crash-watch.sh follows the journal. Logs: journalctl --user -u crash-watch
+  # To silence a program: Environment CRASH_IGNORE="name1|name2"
+
+  systemd.user.services.crash-watch = {
+    Unit.Description = "Notify about crashed and out-of-memory-killed apps";
+    Service = {
+      ExecStart = "${pkgs.bash}/bin/bash ${config.home.homeDirectory}/.config/hypr/scripts/crash-watch.sh";
+      Environment = [ "PATH=/usr/bin:${config.home.homeDirectory}/.nix-profile/bin" ];   # journalctl, jq, notify-send, pgrep
+      Restart = "on-failure";
+      RestartSec = 30;
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
   systemd.user.timers.appimage-update = {
     Unit.Description = "Monthly AppImage update check";
     Timer = {

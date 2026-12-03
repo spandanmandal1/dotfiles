@@ -279,6 +279,8 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
 | `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
 
+Crash alerts: the user service `crash-watch` (`home.nix`, `hypr/scripts/crash-watch.sh`) follows the journal and notifies when one of your programs crashes ("<name> crashed (SIGSEGV)", details with `coredumpctl info <pid>`) or the kernel kills it for running out of memory. Once a minute per program at most; quiet while Hyprland isn't running (logout). Silence a program with `CRASH_IGNORE` in the service. Logs: `journalctl --user -u crash-watch`.
+
 Low battery: a user timer (`battery-warn` in `home.nix`, `hypr/scripts/battery-warn.sh`) notifies at 10% and again at 5% while discharging. Logs: `journalctl --user -u battery-warn`.
 
 Idle (`hypr/hypridle.conf`, hypridle started in autostart): lock after 5 minutes, screen off 30 s later, and lock before suspend. Key repeat is 40/s after 250 ms (`input.lua`), as in Omarchy. hyprlock, hypridle and satty come from pacman; hyprlock and hypridle still use the classic `.conf` format, not Lua.
