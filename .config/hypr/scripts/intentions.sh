@@ -42,7 +42,7 @@ if [[ ${1:-} == add ]]; then
   status=$(pick "Status: where is it now?" \
     "Current — doing it now" \
     "Completed — finished" \
-    "Planning — want to do it, not started yet" \
+    "Planning — not started yet" \
     "Dropped — decided not to do it") || exit 0
   status="[[${status%% —*}]]"
   pattern=$(pick "Pattern: which trap is it? (Esc: none)" \
