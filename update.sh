@@ -5,11 +5,12 @@
 #   1. checks free space (stops below 3 GB) and asks for the sudo password once
 #   2. pacman: keyring first, then the whole system (pacman shows the list and asks)
 #   3. AUR packages (paru)
-#   4. Nix: `nix flake update`, then check.sh + home-manager switch. If a check
+#   4. Nix: `nix flake update`, then hms.sh (check, switch, apply). If a check
 #      fails, flake.lock goes back to how it was and nothing is switched.
 #   5. lists orphaned packages and offers to remove them
 #   6. rewrites pkglist.txt / pkglist-aur.txt; commits them with flake.lock (local
-#      commit, not pushed)
+#      commit, not pushed). On a branch: committed to main as well (via a temporary
+#      git worktree), so the record is never lost with the branch
 #   7. says whether to reboot (new kernel) or log out (new Hyprland)
 #
 #   update --no-nix     skip step 4 (only pacman + AUR)
@@ -68,7 +69,7 @@ if (( nix )); then
   if nix flake update; then
     if git diff --quiet flake.lock; then
       echo "flake.lock already up to date"
-    elif ./check.sh && home-manager switch --flake "$PWD#spandan"; then
+    elif ./hms.sh; then   # check, switch, reload Hyprland, restart the bar
       echo "Switched to the new packages"
     else
       git checkout -- flake.lock
@@ -92,13 +93,29 @@ fi
 step "Package lists and commit"
 pacman -Qqen > pkglist.txt
 pacman -Qqem | grep -v -- '-debug$' > pkglist-aur.txt
-changed=$(git status --porcelain -- flake.lock pkglist.txt pkglist-aur.txt)
-if [[ -n $changed ]]; then
-  git add flake.lock pkglist.txt pkglist-aur.txt
-  git commit -q -m "update: $(git diff --cached --name-only | tr '\n' ' ')" &&
-    echo "Committed: $(git log --oneline -1) (not pushed)"
-else
+files=(flake.lock pkglist.txt pkglist-aur.txt)
+mapfile -t changed < <(git diff --name-only -- "${files[@]}")
+branch=$(git branch --show-current)
+if (( ${#changed[@]} == 0 )); then
   echo "Nothing changed"
+else
+  msg="update: ${changed[*]}"
+  # These files describe this machine, so they belong on main even when you're working on
+  # a branch: commit them to main in a temporary second checkout (git worktree), then the
+  # same content on this branch too, so merging the branch later has nothing to conflict.
+  if [[ $branch != main ]]; then
+    wt=$(mktemp -d)
+    git worktree prune   # forget checkouts left by a crashed earlier run
+    if git worktree add -q "$wt" main && cp -- "${changed[@]}" "$wt/" &&
+      git -C "$wt" commit -q -m "$msg" -- "${changed[@]}"; then
+      echo "Committed on main: $(git -C "$wt" log --oneline -1) (not pushed)"
+    else
+      warn "Couldn't commit to main; committing on $branch only."
+    fi
+    git worktree remove --force "$wt" 2>/dev/null; rm -rf "$wt"
+  fi
+  git add -- "${changed[@]}"
+  git commit -q -m "$msg" && echo "Committed on $branch: $(git log --oneline -1) (not pushed)"
 fi
 
 step "Done"

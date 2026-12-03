@@ -231,9 +231,9 @@ bind(mainMod .. " + SHIFT + V", "Clipboard history", exec([[sh -c 'cliphist list
 -- Capture
 -------------------------------------------------------------------------------
 
-bind("Print",                         "Screenshot: region",       exec("hyprshot -m region"))
-bind(mainMod .. " + Print",           "Screenshot: full screen",  exec("hyprshot -m output"))
-bind(mainMod .. " + SHIFT + Print",   "Screenshot: active window", exec("hyprshot -m window"))
+bind("Print",                         "Screenshot: region",       exec(scripts .. "screenshot.sh region")) -- notification: Edit opens satty (Omarchy)
+bind(mainMod .. " + Print",           "Screenshot: full screen",  exec(scripts .. "screenshot.sh output"))
+bind(mainMod .. " + SHIFT + Print",   "Screenshot: active window", exec(scripts .. "screenshot.sh window"))
 bind("SHIFT + Print",                 "Screenshot: region, then edit (satty)", exec("hyprshot -m region --raw | satty --filename -")) -- (Omarchy)
 bind(mainMod .. " + CTRL + Print",    "Copy text from screen (OCR)", exec(scripts .. "ocr.sh"))   -- (Omarchy)
 bind(mainMod .. " + ALT + Print",     "Color picker",             exec("pkill hyprpicker || hyprpicker -a")) -- (Omarchy)

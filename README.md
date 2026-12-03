@@ -41,7 +41,7 @@ git add -N .                                       # only after creating new fil
 hms                                                # check, switch, apply
 ```
 
-`hms` (function in `.config/zsh/functionrc`) registers new files with git (`git add -N .`: the flake only sees files git knows, and this marks them without staging their content), runs `./check.sh`, and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. Then it applies the result: Hyprland reloads its config and the bar and notifications restart (as Super+R). `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
+`hms` (`hms.sh`, alias in `.config/zsh/aliasrc`; `update` runs it too) registers new files with git (`git add -N .`: the flake only sees files git knows, and this marks them without staging their content), runs `./check.sh`, and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. Then it applies the result: Hyprland reloads its config and the bar and notifications restart (as Super+R). `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
 
 | Check | Catches |
 |---|---|
@@ -150,6 +150,7 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - anything not open source (e.g. terraform)
 - `nodejs`/`npm` (with Nix, `npm install -g` can't write to the store)
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
+- `xarchiver`, `thunar-archive-plugin`: archives (zip, tar, 7z, rar) open in xarchiver; right-click in Thunar for "Extract here" / "Compress"
 - `polkit-gnome`: the password prompt for GUI apps that need root, started in `modules/autostart.lua`
 - `gvfs`: Thunar's drives in the sidebar, Trash and eject button (USB drives mount by themselves via `udiskie`, started in `modules/autostart.lua`)
 - `kernel-modules-hook` (+ `sudo systemctl enable linux-modules-cleanup`): after a kernel update the running kernel keeps its modules, so USB drives, Wi-Fi and Bluetooth keep working until you reboot, whenever suits you
@@ -282,6 +283,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+,` / `Super+Alt+,` / `Super+Shift+,` | Notification: run its action / dismiss latest / dismiss all |
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
+| `Print`, `Super+Print`, `Super+Shift+Print` | Screenshot of a region / a monitor / a window: saved to `~/Pictures/screenshorts` and copied, then a notification with a thumbnail and an **Edit** button that opens it in satty (`hypr/scripts/screenshot.sh`; the button stays in the notification centre after the pop-up goes) |
 | `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, keybindings, system. Esc in a submenu goes back |
 | `Super+Space` → Fix it | Wi-Fi (unblock, radio on, rescan), audio (restart PipeWire/WirePlumber), Bluetooth (unblock, `sudo systemctl restart bluetooth` in a small terminal: no polkit agent), restart the focused app (asks first; AppImages restart from their file) (`hypr/scripts/fixit.sh`) |
 | `Super+Alt+O` | Pop the window out: float 1300x900, centered, pinned on every workspace (e.g. a video); again to put it back |
@@ -322,6 +324,8 @@ update --no-nix         # only pacman + AUR
 
 `update.sh` (steps adapted from Omarchy's `omarchy-update`): checks there are 3 GB free, asks for the sudo password once, updates the keyring then the whole system with pacman (it shows the list and asks), AUR packages with paru, then `nix flake update` followed by `check.sh` and `home-manager switch` (if a check fails, `flake.lock` is put back and nothing is switched). Then it lists orphaned packages and offers to remove them, rewrites `pkglist*.txt`, commits `flake.lock` and the lists locally (not pushed), and says whether to reboot (new kernel) or log out (new Hyprland). It won't start the Nix step on uncommitted changes in the repo. pacman's own log is `/var/log/pacman.log`.
 
+Working on a branch? `update` still records the new `flake.lock` and package lists on `main` (in a temporary checkout, `git worktree`), and the same change on your branch, so merging the branch later has nothing to conflict and the record isn't lost if you drop the branch.
+
 `sudo pacman -Syu` on its own still works; it upgrades hyprland and its libs together.
 
 Use official repos, not AUR, for hyprland, aquamarine, hyprgraphics, hyprtoolkit, hyprland-guiutils.
@@ -340,7 +344,7 @@ systemctl --user stop noisy            # pause until next login/switch
 
 Declared in `home.nix` (`appimages` at the top): Nix downloads each pinned AppImage (hash-checked) and creates a launcher. Icons are in `assets/icons/`. The host needs `fuse2` from its own package manager.
 
-Updates: a monthly timer runs `./update-appimages.sh` (Obsidian → latest release, Timelines → second-newest, incl. pre-releases). It bumps `home.nix`, switches, commits and pushes, then sends a notification. It skips the run if the repo has uncommitted changes.
+Updates: a monthly timer runs `./update-appimages.sh` (Obsidian → latest release, Timelines → second-newest, incl. pre-releases). It bumps `home.nix`, switches, commits and pushes, then sends a notification. On `main` it skips the run if the repo has uncommitted changes. On a branch it works in a temporary checkout of `main` (`git worktree`): the bump is built to check it, committed and pushed on `main`, and your branch, its uncommitted work and the running system are left alone; you get the new versions when you merge `main` into the branch or go back to `main`.
 
 ```bash
 ./update-appimages.sh                      # run now (or: systemctl --user start appimage-update)
