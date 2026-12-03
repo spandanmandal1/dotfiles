@@ -13,6 +13,9 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("hypridle") -- lock after 5 min idle, screen off after 5.5, lock before suspend (hypridle.conf)
     hl.exec_cmd("swayosd-server") -- volume/brightness pop-ups (swayosd-client in keybinding.lua)
     hl.exec_cmd("~/.config/hypr/scripts/portal-watch.sh") -- opens Wi-Fi sign-in pages (hotels, colleges)
+    -- password prompt for GUI apps that need root (mount a disk in Thunar, LACT, network
+    -- settings); without an agent they fail silently. Omarchy uses hyprpolkitagent.
+    hl.exec_cmd("/usr/lib/polkit-gnome/polkit-gnome-authentication-agent-1")
 
     -- Clipboard
     hl.exec_cmd("wl-paste --type text --watch cliphist store")  -- Stores only text data
