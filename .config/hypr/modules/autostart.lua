@@ -12,6 +12,7 @@ hl.on("hyprland.start", function()
     hl.exec_cmd("swaync") -- notifications; from Nix, nothing else starts it (Super+R restarts both)
     hl.exec_cmd("hypridle") -- lock after 5 min idle, screen off after 5.5, lock before suspend (hypridle.conf)
     hl.exec_cmd("swayosd-server") -- volume/brightness pop-ups (swayosd-client in keybinding.lua)
+    hl.exec_cmd("~/.config/hypr/scripts/portal-watch.sh") -- opens Wi-Fi sign-in pages (hotels, colleges)
 
     -- Clipboard
     hl.exec_cmd("wl-paste --type text --watch cliphist store")  -- Stores only text data
