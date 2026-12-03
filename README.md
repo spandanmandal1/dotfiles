@@ -13,6 +13,7 @@ dotfiles/
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
 ├── check.sh             # checks config before switching (run by `hms`)
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
+├── docs/ideas/          # one-pagers for ideas before building them (intentions.md)
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
 ├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
 ├── .config/
@@ -192,6 +193,22 @@ Notes aren't in this repo (they're data, not config); Syncthing (pacman, user se
 
 "Send only" means nothing on the phone can change or delete the laptop's copy; versioning keeps old versions of changed or deleted files (in each folder's `.stversions/`). Check it's working: http://localhost:8384 shows each folder "Up to Date" and the phone "Connected". New machine: install syncthing, `systemctl --user enable --now syncthing`, pair the phone, and create the same folders on the laptop first, then share them (the phone auto-accepts shared folders).
 
+## Intentions
+
+An AniList-style list of things I mean to do (books, courses, projects), kept in the Obsidian vault so it works offline on the phone too (via Syncthing). The idea and what's left out on purpose: `docs/ideas/intentions.md`.
+
+- **Items:** notes with `categories: [[Intentions]]` (template `Templates/Intention Template.md`; new ones from rofi go in root, where I write; the books moved from Reading List are in `References/`), plus every `Pending -` note. Properties: `status` (Planning / Current / Paused / Completed / Dropped), `last` (when I last worked on it), optional `pattern` (Collecting / Preparing / Consuming / Planning / Postponing) and `why` (reason for dropping, linked to a Failure or Pattern note).
+- **View:** `Categories/Intentions.md` shows `Templates/Bases/Intentions.base`, one tab per status. The status shown is worked out by the Base: Current not touched for 14 days shows as Paused, 30 days later as Dropped; Paused for 30 days shows as Dropped. "Touched" is `last`, or the note's file date if `last` is empty. Notes are never edited for this, so the phone and the laptop can't conflict.
+- **Add from rofi:** Super+Space → To do → *Add something I mean to do* asks "What do you mean to do?", then the status (Current, Completed, Planning, Dropped, each with a short hint; saved as `[[Current]]` etc.), the pattern (Esc for none) and, for Dropped, a why; `last` is today. It creates `<name>.md` in the vault root, since I write in it (never overwrites an existing note). *Open my list* opens `Categories/Intentions` in Obsidian. The same To do menu has the reminders (*Remind me at a time…*, *See / cancel reminders*). Statuses work as links or plain text, any case.
+- **Notifications:** the hourly `intentions` timer (`home.nix`) runs `hypr/scripts/intentions.sh`, which reads the vault with the same rules and notifies once per item that newly went Paused or Dropped (what it already said is kept in `~/.local/state/intentions/`). Runs at login if a run was missed.
+
+```bash
+~/.config/hypr/scripts/intentions.sh status   # every item and its status (changes nothing)
+journalctl --user -u intentions               # logs
+```
+
+Keep it going: set `last` to today whenever you work on something. Changing `status` alone isn't enough: an old item set to Current shows as Paused or Dropped until `last` is today. Write a `why` for drops.
+
 ## Firewall
 
 `firewall.sh` sets up ufw like Omarchy's firewall: everything incoming is blocked, everything outgoing allowed, and only these are open: LocalSend (53317), Syncthing (22000, 21027/udp) and mDNS (5353/udp, printers and devices). It's system-wide, so it's a script you run rather than part of `home.nix`:
@@ -284,7 +301,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
 | `Print`, `Super+Print`, `Super+Shift+Print` | Screenshot of a region / a monitor / a window: saved to `~/Pictures/screenshorts` and copied, then a notification with a thumbnail and an **Edit** button that opens it in satty (`hypr/scripts/screenshot.sh`; the button stays in the notification centre after the pop-up goes) |
-| `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, keybindings, system. Esc in a submenu goes back |
+| `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, to do (reminders and intentions), keybindings, system. Esc in a submenu goes back |
 | `Super+Space` → Fix it | Wi-Fi (unblock, radio on, rescan), audio (restart PipeWire/WirePlumber), Bluetooth (unblock, `sudo systemctl restart bluetooth` in a small terminal: no polkit agent), restart the focused app (asks first; AppImages restart from their file) (`hypr/scripts/fixit.sh`) |
 | `Super+Alt+O` | Pop the window out: float 1300x900, centered, pinned on every workspace (e.g. a video); again to put it back |
 | `Super+Ctrl+R` / `Super+Ctrl+Alt+R` | Reminder: a guided menu: pick *5 minutes … 2 hours*, *At a specific time…* or *Other duration…* (or type a time into the list), then type what to be reminded of. Times can be written naturally: `25`, `25 min`, `1h30m`, `2 hours`, `17:45`, `5pm`. / List and cancel (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |

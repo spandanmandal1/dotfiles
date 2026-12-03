@@ -530,6 +530,27 @@ in
     Install.WantedBy = [ "default.target" ];
   };
 
+  ##################################################
+  # Intentions (notify when vault items go Paused / Dropped; see README "Intentions")
+  ##################################################
+  # .config/hypr/scripts/intentions.sh reads the Obsidian vault (never writes it).
+  # Hourly; Persistent catches up at login if the laptop was off. Logs: journalctl --user -u intentions
+
+  systemd.user.services.intentions = {
+    Unit.Description = "Intentions: notify about paused and dropped items";
+    Service = {
+      Type = "oneshot";
+      ExecStart = "${pkgs.bash}/bin/bash ${config.home.homeDirectory}/.config/hypr/scripts/intentions.sh";
+      Environment = [ "PATH=/usr/bin:${config.home.homeDirectory}/.nix-profile/bin" ];   # python3, notify-send
+    };
+  };
+
+  systemd.user.timers.intentions = {
+    Unit.Description = "Check intentions every hour";
+    Timer = { OnCalendar = "hourly"; Persistent = true; };
+    Install.WantedBy = [ "timers.target" ];
+  };
+
   systemd.user.timers.appimage-update = {
     Unit.Description = "Monthly AppImage update check";
     Timer = {
