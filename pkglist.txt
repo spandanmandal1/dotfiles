@@ -39,6 +39,7 @@ hyprlock
 hyprpicker
 hyprshot
 hyprsunset
+inetutils
 java-environment-common
 java-runtime-common
 jdk-openjdk
@@ -71,6 +72,7 @@ noto-fonts-emoji
 noto-fonts-extra
 npm
 nwg-look
+openbsd-netcat
 os-prober
 papirus-icon-theme
 pavucontrol
@@ -185,4 +187,5 @@ xorg-xvinfo
 xorg-xwd
 xorg-xwininfo
 xorg-xwud
+zip
 zsh
