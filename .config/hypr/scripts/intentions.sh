@@ -28,7 +28,7 @@ if [[ ${1:-} == add ]]; then
   ask() { rofi -dmenu -p "" -theme "$theme" \
     -theme-str "listview { enabled: false; } entry { width: 420px; placeholder: \"$1\"; }" </dev/null; }
 
-  name=$(ask "Name (book, course, project…)") || exit 0
+  name=$(ask "What do you mean to do?") || exit 0
   # characters Obsidian can't use in note names or links, or Android can't store
   name=$(printf '%s' "$name" | tr -d '/\\:*?"<>|#^[]' | tr -s ' ' | sed 's/^ *//; s/ *$//')
   [[ -n $name ]] || exit 0
