@@ -74,6 +74,7 @@ npm
 nwg-look
 openbsd-netcat
 os-prober
+pacman-contrib
 papirus-icon-theme
 pavucontrol
 pipewire
