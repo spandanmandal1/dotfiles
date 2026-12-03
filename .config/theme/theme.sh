@@ -12,6 +12,10 @@
 #   theme.sh wallpaper follow on|off  whether switching themes also switches the wallpaper
 #   theme.sh wallpaper recolor <image> [--all]  repaint a picture in the current theme's
 #                                    colors (or every theme's) into its wallpaper folder
+#   theme.sh wallpaper recolor [folder]  pick pictures under folder (default: here) in fzf
+#                                    with a preview (Tab marks several), then the themes
+#                                    (alias: recolor)
+#   theme.sh help                    this list
 #
 # Writes every app's colors to ~/.local/state/theme/current/ (outside the read-only
 # Nix store), then reloads what's running. Templates use {{ key }} for "#rrggbb" and
@@ -109,6 +113,29 @@ recolor() {
   [[ -f $walls_root/$cur/$name-recolored.$ext ]] && show_wall "$walls_root/$cur/$name-recolored.$ext" "$cur"
   return 0
 }
+
+# recolor_pick [folder]: choose pictures in fzf (kitty preview), then this theme or all
+recolor_pick() {
+  local root=${1:-$PWD} cur scope f
+  local -a imgs
+  command -v fzf >/dev/null || { echo "fzf not found" >&2; return 1; }
+  cur=$(now)
+  local preview='kitten icat --clear --transfer-mode=memory --stdin=no --place=${FZF_PREVIEW_COLUMNS}x${FZF_PREVIEW_LINES}@0x0 {}'
+  [[ ${TERM:-} == *kitty* ]] || preview='file -b {}'
+  mapfile -t imgs < <(cd "$root" && find -L . -type f \( -iname '*.png' -o -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.webp' \) |
+    sed 's|^\./||' | sort |
+    fzf --multi --prompt "Recolor > " --header "Enter: choose   Tab: mark several   Esc: cancel" \
+        --preview "cd ${root@Q} && $preview" --preview-window right,60%)
+  [[ ${imgs[0]:-} ]] || return 0
+  scope=$(printf '%s\n' "All themes" "Only $cur (current)" |
+    fzf --prompt "Recolor ${#imgs[@]} picture(s) for > " --height 6 --reverse) || return 0
+  for f in "${imgs[@]}"; do
+    echo "== $f"
+    if [[ $scope == All* ]]; then recolor "$root/$f" --all; else recolor "$root/$f"; fi
+  done
+}
+
+usage() { sed -n '/^#   theme.sh/,/^#$/{/^#$/d;s/^# \{0,1\}//;p}' "$0"; }
 
 # darken "#rrggbb" by mixing with black: mix_black <hex> <percent-of-original>
 mix_black() {
@@ -210,7 +237,8 @@ case ${1:-pick} in
   wallpaper)
     case ${2:-next} in
       next) next_wall ;;
-      recolor) recolor "${3:-}" "${4:-}" ;;
+      recolor)
+        if [[ -z ${3:-} || -d $3 ]]; then recolor_pick "${3:-}"; else recolor "$3" "${4:-}"; fi ;;
       follow)
         case ${3:-toggle} in
           on) rm -f "$fixed_flag" ;;
@@ -221,5 +249,6 @@ case ${1:-pick} in
           notify-send -a Theme "Wallpaper follows the theme" ;;
     esac ;;
   current) now ;;
-  *)       echo "usage: theme.sh [pick | set <name> [--no-reload] | list | current | wallpaper next | wallpaper follow on|off | wallpaper recolor <image> [--all]]" >&2; exit 1 ;;
+  help|-h|--help) usage ;;
+  *)       usage >&2; exit 1 ;;
 esac
