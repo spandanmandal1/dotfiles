@@ -3,4 +3,7 @@
 return {
     active_border   = { colors = { "rgba({{ accent_strip }}ee)", "rgba({{ green_strip }}ee)" }, angle = 45 },
     inactive_border = "rgba({{ muted_strip }}aa)",
+    -- text of the window-group tab bar (decoration.lua)
+    group_text          = "rgb({{ foreground_strip }})",
+    group_text_inactive = "rgba({{ foreground_strip }}90)",
 }

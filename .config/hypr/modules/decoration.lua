@@ -59,7 +59,9 @@ hl.config({
     },
 })
 
--- Window groups (Super+G) use the same border colors
+-- Window groups (Super+G) use the same border colors. Tab bar from Omarchy
+-- (looknfeel.lua): flat translucent tabs, bold title on the active one, text in the
+-- theme's foreground (white if the theme file predates it)
 hl.config({
     group = {
         col = {
@@ -67,6 +69,26 @@ hl.config({
             border_inactive        = theme.inactive_border,
             border_locked_active   = theme.active_border,
             border_locked_inactive = theme.inactive_border,
+        },
+        groupbar = {
+            font_size            = 12,
+            font_family          = "monospace",
+            font_weight_active   = "ultraheavy",
+            font_weight_inactive = "normal",
+            indicator_height     = 1,
+            indicator_gap        = 5,
+            height               = 22,
+            gaps_in              = 5,
+            gaps_out             = 0,
+            text_color           = theme.group_text or "rgb(ffffff)",
+            text_color_inactive  = theme.group_text_inactive or "rgba(ffffff90)",
+            col = {
+                active   = "rgba(00000040)",
+                inactive = "rgba(00000020)",
+            },
+            gradients                 = true,
+            gradient_rounding         = 0,
+            gradient_round_only_edges = false,
         },
     },
 })
