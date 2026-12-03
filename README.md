@@ -258,6 +258,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | ``Super+` `` | Drop-down terminal (`modules/console.lua`); ``Super+Shift+` `` moves a window into it |
 | `Super+Tab`, `Super+Shift+Tab`, `Super+Ctrl+Tab` | Next / previous / last-used workspace |
 | `Alt+Tab`, `Alt+Shift+Tab` | Cycle windows on the workspace |
+| `Super+Ctrl+Shift+C` | Close all windows on every workspace, after a Yes/No (`hypr/scripts/close-all.sh`; `--yes` skips the question). Apps get a normal close, so editors still ask about unsaved work; terminals close at once |
 | `Super+Arrows`, `Super+Shift+Arrows` | Focus / swap in a direction (next to J/K) |
 | `Super+G`, `Super+Alt+G`, `Super+Alt+Tab`, `Super+Alt+Arrows` | Group windows as tabs, leave the group, next tab, join a group |
 | `Super+Shift+Alt+1…0` | Send window to a workspace without following it |
