@@ -15,9 +15,9 @@ capture() {
   case $(pick "Capture" "󰩭  Screenshot: region" "󰹑  Screenshot: screen" "󰖯  Screenshot: window" \
     "󰏫  Screenshot: region, then edit" "󰊄  Copy text from screen" "󰐲  Read a QR code" "󰈊  Color picker" "󰑊  Screen recording: start / stop") in
     *"region, then edit") hyprshot -m region --raw | satty --filename - ;;
-    *region)   hyprshot -m region ;;
-    *screen)   hyprshot -m output ;;
-    *window)   hyprshot -m window ;;
+    *region)   "$scripts/screenshot.sh" region ;;
+    *screen)   "$scripts/screenshot.sh" output ;;
+    *window)   "$scripts/screenshot.sh" window ;;
     *text*)    "$scripts/ocr.sh" ;;
     *QR*)      "$scripts/qr.sh" ;;
     *Color*)   hyprpicker -a ;;
