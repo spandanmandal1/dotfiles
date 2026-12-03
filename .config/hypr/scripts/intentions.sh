@@ -95,9 +95,9 @@ if new:
     body = [f"Paused: {t} ({d} days untouched)" for t, _, d in paused]
     body += [f"Dropped: {t} ({d} days untouched)" for t, _, d in dropped]
     if dropped:
-        body.append("Write why in the note, or set it back to Current to keep it.")
+        body.append("Write why in the note, or set last to today to keep it.")
     elif paused:
-        body.append("Touch it (update last) or let it drop.")
+        body.append("Set last to today to keep it, or let it drop.")
     subprocess.run(["notify-send", "-a", "Intentions", f"Intentions: {head}", "\n".join(body[:8])])
 
 os.makedirs(os.path.dirname(state_file), exist_ok=True)

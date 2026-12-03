@@ -206,7 +206,7 @@ An AniList-style list of things I mean to do (books, courses, projects), kept in
 journalctl --user -u intentions               # logs
 ```
 
-Keep it going: set `last` to today when you work on something, set `status` yourself when you start, finish or drop it, and write a `why` for drops.
+Keep it going: set `last` to today whenever you work on something. Changing `status` alone isn't enough: an old item set to Current shows as Paused or Dropped until `last` is today. Write a `why` for drops.
 
 ## Firewall
 

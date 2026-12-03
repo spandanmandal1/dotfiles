@@ -26,10 +26,10 @@ The five traps it targets:
 - `Pending -` notes in root count as Current.
 - Desktop: a read-only script, run hourly (catches up at login), notifies only
   new changes.
-- Dropping asks for a one-line reason linked to a Failure/Pattern note.
+- Dropped items get a one-line `why` (by hand) linked to a Failure/Pattern note.
 
 ## Assumptions to check
-- [x] Bases formulas can do date math (`today() - "14d"`): in the docs
+- [ ] Bases formulas can do date math (`today() - "14d"`): in the docs, not yet seen rendered
 - [ ] The Base shows the right tabs on the phone too
 - [ ] I open the Base often enough to see it (the notifications cover this on the desktop)
 - [ ] `last` stays honest: I update it when I touch an item (or the script uses
