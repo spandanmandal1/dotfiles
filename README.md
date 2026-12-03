@@ -150,6 +150,7 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
 - `polkit-gnome`: the password prompt for GUI apps that need root, started in `modules/autostart.lua`
 - `gvfs`: Thunar's drives in the sidebar, Trash and eject button (USB drives mount by themselves via `udiskie`, started in `modules/autostart.lua`)
+- `kernel-modules-hook` (+ `sudo systemctl enable linux-modules-cleanup`): after a kernel update the running kernel keeps its modules, so USB drives, Wi-Fi and Bluetooth keep working until you reboot, whenever suits you
 - `zbar` (QR reader for `hypr/scripts/qr.sh`): Nix's build pulls in ~360 MB of ImageMagick/Qt, pacman's is under 1 MB plus graphicsmagick
 
 After moving a tool to Nix, the pacman copy can be removed with `sudo pacman -Rs <name>`.

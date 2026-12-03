@@ -47,6 +47,7 @@ jdk-openjdk
 jq
 kdeconnect
 kdenlive
+kernel-modules-hook
 kitty
 lact
 lib32-gcc-libs
