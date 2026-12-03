@@ -19,7 +19,7 @@ export INTENTIONS_VAULT="${INTENTIONS_VAULT:-$HOME/Documents/Obsidian/understand
 export INTENTIONS_STATE="${XDG_STATE_HOME:-$HOME/.local/state}/intentions"
 
 # add (Super+Space -> Intentions -> Add): asks in rofi for the name, status and pattern,
-# then creates References/<name>.md with last = today. The only time this script writes
+# then creates <name>.md in the vault root (I write in it) with last = today. The only time this script writes
 # to the vault, and only a new note, never an existing one.
 if [[ ${1:-} == add ]]; then
   theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi"
@@ -32,8 +32,9 @@ if [[ ${1:-} == add ]]; then
   # characters Obsidian can't use in note names or links, or Android can't store
   name=$(printf '%s' "$name" | tr -d '/\\:*?"<>|#^[]' | tr -s ' ' | sed 's/^ *//; s/ *$//')
   [[ -n $name ]] || exit 0
-  file="$INTENTIONS_VAULT/References/$name.md"
-  if [[ -e $file ]]; then
+  file="$INTENTIONS_VAULT/$name.md"   # root: I write in it (vault README: root = my own words)
+  # same name anywhere in the vault would make [[links]] ambiguous
+  if [[ -e $file ]] || [[ -n $(find "$INTENTIONS_VAULT" -path '*/.*' -prune -o -name "$name.md" -print -quit) ]]; then
     notify-send -a Intentions "Already on the list" "$name"
     exit 1
   fi
@@ -43,7 +44,6 @@ if [[ ${1:-} == add ]]; then
   if [[ $status == "[[Dropped]]" ]]; then why=$(ask "Why dropped? (optional)") || why=""; fi
   today=$(date +%F)
 
-  mkdir -p "$INTENTIONS_VAULT/References"
   {
     printf -- '---\ncategories:\n  - "[[Intentions]]"\n'
     printf 'status: "%s"\n' "$status"
