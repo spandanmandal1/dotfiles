@@ -217,6 +217,10 @@ To open something else: `sudo ufw allow <port>`, then add the same line to `fire
 
 Types not listed use what the installed apps register (e.g. LibreOffice for Office files, Foliate for MOBI/comics). ZIP/TAR/7z are kept away from zathura's comic reader; there's no archive app.
 
+## Launcher cleanup
+
+`hiddenLauncherEntries` at the top of `home.nix` lists app-launcher entries to hide from rofi (Qt/Java developer tools, X11-only and test tools, settings panels that `home.nix` now controls, rofi's own entries). Each gets an override in `~/.local/share/applications` with `NoDisplay=true`; the program stays installed. To hide another one, add its id (the `.desktop` file name, from `ls /usr/share/applications ~/.nix-profile/share/applications`) and run `hms`; remove it from the list to bring the entry back. Xfce's own panels don't need listing: they are marked "Xfce only" and rofi already skips them under Hyprland.
+
 ## GPU
 
 Apps run on the iGPU (the dGPU sleeps when unused). There are no dGPU launchers: they kept the dGPU awake for light apps (mostly Obsidian) and only fit this laptop. For heavy work, start the app on the dGPU from a terminal:
