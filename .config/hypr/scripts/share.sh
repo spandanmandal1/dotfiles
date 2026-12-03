@@ -1,11 +1,11 @@
 #!/bin/bash
 # Share menu (Super+Ctrl+S): send clipboard, files or a folder to a nearby device with
-# LocalSend (same Wi-Fi), or open LocalSend to receive. Adapted from Omarchy's
+# LocalSend (same Wi-Fi), open LocalSend to receive, or show the Wi-Fi as a QR code. Adapted from Omarchy's
 # omarchy-menu-share (https://github.com/omacom/omarchy, MIT).
 # Needs localsend (AUR localsend-bin), zenity (Nix, file picker), wl-paste.
 
 theme="${XDG_CONFIG_HOME:-$HOME/.config}/rofi/style.rasi"
-choice=$(printf '%s\n' "󰅌  Clipboard" "󰈔  Files" "󰉋  Folder" "󰁅  Receive" |
+choice=$(printf '%s\n' "󰅌  Clipboard" "󰈔  Files" "󰉋  Folder" "󰁅  Receive" "󰐲  Wi-Fi QR code (join from a phone)" |
   rofi -dmenu -i -p "Share" -theme "$theme") || exit 0
 
 case $choice in
@@ -21,6 +21,8 @@ case $choice in
     files=("$picked") ;;
   *Receive)
     exec localsend ;;
+  *QR*)
+    exec "$HOME/.config/hypr/scripts/wifi-qr.sh" ;;
 esac
 
 # LocalSend shows its send window and asks which device; detached from this script
