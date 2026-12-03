@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
 # Bump the AppImages pinned in home.nix to new releases, then switch, commit and push.
+# Always lands on main: on a branch it works in a temporary checkout of main (see below).
 # Run by the monthly appimage-update timer (see home.nix), or by hand: ./update-appimages.sh
 #
 # Rules (APPS below):
@@ -55,11 +56,36 @@ set_fields() {
   ' "$NIX_FILE" > "$tmp" && cat "$tmp" > "$NIX_FILE" && rm -f "$tmp"
 }
 
-# --- sync with the remote first, so two machines don't push the same bump ---
-if [[ -n "$(git status --porcelain)" ]]; then
-  fail "dotfiles has uncommitted changes; skipped. Commit them and rerun ./update-appimages.sh"
+# --- where to work ---
+# On main: here, as before (sync, bump, switch, commit, push).
+# On a branch: in a temporary second checkout of main (git worktree), so the bump always
+# lands on main and your branch, its uncommitted work and the running system are left
+# alone; the result is built to check it, not switched (you get it when you merge main
+# into the branch or go back to main).
+branch=$(git branch --show-current)
+if [[ $branch == main ]]; then
+  # sync with the remote first, so two machines don't push the same bump
+  if [[ -n "$(git status --porcelain)" ]]; then
+    fail "dotfiles has uncommitted changes on main; skipped. Commit them and rerun ./update-appimages.sh"
+  fi
+  git pull --rebase --quiet || fail "git pull failed; skipped"
+  worktree=""
+else
+  git fetch --quiet origin || fail "git fetch failed; skipped"
+  # bring local main up to the remote (it may also be ahead: unpushed update commits)
+  if git merge-base --is-ancestor main origin/main; then
+    git branch -f main origin/main
+  elif ! git merge-base --is-ancestor origin/main main; then
+    fail "main and origin/main have diverged; skipped. Sort out main, then rerun"
+  fi
+  worktree=$(mktemp -d)
+  checkout=$PWD   # not "repo": the update loop below uses that name
+  trap 'git -C "$checkout" worktree remove --force "$worktree" 2>/dev/null || true; rm -rf "$worktree"' EXIT
+  git worktree prune   # forget checkouts left by a crashed earlier run
+  git worktree add --quiet "$worktree" main || fail "couldn't check out main; skipped"
+  cd "$worktree"
+  FLAKE="$PWD#spandan"
 fi
-git pull --rebase --quiet || fail "git pull failed; skipped"
 
 changes=()
 for entry in "${APPS[@]}"; do
@@ -108,15 +134,24 @@ fi
 
 summary=$(printf '%s, ' "${changes[@]}"); summary=${summary%, }
 
-# switch first: if the new versions don't build, put home.nix back and stop
-if ! home-manager switch --flake "$FLAKE"; then
+# switch first (on a branch: build only): if the new versions don't build, put home.nix
+# back and stop
+if [[ -z $worktree ]]; then
+  build() { home-manager switch --flake "$FLAKE"; }
+else
+  build() { nix build --no-link "$PWD#homeConfigurations.spandan.activationPackage"; }
+fi
+if ! build; then
   git checkout -- "$NIX_FILE"
-  fail "Switch failed for: $summary. Reverted home.nix."
+  fail "Build failed for: $summary. Reverted home.nix."
 fi
 
 git commit --quiet -m "appimages: $summary" -- "$NIX_FILE"
-if git push --quiet; then
-  notify normal "Updated: $summary"
+if [[ -z $worktree ]]; then where="Updated"; else
+  where="Updated on main (you're on $branch: merge main into it, or switch back to main, to get them)"
+fi
+if git push --quiet origin main; then
+  notify normal "$where: $summary"
 else
-  notify critical "Updated locally ($summary) but git push failed. Run: cd ~/dotfiles && git push"
+  notify critical "$where locally ($summary) but git push failed. Run: cd ~/dotfiles && git push origin main"
 fi

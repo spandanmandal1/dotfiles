@@ -320,6 +320,8 @@ update --no-nix         # only pacman + AUR
 
 `update.sh` (steps adapted from Omarchy's `omarchy-update`): checks there are 3 GB free, asks for the sudo password once, updates the keyring then the whole system with pacman (it shows the list and asks), AUR packages with paru, then `nix flake update` followed by `check.sh` and `home-manager switch` (if a check fails, `flake.lock` is put back and nothing is switched). Then it lists orphaned packages and offers to remove them, rewrites `pkglist*.txt`, commits `flake.lock` and the lists locally (not pushed), and says whether to reboot (new kernel) or log out (new Hyprland). It won't start the Nix step on uncommitted changes in the repo. pacman's own log is `/var/log/pacman.log`.
 
+Working on a branch? `update` still records the new `flake.lock` and package lists on `main` (in a temporary checkout, `git worktree`), and the same change on your branch, so merging the branch later has nothing to conflict and the record isn't lost if you drop the branch.
+
 `sudo pacman -Syu` on its own still works; it upgrades hyprland and its libs together.
 
 Use official repos, not AUR, for hyprland, aquamarine, hyprgraphics, hyprtoolkit, hyprland-guiutils.
@@ -338,7 +340,7 @@ systemctl --user stop noisy            # pause until next login/switch
 
 Declared in `home.nix` (`appimages` at the top): Nix downloads each pinned AppImage (hash-checked) and creates a launcher. Icons are in `assets/icons/`. The host needs `fuse2` from its own package manager.
 
-Updates: a monthly timer runs `./update-appimages.sh` (Obsidian → latest release, Timelines → second-newest, incl. pre-releases). It bumps `home.nix`, switches, commits and pushes, then sends a notification. It skips the run if the repo has uncommitted changes.
+Updates: a monthly timer runs `./update-appimages.sh` (Obsidian → latest release, Timelines → second-newest, incl. pre-releases). It bumps `home.nix`, switches, commits and pushes, then sends a notification. On `main` it skips the run if the repo has uncommitted changes. On a branch it works in a temporary checkout of `main` (`git worktree`): the bump is built to check it, committed and pushed on `main`, and your branch, its uncommitted work and the running system are left alone; you get the new versions when you merge `main` into the branch or go back to `main`.
 
 ```bash
 ./update-appimages.sh                      # run now (or: systemctl --user start appimage-update)
