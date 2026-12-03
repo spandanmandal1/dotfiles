@@ -18,16 +18,14 @@ dotfiles/
 ├── .config/
 │   ├── hypr/            # Hyprland (Lua, 0.57+)
 │   │   ├── hyprland.lua # entry point, requires modules in order
-│   │   ├── modules/     # animation, autostart, console, decoration, env, input,
-│   │   │                # keybinding, layout, misc, monitors, performance,
-│   │   │                # permission, programs, windowrules
-│   │   ├── scripts/     # helpers bound in keybinding.lua or run by timers: menu, powermenu,
-│   │   │                # reminder, notices, share, ocr, record, nightlight, keybinds,
-│   │   │                # brightness, mic-mute, power-profile, browser-url,
-│   │   │                # firmware-update, battery-warn
+│   │   ├── modules/     # one .lua per topic (keybinding, windowrules, autostart...); the
+│   │   │                # require() list in hyprland.lua is the full set, in load order
+│   │   ├── scripts/     # helpers run by keys, menus, the bar or timers; each starts with a
+│   │   │                # comment saying what it does and what runs it
 │   │   └── hyprlock.conf, hypridle.conf  # still classic .conf format
-│   ├── theme/           # theme switcher: themes/ (24 palettes), templates/, theme.sh
-│   ├── waybar/  rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
+│   ├── theme/           # theme switcher: themes/ (one palette each), templates/, theme.sh
+│   ├── waybar/          # bar; scripts/ holds its helpers (indicators, updates, tui.sh, launch.sh)
+│   ├── rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
 │   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); colors from the theme switcher
 │   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
@@ -91,7 +89,7 @@ Colors come from one theme across the desktop (GTK apps stay Adwaita-dark, see F
 ```bash
 ~/.config/theme/theme.sh                 # pick in rofi
 ~/.config/theme/theme.sh set tokyo-night # switch directly
-~/.config/theme/theme.sh list            # all 24 themes
+~/.config/theme/theme.sh list            # all themes
 ~/.config/theme/theme.sh current
 ```
 
