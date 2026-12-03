@@ -38,20 +38,20 @@ if [[ ${1:-} == add ]]; then
     notify-send -a Intentions "Already on the list" "$name"
     exit 1
   fi
-  # each choice shows when to use it; only the [[…]] part (before " — ") goes into the note
+  # each choice shows when to use it; the name (before " — ") goes into the note as a [[link]]
   status=$(pick "Status: where is it now?" \
-    "[[Current]] — doing it now (Paused after 14 days untouched)" \
-    "[[Completed]] — finished" \
-    "[[Planning]] — want to do it, not started yet" \
-    "[[Dropped]] — decided not to do it") || exit 0
-  status=${status%% —*}
+    "Current — doing it now (Paused after 14 days untouched)" \
+    "Completed — finished" \
+    "Planning — want to do it, not started yet" \
+    "Dropped — decided not to do it") || exit 0
+  status="[[${status%% —*}]]"
   pattern=$(pick "Pattern: which trap is it? (Esc: none)" \
-    "[[Collecting]] — got it, but owning it feels like progress" \
-    "[[Preparing]] — groundwork for something not started" \
-    "[[Consuming]] — taking in info instead of practising" \
-    "[[Planning]] — an intention not acted on yet" \
-    "[[Postponing]] — keep pushing it to later") || pattern=""
-  pattern=${pattern%% —*}
+    "Collecting — got it, but owning it feels like progress" \
+    "Preparing — groundwork for something not started" \
+    "Consuming — taking in info instead of practising" \
+    "Planning — an intention not acted on yet" \
+    "Postponing — keep pushing it to later") || pattern=""
+  [[ -n $pattern ]] && pattern="[[${pattern%% —*}]]"
   why=""
   if [[ $status == "[[Dropped]]" ]]; then why=$(ask "Why dropped? (optional)") || why=""; fi
   today=$(date +%F)
