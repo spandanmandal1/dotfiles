@@ -280,6 +280,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+,` / `Super+Alt+,` / `Super+Shift+,` | Notification: run its action / dismiss latest / dismiss all |
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
+| `Print`, `Super+Print`, `Super+Shift+Print` | Screenshot of a region / a monitor / a window: saved to `~/Pictures/screenshorts` and copied, then a notification with a thumbnail and an **Edit** button that opens it in satty (`hypr/scripts/screenshot.sh`; the button stays in the notification centre after the pop-up goes) |
 | `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, keybindings, system. Esc in a submenu goes back |
 | `Super+Space` → Fix it | Wi-Fi (unblock, radio on, rescan), audio (restart PipeWire/WirePlumber), Bluetooth (unblock, `sudo systemctl restart bluetooth` in a small terminal: no polkit agent), restart the focused app (asks first; AppImages restart from their file) (`hypr/scripts/fixit.sh`) |
 | `Super+Alt+O` | Pop the window out: float 1300x900, centered, pinned on every workspace (e.g. a video); again to put it back |
