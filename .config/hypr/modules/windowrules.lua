@@ -64,6 +64,15 @@ hl.window_rule({
     center = true,
 })
 
+-- Screensaver (hypr/scripts/screensaver.sh): full screen, no open/close animation
+hl.window_rule({
+    name  = "screensaver",
+    match = { class = "screensaver" },
+
+    fullscreen = true,
+    no_anim    = true,
+})
+
 -- Windows tagged "transparent" (Super+Backspace) are see-through (Omarchy)
 hl.window_rule({
     name  = "transparent-tag",

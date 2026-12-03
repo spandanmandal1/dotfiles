@@ -239,6 +239,10 @@ hyprctl configerrors                               # empty = fine
 - Docs: https://wiki.hypr.land/configuring/
 - Give every bind a description (the `bind()` helper in `keybinding.lua`): `Super+F1` lists them.
 
+### Look borrowed from Omarchy
+
+Animations (`modules/animation.lua`: windows pop in, short fades, instant workspace switch), the window-group tab bar (`modules/decoration.lua`), notification pop-ups (`swaync/themes/nova-dark/notifications.css`: flat, 2px accent border), the launcher and every rofi menu (`rofi/style.rasi`: one bordered box, search line, plain list; the older banner style with `rofi/images/img.jpg` is in git history) and Alacritty's font (JetBrains Mono Nerd Font, 14px padding) follow Omarchy. Corners stay slightly rounded (4px) to match the windows.
+
 ### Features borrowed from Omarchy
 
 Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.com/omacom/omarchy) (MIT, Copyright (c) David Heinemeier Hansson); those lines say "(Omarchy)". Only the ideas and small pieces of code were copied: nothing here depends on Omarchy, its package repo or its servers. Omarchy's own key layout wasn't copied, only binds on keys that were free here.
@@ -287,7 +291,7 @@ Crash alerts: the user service `crash-watch` (`home.nix`, `hypr/scripts/crash-wa
 
 Low battery: a user timer (`battery-warn` in `home.nix`, `hypr/scripts/battery-warn.sh`) notifies at 10% and again at 5% while discharging. Logs: `journalctl --user -u battery-warn`.
 
-Idle (`hypr/hypridle.conf`, hypridle started in autostart): lock after 5 minutes, screen off 30 s later, and lock before suspend. Key repeat is 40/s after 250 ms (`input.lua`), as in Omarchy. hyprlock, hypridle and satty come from pacman; hyprlock and hypridle still use the classic `.conf` format, not Lua.
+Idle (`hypr/hypridle.conf`, hypridle started in autostart): screensaver after 2.5 minutes, lock after 5, screen off 30 s later, and lock before suspend. The screensaver (`hypr/scripts/screensaver.sh`, idea from Omarchy) is a black full-screen terminal per monitor playing a random `tte` animation of the time; any key or focusing another window ends it. Turn it off/on in Super+Space → Toggle → Screensaver; try it with `~/.config/hypr/scripts/screensaver.sh force`. Key repeat is 40/s after 250 ms (`input.lua`), as in Omarchy. hyprlock, hypridle and satty come from pacman; hyprlock and hypridle still use the classic `.conf` format, not Lua.
 
 Bar: Omarchy's classic Waybar look (thin, full width, icons only; ported from Omarchy v3.8.4, its last Waybar release). Left: workspaces (scroll to switch); no launcher icon, apps are on Super+P / Super+Space. Center, as in Omarchy: status icons before the clock, then the clock (hover: calendar, click: date, scroll: other timezones, set in `timezones`), status icons that appear only while recording, night light, a reminder or do-not-disturb is on (click one to turn it off), an update icon while pacman or AUR updates are waiting (`waybar/scripts/updates.sh`, checked every 3 hours with `checkupdates` from pacman `pacman-contrib`; hover: count, click: runs `update` in a floating terminal), and now playing when a player is running (click: play/pause, middle: next, scroll: previous/next). Right: icons appear only when they matter, and hovering the `‹` arrow slides out all the controls (Bluetooth, mic, brightness, power profile, CPU), faded when off, with their usual clicks. Tray apps (only when an app is in the tray), Bluetooth (only while on; click: `bluetui`, right-click: off), microphone (only while live, in red; click: mute), audio (click: pavucontrol, right-click: mute, scroll: volume), network (click: `nmtui`), power profile (only when not balanced; click: cycle), battery (hover: time left, click: percentage). Brightness is on the brightness keys and CPU/btop on `Super+Shift+T`. Turn Bluetooth on, unmute the mic or change the power profile from **Super+Space → Toggle** (or the mic key).
 
