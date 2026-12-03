@@ -75,12 +75,13 @@ tooltip {
   margin: 0 6px;
 }
 
-/* Status icons (recording, night light, do not disturb): 21px slot, 13px glyph,
+/* Status icons (recording, night light, reminders, do not disturb, updates): 21px slot, 13px glyph,
    only shown while on */
 #custom-recording,
 #custom-nightlight,
 #custom-reminder,
-#custom-dnd {
+#custom-dnd,
+#custom-updates {
   min-width: 21px;
   margin: 0;
   padding: 0;
@@ -95,6 +96,10 @@ tooltip {
 #custom-reminder.on,
 #custom-dnd.on {
   color: @yellow;
+}
+
+#custom-updates.on {
+  color: @accent;
 }
 
 /* Now playing, next to the clock */
