@@ -148,6 +148,7 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - anything not open source (e.g. terraform)
 - `nodejs`/`npm` (with Nix, `npm install -g` can't write to the store)
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
+- `gvfs`: Thunar's drives in the sidebar, Trash and eject button (USB drives mount by themselves via `udiskie`, started in `modules/autostart.lua`)
 - `zbar` (QR reader for `hypr/scripts/qr.sh`): Nix's build pulls in ~360 MB of ImageMagick/Qt, pacman's is under 1 MB plus graphicsmagick
 
 After moving a tool to Nix, the pacman copy can be removed with `sudo pacman -Rs <name>`.
