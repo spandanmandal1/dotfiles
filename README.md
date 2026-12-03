@@ -18,9 +18,13 @@ dotfiles/
 │   ├── hypr/            # Hyprland (Lua, 0.57+)
 │   │   ├── hyprland.lua # entry point, requires modules in order
 │   │   ├── modules/     # animation, autostart, console, decoration, env, input,
-│   │   │                # keybinding, layout, misc, monitors, permission,
-│   │   │                # programs, windowrules
-│   │   └── scripts/     # ocr, record, nightlight, keybinds (bound in keybinding.lua)
+│   │   │                # keybinding, layout, misc, monitors, performance,
+│   │   │                # permission, programs, windowrules
+│   │   ├── scripts/     # helpers bound in keybinding.lua or run by timers: menu, powermenu,
+│   │   │                # reminder, notices, share, ocr, record, nightlight, keybinds,
+│   │   │                # brightness, mic-mute, power-profile, browser-url,
+│   │   │                # firmware-update, battery-warn
+│   │   └── hyprlock.conf, hypridle.conf  # still classic .conf format
 │   ├── theme/           # theme switcher: themes/ (24 palettes), templates/, theme.sh
 │   ├── waybar/  rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
@@ -44,10 +48,10 @@ hms                                                # check, then switch
 |---|---|
 | `home-manager build` | `home.nix` errors, bad hashes, missing files (builds, doesn't activate) |
 | `Hyprland --verify-config` on the repo's `hyprland.lua` | Lua errors in the Hyprland config |
-| `zsh -n` on `.zshrc`, `.zshenv`, `aliasrc`, `optionrc` | zsh syntax errors |
-| `bash -n update-appimages.sh` | syntax errors in the updater |
-| `bash -n .config/rofi/launcher.sh` | syntax errors in the rofi launcher |
-| `bash -n .config/waybar/scripts/launch.sh` | syntax errors in the waybar/swaync restart script (Super+R) |
+| `zsh -n` on `.zshrc`, `.zshenv`, `aliasrc`, `optionrc`, `functionrc` | zsh syntax errors |
+| `bash -n` on `update-appimages.sh`, `firewall.sh`, `.config/rofi/launcher.sh` | syntax errors in the updater, firewall rules and rofi launcher |
+| `bash -n` on every `.config/waybar/scripts/*.sh`, `.config/hypr/scripts/*.sh`, `.config/theme/*.sh` | syntax errors in the bar, Hyprland and theme switcher scripts |
+| `pacman -Qqen` / `-Qqem` vs `pkglist*.txt` | out-of-date package lists (a `warn`, not a failure) |
 
 A failed check prints `FAIL` with the error and nothing is switched. Plain `home-manager switch` still works if you need to skip the checks.
 
