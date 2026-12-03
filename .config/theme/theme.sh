@@ -10,6 +10,8 @@
 #   theme.sh set <name> --no-reload   only write the files (used by home.nix on a new machine)
 #   theme.sh wallpaper next          next wallpaper of the current theme (Super+Ctrl+W)
 #   theme.sh wallpaper follow on|off  whether switching themes also switches the wallpaper
+#   theme.sh wallpaper recolor <image> [--all]  repaint a picture in the current theme's
+#                                    colors (or every theme's) into its wallpaper folder
 #
 # Writes every app's colors to ~/.local/state/theme/current/ (outside the read-only
 # Nix store), then reloads what's running. Templates use {{ key }} for "#rrggbb" and
@@ -79,6 +81,34 @@ next_wall() {
   show_wall "${all[$i]}" "$name"
 }
 now() { cat "$current/name" 2>/dev/null || echo none; }
+
+# recolor <image> [--all]: repaint <image> using only a theme's palette (lutgen, from Nix)
+# and save it as <name>-recolored.<ext> in that theme's wallpaper folder, so your own
+# pictures follow the themes. A theme folder that has pictures is never downloaded into.
+recolor() {
+  local img=$1 t out ext name cur
+  local -a themes colors
+  [[ -f $img ]] || { echo "usage: theme.sh wallpaper recolor <image> [--all]" >&2; return 1; }
+  command -v lutgen >/dev/null || { echo "lutgen not found (home.packages)" >&2; return 1; }
+  cur=$(now)
+  if [[ ${2:-} == --all ]]; then mapfile -t themes < <(list); else themes=("$cur"); fi
+  ext=${img##*.}; ext=${ext,,}
+  [[ $ext == jpg || $ext == jpeg || $ext == png || $ext == webp ]] || ext=png
+  name=$(basename "${img%.*}")
+  for t in "${themes[@]}"; do
+    mapfile -t colors < <(grep -o '"#[0-9a-fA-F]\{6\}"' "$dir/themes/$t/colors.toml" | tr -d '"' | sort -u)
+    mkdir -p "$walls_root/$t"
+    out="$walls_root/$t/$name-recolored.$ext"
+    if lutgen apply -o "$out" "$img" -- "${colors[@]}" >/dev/null 2>&1; then
+      echo "$t: $out"
+    else
+      echo "$t: failed" >&2
+    fi
+  done
+  # show the current theme's version straight away
+  [[ -f $walls_root/$cur/$name-recolored.$ext ]] && show_wall "$walls_root/$cur/$name-recolored.$ext" "$cur"
+  return 0
+}
 
 # darken "#rrggbb" by mixing with black: mix_black <hex> <percent-of-original>
 mix_black() {
@@ -180,6 +210,7 @@ case ${1:-pick} in
   wallpaper)
     case ${2:-next} in
       next) next_wall ;;
+      recolor) recolor "${3:-}" "${4:-}" ;;
       follow)
         case ${3:-toggle} in
           on) rm -f "$fixed_flag" ;;
@@ -190,5 +221,5 @@ case ${1:-pick} in
           notify-send -a Theme "Wallpaper follows the theme" ;;
     esac ;;
   current) now ;;
-  *)       echo "usage: theme.sh [pick | set <name> [--no-reload] | list | current | wallpaper next | wallpaper follow on|off]" >&2; exit 1 ;;
+  *)       echo "usage: theme.sh [pick | set <name> [--no-reload] | list | current | wallpaper next | wallpaper follow on|off | wallpaper recolor <image> [--all]]" >&2; exit 1 ;;
 esac

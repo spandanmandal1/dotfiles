@@ -49,12 +49,17 @@ toggle() {
 }
 
 style() {
-  case $(pick "Style" "󰏘  Theme" "󰸉  Next wallpaper (this theme)" "󰸉  Pick any wallpaper (waypaper)" "󰑓  Wallpaper follows theme: on/off" "󰛖  Text size") in
+  case $(pick "Style" "󰏘  Theme" "󰸉  Next wallpaper (this theme)" "󰸉  Pick any wallpaper (waypaper)" "󰑓  Wallpaper follows theme: on/off" "󰏘  Recolor a picture for every theme" "󰛖  Text size") in
     *Theme)     "$HOME/.config/theme/theme.sh" ;;
     *Next*)     "$HOME/.config/theme/theme.sh" wallpaper next ;;
     *waypaper*) waypaper ;;
     *follows*)  "$HOME/.config/theme/theme.sh" wallpaper follow toggle ;;
     *"Text size") "$HOME/.config/hypr/scripts/textsize.sh" ;;
+    *Recolor*)  f=$(zenity --file-selection --title "Picture to recolor for every theme" \
+                  --file-filter "Images | *.jpg *.jpeg *.png *.webp *.JPG *.PNG") || exit 0
+                notify-send -a Theme "Recoloring for every theme…" "About 15 seconds"
+                "$HOME/.config/theme/theme.sh" wallpaper recolor "$f" --all >/dev/null &&
+                  notify-send -a Theme "Done" "Each theme has a recolored copy; Super+Ctrl+W cycles them" ;;
     *) back ;;
   esac
 }
