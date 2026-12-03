@@ -183,6 +183,9 @@ bind(mainMod .. " + mouse_down", "Next workspace",     hl.dsp.focus({ workspace 
 bind(mainMod .. " + mouse_up",   "Previous workspace", hl.dsp.focus({ workspace = "e-1" }))
 
 -- Scratchpad
+-- switching workspace hides an open scratchpad / drop-down terminal (Hyprland's default
+-- keeps it on top, so the switch seemed to do nothing)
+hl.config({ binds = { hide_special_on_workspace_change = true } })
 bind(mainMod .. " + S",         "Toggle scratchpad",         hl.dsp.workspace.toggle_special("magic"))
 bind(mainMod .. " + SHIFT + S", "Move window to scratchpad", hl.dsp.window.move({ workspace = "special:magic", follow = false }))
 
