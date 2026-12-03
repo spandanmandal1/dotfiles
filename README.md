@@ -13,6 +13,7 @@ dotfiles/
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
 ├── check.sh             # checks config before switching (run by `hms`)
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
+├── docs/ideas/          # one-pagers for ideas before building them (intentions.md)
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
 ├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
 ├── .config/
@@ -191,6 +192,21 @@ Notes aren't in this repo (they're data, not config); Syncthing (pacman, user se
 | Timelines (folder ID `timelines-backup`) | `~/.config/timelines/timelines` | send only | receive only + versioning |
 
 "Send only" means nothing on the phone can change or delete the laptop's copy; versioning keeps old versions of changed or deleted files (in each folder's `.stversions/`). Check it's working: http://localhost:8384 shows each folder "Up to Date" and the phone "Connected". New machine: install syncthing, `systemctl --user enable --now syncthing`, pair the phone, and create the same folders on the laptop first, then share them (the phone auto-accepts shared folders).
+
+## Intentions
+
+An AniList-style list of things I mean to do (books, courses, projects), kept in the Obsidian vault so it works offline on the phone too (via Syncthing). The idea and what's left out on purpose: `docs/ideas/intentions.md`.
+
+- **Items:** notes with `categories: [[Intentions]]` (template `Templates/Intention Template.md`, usually in `References/`), plus every `Pending -` note. Properties: `status` (Planning / Current / Paused / Completed / Dropped), `last` (when I last worked on it), optional `pattern` (Collecting / Preparing / Consuming / Planning / Postponing) and `why` (reason for dropping, linked to a Failure or Pattern note).
+- **View:** `Categories/Intentions.md` shows `Templates/Bases/Intentions.base`, one tab per status. The status shown is worked out by the Base: Current not touched for 14 days shows as Paused, 30 days later as Dropped; Paused for 30 days shows as Dropped. "Touched" is `last`, or the note's file date if `last` is empty. Notes are never edited for this, so the phone and the laptop can't conflict.
+- **Notifications:** the hourly `intentions` timer (`home.nix`) runs `hypr/scripts/intentions.sh`, which reads the vault with the same rules and notifies once per item that newly went Paused or Dropped (what it already said is kept in `~/.local/state/intentions/`). Runs at login if a run was missed.
+
+```bash
+~/.config/hypr/scripts/intentions.sh status   # every item and its status (changes nothing)
+journalctl --user -u intentions               # logs
+```
+
+Keep it going: set `last` to today when you work on something, set `status` yourself when you start, finish or drop it, and write a `why` for drops.
 
 ## Firewall
 
