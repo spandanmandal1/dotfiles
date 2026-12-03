@@ -4,3 +4,5 @@
 @define-color accent {{ accent }};
 @define-color red {{ red }};
 @define-color yellow {{ yellow }};
+@define-color selection {{ selection }};
+@define-color muted {{ muted }};
