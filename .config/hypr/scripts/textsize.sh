@@ -14,7 +14,7 @@
 #   Alacritty             ~/.local/state/textsize/alacritty.toml (imported); live
 #   kitty                 ~/.local/state/textsize/kitty.conf (included); reloaded
 #   rofi                  ~/.local/state/textsize/rofi.rasi (imported); next time it opens
-# Sizes at 100%: terminals 16, rofi 12 (the values that used to be in their configs).
+# Sizes at 100%: terminals 16, rofi 13 (the values that used to be in their configs).
 
 set -euo pipefail
 dir="$HOME/.local/state/textsize"
@@ -28,12 +28,12 @@ size() { local t=$(( $1 * $2 / 10 )); echo "$(( t / 10 )).$(( t % 10 ))"; }
 
 apply() { # apply <percent> [--no-reload]
   local p=$1 term ui
-  term=$(size 16 "$p"); ui=$(size 12 "$p")
+  term=$(size 16 "$p"); ui=$(size 13 "$p")
   mkdir -p "$dir"
   # replace the files' contents in place (>), so Alacritty's file watcher sees the change
   printf '# written by textsize.sh\n[font]\nsize = %s\n' "$term" >"$dir/alacritty.toml"
   printf '# written by textsize.sh\nfont_size %s\n' "$term" >"$dir/kitty.conf"
-  printf '/* written by textsize.sh */\n* { font: "Google Sans Flex Font %s"; }\n' "$ui" >"$dir/rofi.rasi"
+  printf '/* written by textsize.sh */\n* { font: "JetBrainsMono Nerd Font %s"; }\n' "$ui" >"$dir/rofi.rasi"
   echo "$p" >"$dir/percent"
   [[ ${2:-} == --no-reload ]] && return 0
   gsettings set org.gnome.desktop.interface text-scaling-factor "$(( p / 100 )).$(printf %02d $(( p % 100 )))"

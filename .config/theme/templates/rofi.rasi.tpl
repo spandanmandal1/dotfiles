@@ -6,4 +6,7 @@
     selected:       {{ selection }};
     active:         {{ accent }};
     urgent:         {{ red }};
+    /* Omarchy-style launcher: faint selected-row background, dimmed placeholder */
+    highlight:      {{ foreground }}12;
+    foreground-dim: {{ foreground }}80;
 }
