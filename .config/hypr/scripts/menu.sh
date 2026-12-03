@@ -13,12 +13,13 @@ back() { exec "$0"; }
 
 capture() {
   case $(pick "Capture" "󰩭  Screenshot: region" "󰹑  Screenshot: screen" "󰖯  Screenshot: window" \
-    "󰏫  Screenshot: region, then edit" "󰊄  Copy text from screen" "󰈊  Color picker" "󰑊  Screen recording: start / stop") in
+    "󰏫  Screenshot: region, then edit" "󰊄  Copy text from screen" "󰐲  Read a QR code" "󰈊  Color picker" "󰑊  Screen recording: start / stop") in
     *"region, then edit") hyprshot -m region --raw | satty --filename - ;;
     *region)   hyprshot -m region ;;
     *screen)   hyprshot -m output ;;
     *window)   hyprshot -m window ;;
     *text*)    "$scripts/ocr.sh" ;;
+    *QR*)      "$scripts/qr.sh" ;;
     *Color*)   hyprpicker -a ;;
     *recording*) "$scripts/record.sh" ;;
     *) back ;;

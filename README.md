@@ -148,6 +148,7 @@ Command-line tools come from Nix (`home.packages` in `home.nix`), so they work o
 - anything not open source (e.g. terraform)
 - `nodejs`/`npm` (with Nix, `npm install -g` can't write to the store)
 - `zsh` (login shell and terminals use `/usr/bin/zsh`)
+- `zbar` (QR reader for `hypr/scripts/qr.sh`): Nix's build pulls in ~360 MB of ImageMagick/Qt, pacman's is under 1 MB plus graphicsmagick
 
 After moving a tool to Nix, the pacman copy can be removed with `sudo pacman -Rs <name>`.
 
@@ -264,6 +265,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Shift+Backspace` | Gaps and borders on/off |
 | `Super+Shift+Space` | Hide / show the bar |
 | `Super+Ctrl+Print` | Copy text from a screen area (OCR, tesseract English only) |
+| `Super+Shift+Alt+Print` | Read a QR code in a screen area (also Super+Space → Capture): copied to the clipboard only, never shown in the notification, since QR codes often hold 2FA secrets or Wi-Fi passwords (`hypr/scripts/qr.sh`, zbar from pacman) |
 | `Super+Alt+Print` | Color picker (hyprpicker, copies the color) |
 | `Alt+Print` | Start / stop screen recording of the focused monitor with audio, to `~/Videos` |
 | `Super+F5` | Night light on/off (hyprsunset 3000K) |
