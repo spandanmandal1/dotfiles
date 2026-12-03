@@ -46,6 +46,7 @@ bind(mainMod .. " + SHIFT + B", "Firefox (focus if open)",  focus_or_launch("fir
 bind(mainMod .. " + SHIFT + O", "Obsidian (focus if open)", focus_or_launch("obsidian", "gtk-launch obsidian"))
 bind(mainMod .. " + SHIFT + M", "Telegram (focus if open)", focus_or_launch("org.telegram.desktop", "Telegram"))
 bind(mainMod .. " + SHIFT + C",      "Close window",        hl.dsp.window.close()) -- killactive
+bind(mainMod .. " + CTRL + SHIFT + C", "Close all windows (asks first)", exec(scripts .. "close-all.sh")) -- (Omarchy)
 -- Logout (exit Hyprland). hyprshutdown closes apps gracefully first; fallback exits directly.
 -- `hyprctl dispatch exit` no longer works with a Lua config; hyprctl dispatch takes Lua now
 bind(mainMod .. " + SHIFT + Q",      "Log out",             exec("command -v hyprshutdown >/dev/null 2>&1 && hyprshutdown || hyprctl dispatch 'hl.dsp.exit()'"))
