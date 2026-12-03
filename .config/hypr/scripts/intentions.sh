@@ -55,7 +55,10 @@ for root, dirs, files in os.walk(vault):
         pending = "Pending -" in name
         if "[[Intentions]]" not in fm and not pending:
             continue
-        base = prop(fm, "status") or ("Current" if pending else "Planning")
+        raw = prop(fm, "status").lower()   # "Completed" or "[[Completed]]", any case
+        base = next((s for k, s in [("current", "Current"), ("complete", "Completed"), ("pause", "Paused"),
+                                    ("drop", "Dropped")] if k in raw),
+                    "Planning" if raw else ("Current" if pending else "Planning"))
         try:
             touched = dt.date.fromisoformat(prop(fm, "last")[:10])
         except ValueError:
