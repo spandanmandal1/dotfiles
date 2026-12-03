@@ -11,7 +11,7 @@ dotfiles/
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
-├── check.sh             # checks config before switching (run by the `hms` alias)
+├── check.sh             # checks config before switching (run by `hms`)
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
 ├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
@@ -38,10 +38,10 @@ dotfiles/
 ```bash
 cd ~/dotfiles
 git add -N .                                       # only after creating new files: lets the flake see them (stages nothing)
-hms                                                # check, then switch
+hms                                                # check, switch, apply
 ```
 
-`hms` (alias in `.config/zsh/aliasrc`) runs `./check.sh` and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
+`hms` (function in `.config/zsh/functionrc`) registers new files with git (`git add -N .`: the flake only sees files git knows, and this marks them without staging their content), runs `./check.sh`, and only runs `home-manager switch --flake "$HOME/dotfiles#spandan"` if every check passes. Then it applies the result: Hyprland reloads its config and the bar and notifications restart (as Super+R). `home-manager switch` on its own only catches `home.nix` mistakes; a broken Hyprland or zsh file would still be switched in. `check.sh` changes nothing and can be run on its own:
 
 | Check | Catches |
 |---|---|
