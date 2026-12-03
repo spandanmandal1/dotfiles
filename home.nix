@@ -412,10 +412,14 @@ in
   home.file.".config/swayosd/theme.css".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/.local/state/theme/current/swayosd.css";
 
-  # New machine: write the default theme (Catppuccin) once, so every app has its colors.
-  # After that, the chosen theme stays across switches.
+  # Theme colors: a new machine gets the default theme (Catppuccin); after that the chosen
+  # theme is kept, but its files are written again on every switch, so changes to the
+  # templates (e.g. a new color in waybar.css.tpl) apply without switching themes.
+  # --no-reload: only files are written; apps and the wallpaper are left alone.
   home.activation.theme = lib.hm.dag.entryAfter [ "linkGeneration" ] ''
-    if [ ! -e "$HOME/.local/state/theme/current/name" ]; then
+    if [ -e "$HOME/.local/state/theme/current/name" ]; then
+      run ${pkgs.bash}/bin/bash ${./.config/theme}/theme.sh set "$(cat "$HOME/.local/state/theme/current/name")" --no-reload
+    else
       run ${pkgs.bash}/bin/bash ${./.config/theme}/theme.sh set catppuccin --no-reload
     fi
     # same for the text size (Super+Space -> Style -> Text size): terminals and rofi
