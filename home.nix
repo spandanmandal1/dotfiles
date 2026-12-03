@@ -356,13 +356,21 @@ in
       // apps "org.pwmt.zathura.desktop" [ "application/epub+zip" ]
       // apps "libreoffice-calc.desktop" [ "application/vnd.openxmlformats-officedocument.spreadsheetml.sheet" ]
       // apps "thunar.desktop" [ "inode/directory" ]
+      # archives (pacman xarchiver; Thunar's right-click "Extract here" / "Compress" come
+      # from pacman thunar-archive-plugin)
+      // apps "xarchiver.desktop" [
+        "application/zip" "application/x-tar" "application/x-compressed-tar"
+        "application/x-bzip2-compressed-tar" "application/x-xz-compressed-tar"
+        "application/x-zstd-compressed-tar" "application/gzip" "application/x-7z-compressed"
+        "application/vnd.rar" "application/x-rar"
+      ]
       // apps "org.mozilla.Thunderbird.desktop" [ "x-scheme-handler/mailto" "x-scheme-handler/mid" "message/rfc822" ]
       // apps "transmission-gtk.desktop" [ "x-scheme-handler/magnet" "application/x-bittorrent" ]
       // apps "org.telegram.desktop.desktop" [ "x-scheme-handler/tg" "x-scheme-handler/tonsite" ]
       // apps "obsidian.desktop" [ "x-scheme-handler/obsidian" ]
       // apps "claude-code-url-handler.desktop" [ "x-scheme-handler/claude-cli" ];
 
-    # No archive app installed: don't open ZIP/TAR/7z in zathura's comic reader
+    # don't offer zathura's comic reader for plain archives either
     associations.removed = {
       "application/zip" = "org.pwmt.zathura-cb.desktop";
       "application/x-tar" = "org.pwmt.zathura-cb.desktop";
