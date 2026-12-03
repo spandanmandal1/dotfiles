@@ -103,7 +103,12 @@ fi
 
 step "Done"
 if [[ ! -d /usr/lib/modules/$(uname -r) ]] || [[ $(pacman -Q linux 2>/dev/null) != "$kernel_before" ]]; then
-  warn "New kernel installed: reboot to use it (and to keep USB/Wi-Fi modules loading)."
+  if pacman -Q kernel-modules-hook >/dev/null 2>&1; then
+    # the hook keeps the running kernel's modules, so new USB/Wi-Fi devices keep working
+    warn "New kernel installed: reboot when convenient to use it."
+  else
+    warn "New kernel installed: reboot soon (until then, new USB/Wi-Fi devices may not work)."
+  fi
 elif [[ $(pacman -Q hyprland 2>/dev/null) != "$hypr_before" ]]; then
   warn "Hyprland was updated: log out and back in (Super+Shift+Q) to run the new version."
 else
