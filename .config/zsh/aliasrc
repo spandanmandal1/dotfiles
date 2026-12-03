@@ -45,4 +45,6 @@ alias hms='~/dotfiles/hms.sh'
 alias update='~/dotfiles/update.sh'
 # textsize [percent|up|down|current]: text size in GTK apps, bar, terminals, rofi
 alias textsize='~/.config/hypr/scripts/textsize.sh'
+# recolor [folder]: pick pictures (default: this folder) in fzf, recolor them for the themes
+alias recolor='~/.config/theme/theme.sh wallpaper recolor'
 
