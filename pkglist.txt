@@ -122,9 +122,9 @@ ttf-jetbrains-mono-nerd
 tumbler
 ufw
 unzip
+uv
 vim
 vulkan-radeon
-weston
 wireless-regdb
 wireless_tools
 wpa_supplicant

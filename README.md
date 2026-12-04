@@ -13,7 +13,6 @@ dotfiles/
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
 ├── check.sh             # checks config before switching (run by `hms`): build, Hyprland, zsh/bash syntax, shellcheck
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
-├── etc/                 # system files copied into /etc by hand (SDDM on Wayland; see docs/desktop.md)
 ├── docs/               # how each part works (index below); ideas/ = one-pagers before building
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
 ├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
