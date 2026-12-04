@@ -124,6 +124,7 @@ ufw
 unzip
 vim
 vulkan-radeon
+weston
 wireless-regdb
 wireless_tools
 wpa_supplicant

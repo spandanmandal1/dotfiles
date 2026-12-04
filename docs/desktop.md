@@ -1,4 +1,4 @@
-# Desktop: default apps, launcher, GPU
+# Desktop: default apps, launcher, GPU, login screen
 
 [← README](../README.md)
 
@@ -31,3 +31,16 @@ Apps run on the iGPU (the dGPU sleeps when unused). There are no dGPU launchers:
 ```bash
 DRI_PRIME=1 kdenlive          # Mesa (AMD/Intel) hybrid; NVIDIA uses prime-run instead
 ```
+
+## Login screen
+
+SDDM (pacman) draws its login screen on Wayland with weston in kiosk mode, not Xorg, so no X server runs during your session. The setting is `etc/sddm.conf.d/10-wayland.conf` in this repo, copied into `/etc` once (it's a system file, so Home Manager can't place it):
+
+```bash
+sudo pacman -S weston
+sudo install -Dm644 ~/dotfiles/etc/sddm.conf.d/10-wayland.conf /etc/sddm.conf.d/10-wayland.conf
+```
+
+It takes effect at the next login screen (log out, or reboot). The keyring still unlocks at login (PAM, `/etc/pam.d/sddm`, unchanged). `xorg-server` stays installed because Arch's sddm package depends on it; it just isn't started.
+
+If the login screen ever doesn't come up: Ctrl+Alt+F3, log in on the text console, `sudo rm /etc/sddm.conf.d/10-wayland.conf && sudo systemctl restart sddm` (back to the X11 login screen). SDDM calls its Wayland mode experimental.

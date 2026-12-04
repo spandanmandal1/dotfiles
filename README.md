@@ -13,6 +13,7 @@ dotfiles/
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
 ├── check.sh             # checks config before switching (run by `hms`): build, Hyprland, zsh/bash syntax, shellcheck
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
+├── etc/                 # system files copied into /etc by hand (SDDM on Wayland; see docs/desktop.md)
 ├── docs/               # how each part works (index below); ideas/ = one-pagers before building
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
 ├── pkglist-aur.txt      # AUR / foreign packages (install with paru)
@@ -71,7 +72,7 @@ One file per topic in `docs/`. When you change a feature, update its doc in the 
 | [Hyprland](docs/hyprland.md) | Modules, every keybinding, menu, bar, idle/lock, alerts |
 | [Themes, fonts and GTK](docs/look.md) | Theme switcher, wallpapers, fonts, GTK theme |
 | [Shell](docs/shell.md) | zsh startup, helpers (`ff`, `transcode`, `ga`…), tools (zoxide, eza, bat…) |
-| [Desktop](docs/desktop.md) | Default apps, hidden launcher entries, GPU |
+| [Desktop](docs/desktop.md) | Default apps, hidden launcher entries, GPU, login screen |
 | [Services](docs/services.md) | Syncthing notes backup, ActivityWatch, noisy, firewall |
 | [Intentions](docs/intentions.md) | The intentions list in the Obsidian vault and its notifier |
 | [AppImages](docs/appimages.md) | Pinned AppImages and their monthly updater |
