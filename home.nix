@@ -26,7 +26,7 @@ let
   };
 
   # Launcher cleanup: rofi entries to hide (developer tools pulled in as dependencies,
-  # X11-only or test tools, settings panels home.nix now controls, rofi duplicates).
+  # test tools, rofi duplicates).
   # Each gets a ~/.local/share/applications/<id>.desktop with NoDisplay=true, which
   # overrides the system one: the app stays installed and runs from a terminal.
   # Find an entry's id: ls /usr/share/applications ~/.nix-profile/share/applications
@@ -34,12 +34,10 @@ let
     # Qt and Java developer tools
     "assistant" "designer" "linguist" "qdbusviewer" "qv4l2" "qvidcap"
     "jconsole-java-openjdk" "jshell-java-openjdk"
-    # hardware/GPS/TeX test viewers
-    "lstopo" "xgps" "xgpsspeed" "xdvi"
-    # don't work here or are replaced: Redshift (X11; night light is hyprsunset),
-    # Xfce screenshot/app finder (hyprshot, rofi), GTK Settings (nwg-look can't save:
-    # GTK is set in home.nix), GVim (no GUI in Nix's vim), lftp (terminal tool)
-    "redshift-gtk" "xfce4-screenshooter" "xfce4-appfinder" "nwg-look" "gvim" "lftp"
+    # hardware/TeX test viewers
+    "lstopo" "xdvi"
+    # don't work here: GVim (no GUI in Nix's vim), lftp (terminal tool)
+    "gvim" "lftp"
     # rofi itself and its theme picker (themes come from the theme switcher)
     "rofi" "rofi-theme-selector"
     # settings panels and helper entries of apps that stay listed
@@ -246,7 +244,7 @@ in
   ##################################################
   # GTK apps use Adwaita-dark (built into GTK); everything else is Catppuccin.
   # On Wayland, GTK reads theme/font/cursor from dconf (org/gnome/desktop/interface),
-  # which this also writes. Settings come from here, so nwg-look can't save.
+  # which this also writes. Settings come from here (nwg-look was removed: it couldn't save).
 
   # fonts are in home.packages ("# fonts")
   fonts.fontconfig.enable = true;   # lets fontconfig see fonts in ~/.nix-profile
