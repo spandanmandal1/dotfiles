@@ -39,6 +39,7 @@ Gets this exact setup on a fresh Arch install. Steps 1–5 come from the repo; s
    sudo systemctl enable NetworkManager bluetooth sddm tlp tlp-pd cups acpid lactd \
      linux-modules-cleanup systemd-resolved systemd-timesyncd
    sudo ~/dotfiles/firewall.sh
+   sudo install -Dm644 ~/dotfiles/etc/sddm.conf.d/10-wayland.conf /etc/sddm.conf.d/10-wayland.conf   # login screen on Wayland
    systemctl --user enable --now syncthing
    ```
 7. **By hand:**
