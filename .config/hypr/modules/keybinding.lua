@@ -80,16 +80,13 @@ bind(mainMod .. " + CTRL + Z", "Zoom in", function()
     local zoom = hl.get_config("cursor.zoom_factor") or 1
     hl.config({ cursor = { zoom_factor = zoom + 1 } })
 end, { repeating = true })
-bind(mainMod .. " + CTRL + ALT + Z", "Reset zoom", function()
-    hl.config({ cursor = { zoom_factor = 1 } })
-end)
+-- Reset zoom: Super+Space -> Toggle -> Reset zoom
 
 -- Notifications (Omarchy); xkb names the comma key "comma"
 bind(mainMod .. " + comma",               "Notification: open / run its action", exec("swaync-client -a 0"))
 bind(mainMod .. " + ALT + comma",         "Notification: dismiss latest",        exec("swaync-client --close-latest"))
 bind(mainMod .. " + SHIFT + comma",       "Notifications: dismiss all",          exec("swaync-client -C"))
-bind(mainMod .. " + SHIFT + ALT + comma", "Notification history",                exec("swaync-client -t"))
-bind(mainMod .. " + CTRL + ALT + comma",  "Do not disturb on/off",               exec("swaync-client -d && pkill -RTMIN+8 waybar"))
+-- Notification history: Super+N; do not disturb: Super+Space -> Toggle
 
 -------------------------------------------------------------------------------
 -- Windows and layout
@@ -166,26 +163,25 @@ end
 bind(mainMod .. " + SHIFT + BACKSPACE", "Toggle gaps and borders", function() set_gaps(not gaps_off) end)
 
 -- Full-screen desktop: bar and gaps off together for the most screen; again to restore (Omarchy)
--- global, so the menu can call it: hyprctl dispatch fullscreen_desktop_toggle
+-- global, so the menu calls it: hyprctl dispatch fullscreen_desktop_toggle
 local desktop_full = false
 function fullscreen_desktop_toggle()
     desktop_full = not desktop_full
     set_gaps(desktop_full)
     hl.exec_cmd("pkill -SIGUSR1 waybar")   -- toggles the bar
 end
-bind(mainMod .. " + CTRL + ALT + F", "Full-screen desktop (no bar, no gaps)", function() fullscreen_desktop_toggle() end)
+-- no key: Super+Space -> Toggle -> Full-screen desktop
 
 -------------------------------------------------------------------------------
 -- Workspaces
 -------------------------------------------------------------------------------
 
--- Super+[0-9] switch, Super+Shift+[0-9] move window and follow,
--- Super+Shift+Alt+[0-9] move window and stay here (Omarchy)
+-- Super+[0-9] switch, Super+Shift+[0-9] move window and follow (Omarchy).
+-- To send one away and stay: Super+Shift+[0-9], then Super+Ctrl+Tab back.
 for i = 1, 10 do
     local key = i % 10 -- 10 maps to key 0
     bind(mainMod .. " + " .. key,               "Go to workspace " .. i,           hl.dsp.focus({ workspace = i }))
     bind(mainMod .. " + SHIFT + " .. key,       "Move window to workspace " .. i,  hl.dsp.window.move({ workspace = i }))
-    bind(mainMod .. " + SHIFT + ALT + " .. key, "Send window to workspace " .. i .. " (stay)", hl.dsp.window.move({ workspace = i, follow = false }))
 end
 
 -- Next / previous / last-used workspace on this monitor (Omarchy)
@@ -249,10 +245,8 @@ bind(mainMod .. " + SHIFT + V", "Clipboard history", exec([[sh -c 'cliphist list
 bind("Print",                         "Screenshot: region",       exec(scripts .. "screenshot.sh region")) -- notification: Edit opens satty (Omarchy)
 bind(mainMod .. " + Print",           "Screenshot: full screen",  exec(scripts .. "screenshot.sh output"))
 bind(mainMod .. " + SHIFT + Print",   "Screenshot: active window", exec(scripts .. "screenshot.sh window"))
-bind("SHIFT + Print",                 "Screenshot: region, then edit (satty)", exec("hyprshot -m region --raw | satty --filename -")) -- (Omarchy)
-bind(mainMod .. " + CTRL + Print",    "Copy text from screen (OCR)", exec(scripts .. "ocr.sh"))   -- (Omarchy)
-bind(mainMod .. " + ALT + Print",     "Color picker",             exec("pkill hyprpicker || hyprpicker -a")) -- (Omarchy)
-bind(mainMod .. " + SHIFT + ALT + Print", "Read a QR code on screen (copies it)", exec(scripts .. "qr.sh")) -- (Omarchy)
+-- Edit a screenshot, OCR, QR code, color picker: Super+Space -> Capture (and the Edit
+-- button on the screenshot notification)
 bind("ALT + Print",                   "Start/stop screen recording", exec(scripts .. "record.sh")) -- (Omarchy)
 
 -------------------------------------------------------------------------------
@@ -275,12 +269,8 @@ bind("XF86AudioPause", "Play/pause",     exec(osd .. "--playerctl play-pause"), 
 bind("XF86AudioPlay",  "Play/pause",     exec(osd .. "--playerctl play-pause"), { locked = true })
 bind("XF86AudioPrev",  "Previous track", exec(osd .. "--playerctl prev"),       { locked = true })
 
--- Quick notices, reminders, performance mode (Omarchy)
-bind(mainMod .. " + CTRL + ALT + T", "Notice: date and time",  exec(scripts .. "notices.sh time"))
-bind(mainMod .. " + CTRL + ALT + B", "Notice: battery",        exec(scripts .. "notices.sh battery"))
+-- Reminder (Omarchy). List / cancel: Super+Space -> To do; performance mode: -> Toggle
 bind(mainMod .. " + CTRL + R",       "Set a reminder",         exec(scripts .. "reminder.sh set"))
-bind(mainMod .. " + CTRL + ALT + R", "Reminders: list / cancel", exec(scripts .. "reminder.sh list"))
-bind(mainMod .. " + CTRL + ALT + A", "Performance mode on/off (blur, shadows, animations)", function() performance_toggle() end)
 
 -- Browser (Omarchy idea): copy the page's URL / download its video with yt-dlp.
 -- browser-url.sh sends Ctrl+L, Ctrl+C, Esc to the focused browser (Firefox has no Omarchy extension).

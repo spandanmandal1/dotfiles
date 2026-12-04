@@ -54,7 +54,7 @@ hl.window_rule({
     center = true,
 })
 
--- Screenshot editor (Shift+Print) opens floating, centered and large
+-- Screenshot editor (Edit on a screenshot notification, or Super+Space -> Capture) opens floating, centered and large
 hl.window_rule({
     name  = "satty",
     match = { class = "com.gabm.satty" },

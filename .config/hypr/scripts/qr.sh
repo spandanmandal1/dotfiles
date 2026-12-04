@@ -1,6 +1,6 @@
 #!/bin/bash
 # Select an area of the screen with a QR code; what it says is copied to the clipboard
-# (Super+Shift+Alt+Print, or Super+Space -> Capture). Adapted from Omarchy's
+# (Super+Space -> Capture). Adapted from Omarchy's
 # omarchy-capture-qr (https://github.com/basecamp/omarchy, MIT).
 # QR codes often carry secrets (2FA otpauth:// setup codes, Wi-Fi passwords), so the
 # content goes to the clipboard only: never into the notification or a log.

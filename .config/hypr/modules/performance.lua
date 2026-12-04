@@ -4,7 +4,7 @@
 
 -- Turns off blur, shadows and animations (the biggest per-frame GPU cost on the iGPU),
 -- e.g. on battery. Like Omarchy's "Animations, blur and shadows" toggle.
--- Toggle: Super+Ctrl+Alt+A, or Super+Space -> Toggle -> Performance mode
+-- Toggle: Super+Space -> Toggle -> Performance mode
 -- (`hyprctl dispatch performance_toggle`). Loaded last, so it wins over
 -- decoration.lua and animation.lua, and the state file keeps it on across reloads
 -- (the theme switcher reloads Hyprland).

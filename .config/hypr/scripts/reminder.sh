@@ -1,5 +1,5 @@
 #!/bin/bash
-# Reminders (Omarchy idea): reminder.sh set (Super+Ctrl+R) | list (Super+Ctrl+Alt+R)
+# Reminders (Omarchy idea): reminder.sh set (Super+Ctrl+R) | list (Super+Space -> To do)
 #   set:  a guided menu: pick when ("5 minutes" … "2 hours", "At a specific time…",
 #         "Other duration…"), then type what to be reminded of. Typed times are
 #         forgiving: 25, 25m, 25 min, 1h30m, 1 hour 30, 90s, 17:45, 5pm, 5:30 pm.
