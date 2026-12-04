@@ -7,7 +7,7 @@ Arch Linux + Hyprland, managed with Nix Home Manager (flake).
 ```
 dotfiles/
 ├── flake.nix            # Home Manager flake (config: spandan), inputs incl. noisy, ranger-devicons
-├── home.nix             # packages, env vars, symlinks, AppImages, noisy user service
+├── home.nix             # packages, env vars, symlinks, AppImages, user services (noisy, ActivityWatch)
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
@@ -355,6 +355,21 @@ Background traffic noise, run as a user service (`systemd.user.services.noisy` i
 nix flake update noisy                 # pull latest github:spandanmandal1/noisy, then switch
 journalctl --user -u noisy -f          # logs
 systemctl --user stop noisy            # pause until next login/switch
+```
+
+## ActivityWatch
+
+Time tracking: which apps and windows you use, and when you're away. Dashboard: http://localhost:5600 (Firefox). Two user services in `home.nix` ("ActivityWatch"), both from Nix:
+
+- `aw-server` (`aw-server-rust`): stores the data in `~/.local/share/activitywatch` (local only, not in this repo, not synced) and serves the dashboard.
+- `awatcher`: tracks the focused window and AFK time on Wayland/Hyprland. It replaces the official `aw-watcher-window` / `aw-watcher-afk`, whose window watcher is X11-only and records nothing under Hyprland. That's why the official zip/AppImage isn't used. No tray app (`aw-qt`): the dashboard is enough.
+
+Per-site browser tracking: install the "ActivityWatch Web Watcher" add-on in Firefox (by hand; Firefox isn't managed here).
+
+```bash
+systemctl --user status aw-server awatcher
+journalctl --user -u aw-server -u awatcher     # logs (a "Connection refused" right at login is awatcher starting before the server; it retries)
+systemctl --user stop awatcher                 # pause tracking until next login/switch
 ```
 
 ## AppImages
