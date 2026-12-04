@@ -168,7 +168,7 @@
         "interval": 5,
         "format": "󰍛",
         "tooltip-format": "CPU {usage}%\nClick: btop (Super+Shift+T)",
-        "on-click": "~/.config/waybar/scripts/tui.sh btop"
+        "on-click": "~/.config/waybar/scripts/tui.sh ~/.config/hypr/scripts/btop.sh"
     },
 
     // Tray apps show directly; the module disappears when no app is in the tray

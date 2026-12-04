@@ -29,7 +29,9 @@ alias ncmp='ncmpcpp'
 alias serve='python3 -m http.server 8000'                       # Simple HTTP server
 alias copy='wl-copy'                                            # Copy to clipboard (Wayland)
 alias screencast='wf-recorder --audio -f ~/Videos/screencast_$(date +"%Y-%m-%d_%H-%M-%S").mp4'   # Record screen + mic, Ctrl+C to stop
-alias htop='btop'
+# btop asks Keep / Undo when it closes having saved new settings (hypr/scripts/btop.sh)
+alias btop='~/.config/hypr/scripts/btop.sh'
+alias htop='~/.config/hypr/scripts/btop.sh'
 
 
 # 🏠 Dotfiles
