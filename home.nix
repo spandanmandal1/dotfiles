@@ -109,7 +109,7 @@ in
     waybar
     swaynotificationcenter
     newsboat
-    zsh               # `zsh` on PATH only; login shell is pacman's /usr/bin/zsh (see README)
+    zsh               # `zsh` on PATH only; login shell is pacman's /usr/bin/zsh (see docs/shell.md)
     ranger
 
     # zsh plugins (sourced in .config/zsh/.zshrc from ~/.nix-profile/share)
@@ -400,7 +400,7 @@ in
   '';
 
   ##################################################
-  # Theme switcher (colors for every app; see README "Themes")
+  # Theme switcher (colors for every app; see docs/look.md)
   ##################################################
   # .config/theme: palettes (themes/), templates, theme.sh. theme.sh writes each app's
   # colors to ~/.local/state/theme/current/ (writable, outside the store). Apps whose
@@ -561,7 +561,7 @@ in
   };
 
   ##################################################
-  # Intentions (notify when vault items go Paused / Dropped; see README "Intentions")
+  # Intentions (notify when vault items go Paused / Dropped; see docs/intentions.md)
   ##################################################
   # .config/hypr/scripts/intentions.sh reads the Obsidian vault (never writes it).
   # Hourly; Persistent catches up at login if the laptop was off. Logs: journalctl --user -u intentions
