@@ -28,7 +28,7 @@ dotfiles/
 │   ├── waybar/          # bar; scripts/ holds its helpers (indicators, updates, tui.sh, launch.sh)
 │   ├── rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
-│   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit); colors from the theme switcher
+│   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit; closing btop asks Keep/Undo); colors from the theme switcher
 │   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
 │   └── kitty/           # backup terminal (Alacritty is the default), live-linked
 └── .local/share/fonts/  # Google Sans Flex, packaged by home.nix
@@ -56,7 +56,7 @@ hms                                                # check, switch, apply
 
 A failed check prints `FAIL` with the error and nothing is switched. Plain `home-manager switch` still works if you need to skip the checks.
 
-Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `btop/btop.conf`, `kitty`, and the files of `waybar` and `swaync` are live-linked: `~/.config/<name>` *is* the file or folder here, so edits work without `hms`, and anything the app writes itself (btop settings, `kitten themes`) shows up in `git status` here. Waybar reloads `style.css` as soon as you save; its `config.jsonc` and scripts, and swaync, take **Super+R**. Live-linked files skip `check.sh`, so a typo shows up straight away instead of at the next `hms`.
+Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy in the Nix store (run `hms` after editing). `btop/btop.conf`, `kitty`, and the files of `waybar` and `swaync` are live-linked: `~/.config/<name>` *is* the file or folder here, so edits work without `hms`, and anything the app writes itself (btop settings, `kitten themes`) shows up in `git status` here. btop asks when it closes: a notification lists the settings it saved, with **Keep** (commits `btop.conf`, not pushed) and **Undo** (`hypr/scripts/btop.sh`), so a stray click never lingers. Waybar reloads `style.css` as soon as you save; its `config.jsonc` and scripts, and swaync, take **Super+R**. Live-linked files skip `check.sh`, so a typo shows up straight away instead of at the next `hms`.
 
 Keep Home Manager config in `home.nix` (one `####` section per topic). Don't split it into extra `.nix` modules.
 

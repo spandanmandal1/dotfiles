@@ -232,7 +232,8 @@ in
   home.file.".config/ranger/plugins/ranger_devicons".source = ranger-devicons;  # flake input
 
   # btop rewrites btop.conf on exit, so it is live-linked (writable); its colors
-  # (themes/theme.theme) are written by the theme switcher
+  # (themes/theme.theme) are written by the theme switcher. When btop closes having
+  # saved new settings, hypr/scripts/btop.sh asks Keep (commit) or Undo
   home.file.".config/btop/btop.conf".source =
     config.lib.file.mkOutOfStoreSymlink "${config.home.homeDirectory}/dotfiles/.config/btop/btop.conf";
 

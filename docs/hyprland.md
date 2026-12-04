@@ -27,7 +27,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+F1` | All keybindings (rofi); type to search, **Enter runs the selected one** (rows that stand for several keys, like workspaces 1…0, just show the keys). `bind()` in `keybinding.lua` keeps each action by its description; `keybinds.sh` runs it with `hyprctl eval 'run_bind("…")'` |
 | `Super+Shift+Return` / `Super+E` | Terminal / Thunar open in the focused terminal's folder (else `~`): `hypr/scripts/terminal-cwd.sh` reads the shell's folder from `/proc` |
 | `Super+Shift+B / O / M` | Firefox / Obsidian / Telegram: focus the open window (on any workspace) instead of starting a second copy (`hypr/scripts/launch-or-focus.sh <class> <command>`) |
-| `Super+Shift+T`, bar clicks (btop, nmtui, bluetui) | Terminal tools focus their open window instead of opening a second one (`waybar/scripts/tui.sh`: class `tui-float-<tool>`) |
+| `Super+Shift+T`, bar clicks (btop, nmtui, bluetui) | Terminal tools focus their open window instead of opening a second one (`waybar/scripts/tui.sh`: class `tui-float-<tool>`). btop (also the `btop` / `htop` aliases) runs through `hypr/scripts/btop.sh`: if you changed a setting in its menu, closing it shows a notification with the changes and **Keep** (commit `btop.conf`, not pushed) / **Undo** |
 | `Super+C / V / X / A` | Copy / paste / cut / select all, also in terminals (sends Ctrl+Shift+C/V there) |
 | ``Super+` `` | Drop-down terminal (`modules/console.lua`); ``Super+Shift+` `` moves a window into it |
 | `Super+Tab`, `Super+Shift+Tab`, `Super+Ctrl+Tab` | Next / previous / last-used workspace |
