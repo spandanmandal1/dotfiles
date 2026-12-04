@@ -36,33 +36,27 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Ctrl+Shift+C` | Close all windows on every workspace, after a Yes/No (`hypr/scripts/close-all.sh`; `--yes` skips the question). Apps get a normal close, so editors still ask about unsaved work; terminals close at once |
 | `Super+Arrows`, `Super+Shift+Arrows` | Focus / swap in a direction (next to J/K) |
 | `Super+G`, `Super+Alt+G`, `Super+Alt+Tab`, `Super+Alt+Arrows` | Group windows as tabs, leave the group, next tab, join a group |
-| `Super+Shift+Alt+1…0` | Send window to a workspace without following it |
 | `Super+Backspace` | Window transparency on/off (tag `transparent`, rule in `windowrules.lua`) |
 | `Super+Shift+Backspace` | Gaps and borders on/off |
 | `Super+Shift+Space` | Hide / show the bar |
-| `Super+Ctrl+Print` | Copy text from a screen area (OCR, tesseract English only) |
-| `Super+Shift+Alt+Print` | Read a QR code in a screen area (also Super+Space → Capture): copied to the clipboard only, never shown in the notification, since QR codes often hold 2FA secrets or Wi-Fi passwords (`hypr/scripts/qr.sh`, zbar from pacman) |
-| `Super+Alt+Print` | Color picker (hyprpicker, copies the color) |
+| Super+Space → Capture | Edit a region screenshot in satty, copy text from the screen (OCR, tesseract English only), color picker (hyprpicker), read a QR code: copied to the clipboard only, never shown in the notification, since QR codes often hold 2FA secrets or Wi-Fi passwords (`hypr/scripts/qr.sh`, zbar from pacman) |
 | `Alt+Print` | Start / stop screen recording of the focused monitor with audio, to `~/Videos` |
 | `Super+F5` | Night light on/off (hyprsunset 3000K) |
 | `Super+Shift+W` | Omawrite (Markdown writer) |
 | `Super+Ctrl+L` | Lock screen (hyprlock, `hypr/hyprlock.conf`) |
 | `Super+Escape` | Power menu: lock, suspend, log out, restart, shut down, reboot to BIOS (`systemctl reboot --firmware-setup`), firmware updates (`hypr/scripts/firmware-update.sh`, fwupd from pacman) (`hypr/scripts/powermenu.sh`) |
 | `Super+,` / `Super+Alt+,` / `Super+Shift+,` | Notification: run its action / dismiss latest / dismiss all |
-| `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
-| `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
 | `Print`, `Super+Print`, `Super+Shift+Print` | Screenshot of a region / a monitor / a window: saved to `~/Pictures/screenshorts` and copied, then a notification with a thumbnail and an **Edit** button that opens it in satty (`hypr/scripts/screenshot.sh`; the button stays in the notification centre after the pop-up goes) |
 | `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, to do (reminders and intentions), wellbeing (ActivityWatch dashboard), keybindings, system. Esc in a submenu goes back |
 | `Super+Space` → Fix it | Wi-Fi (unblock, radio on, rescan), audio (restart PipeWire/WirePlumber), Bluetooth (unblock, `sudo systemctl restart bluetooth` in a small terminal: no polkit agent), restart the focused app (asks first; AppImages restart from their file) (`hypr/scripts/fixit.sh`) |
 | `Super+Alt+O` | Pop the window out: float 1300x900, centered, pinned on every workspace (e.g. a video); again to put it back |
-| `Super+Ctrl+R` / `Super+Ctrl+Alt+R` | Reminder: a guided menu: pick *5 minutes … 2 hours*, *At a specific time…* or *Other duration…* (or type a time into the list), then type what to be reminded of. Times can be written naturally: `25`, `25 min`, `1h30m`, `2 hours`, `17:45`, `5pm`. / List and cancel (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |
-| `Super+Ctrl+Alt+T` / `Super+Ctrl+Alt+B` | Notice: date and time / battery, time left, power profile (`hypr/scripts/notices.sh`) |
-| `Super+Ctrl+Alt+A` | Performance mode: blur, shadows and animations off/on (`hypr/modules/performance.lua`; kept across reloads via `~/.local/state/hypr/performance-mode`) |
+| `Super+Ctrl+R` | Reminder: a guided menu: pick *5 minutes … 2 hours*, *At a specific time…* or *Other duration…* (or type a time into the list), then type what to be reminded of. Times can be written naturally: `25`, `25 min`, `1h30m`, `2 hours`, `17:45`, `5pm`. List and cancel: Super+Space → To do (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |
+| Super+Space → Toggle | Performance mode: blur, shadows and animations off/on (`hypr/modules/performance.lua`; kept across reloads via `~/.local/state/hypr/performance-mode`) |
 | `Super+Ctrl+F` | Tiled fullscreen: the app goes into its fullscreen mode (browser without tabs/toolbar, video without controls) but stays in its tile; again to go back (`hypr/scripts/tiled-fullscreen.sh`) |
-| `Super+Ctrl+Alt+F` | Full-screen desktop: bar and gaps off together, again to restore (also Super+Space → Toggle) |
+| Super+Space → Toggle | Full-screen desktop: bar and gaps off together, again to restore. Also there: do not disturb, reset zoom |
 | `Alt+Shift+L` / `Alt+Shift+D` | With a browser focused: copy the page's URL / download its video with yt-dlp into `~/Videos` (`hypr/scripts/browser-url.sh` sends Ctrl+L, Ctrl+C, Esc; logs: `journalctl --user -u 'video-dl-*'`) |
 | `Super+Ctrl+E` | Emoji picker (rofi-emoji plugin; Enter types it into the focused window, Shift+Enter shows more actions such as copy) |
-| `Super+Ctrl+Z` / `Super+Ctrl+Alt+Z` | Zoom in around the cursor (repeat for more) / reset |
+| `Super+Ctrl+Z` | Zoom in around the cursor (repeat for more); reset: Super+Space → Toggle |
 | `Super+Ctrl+S` | Share via LocalSend: clipboard, files, folder, or open it to receive; also *Wi-Fi QR code*, which shows the current network as a QR code a phone can scan to join (`hypr/scripts/wifi-qr.sh`, also right-click the bar's network icon) (`hypr/scripts/share.sh`; localsend-bin from the AUR, zenity picks files) |
 
 Text size: **Super+Space → Style → Text size** (or `textsize 125`, `textsize up`/`down`) scales GTK apps, the bar, Alacritty, kitty and rofi together from one percentage (`hypr/scripts/textsize.sh`, from Omarchy's idea). GTK apps and the bar follow `text-scaling-factor` (the bar's font sizes are in pt for that); the terminals and rofi import files from `~/.local/state/textsize/` (at 100%: terminals 16, rofi 12). `home.nix` writes 100% once on a new machine.

@@ -1,5 +1,5 @@
 #!/bin/bash
-# Select an area of the screen; its text is copied to the clipboard (Super+Ctrl+Print).
+# Select an area of the screen; its text is copied to the clipboard (Super+Space -> Capture).
 # Adapted from Omarchy's omarchy-capture-text (https://github.com/omacom/omarchy, MIT).
 # Needs grim, slurp (pacman), tesseract (Nix, English only), wl-copy, notify-send.
 
