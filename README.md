@@ -11,7 +11,7 @@ dotfiles/
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
-├── check.sh             # checks config before switching (run by `hms`)
+├── check.sh             # checks config before switching (run by `hms`): build, Hyprland, zsh/bash syntax, shellcheck
 ├── firewall.sh          # ufw rules (run once with sudo): block incoming except LocalSend, Syncthing, mDNS
 ├── docs/               # how each part works (index below); ideas/ = one-pagers before building
 ├── pkglist.txt          # pacman packages installed explicitly (official repos)
@@ -51,6 +51,7 @@ hms                                                # check, switch, apply
 | `zsh -n` on `.zshrc`, `.zshenv`, `aliasrc`, `optionrc`, `functionrc` | zsh syntax errors |
 | `bash -n` on `update-appimages.sh`, `firewall.sh`, `.config/rofi/launcher.sh` | syntax errors in the updater, firewall rules and rofi launcher |
 | `bash -n` on every `.config/waybar/scripts/*.sh`, `.config/hypr/scripts/*.sh`, `.config/theme/*.sh` | syntax errors in the bar, Hyprland and theme switcher scripts |
+| `shellcheck -S warning` on all of the above bash scripts | real script bugs `bash -n` misses (unquoted variables, `cd` without `|| exit`, unset vars…); notes and style hints don't fail. Silence a deliberate one with a `disable=SCxxxx` directive comment |
 | `pacman -Qqen` / `-Qqem` vs `pkglist*.txt` | out-of-date package lists (a `warn`, not a failure) |
 
 A failed check prints `FAIL` with the error and nothing is switched. Plain `home-manager switch` still works if you need to skip the checks.

@@ -18,7 +18,7 @@
 # pacman logs every change to /var/log/pacman.log; Home Manager keeps generations
 # (rollback: home-manager generations, then run the old one's activate).
 set -uo pipefail
-cd "$(dirname "$(readlink -f "$0")")"
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
 
 nix=1
 [[ ${1:-} == --no-nix ]] && nix=0
@@ -32,6 +32,7 @@ die()  { printf '\033[1;31m%s\033[0m\n' "$*"; exit 1; }
 # Nix step changes flake.lock: refuse if there is other uncommitted work, so the
 # commit at the end holds only what this script changed
 if (( nix )) && [[ -n $(git status --porcelain) ]]; then
+  # shellcheck disable=SC2088  # the ~ is printed as-is in the message
   die "~/dotfiles has uncommitted changes. Commit or stash them first (or: update --no-nix)."
 fi
 
