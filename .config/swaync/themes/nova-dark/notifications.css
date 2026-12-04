@@ -63,6 +63,19 @@
   border: 1px solid transparent;
 }
 
+/* swaync 0.12 (GTK 4) puts each button in a .notification-action box (the rules above
+   are for the older layout): rounded, spaced buttons; the first one is the default
+   (Super+, runs it) and gets the accent border */
+.notification-row .notification-background .notification .notification-action > button {
+  border-radius: 8px;
+  margin: 6px;
+  border: 1px solid transparent;
+}
+
+.notification-row .notification-background .notification .notification-action:first-child > button {
+  border: 1px solid @selected;
+}
+
 .floating-notifications.background .notification-row .notification-background .notification>*:last-child>* .notification-action:hover {
   background-color: @hover;
   border: 1px solid @selected;
