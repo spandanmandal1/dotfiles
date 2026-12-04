@@ -34,16 +34,9 @@ DRI_PRIME=1 kdenlive          # Mesa (AMD/Intel) hybrid; NVIDIA uses prime-run i
 
 ## Login screen
 
-SDDM (pacman) draws its login screen on Wayland with weston in kiosk mode, not Xorg, so no X server runs during your session. The setting is `etc/sddm.conf.d/10-wayland.conf` in this repo, copied into `/etc` once (it's a system file, so Home Manager can't place it):
+SDDM (pacman) draws its login screen with Xorg, its default; there's no SDDM config in this repo. The touchpad taps there come from `/etc/X11/xorg.conf.d/70-synaptics.conf`.
 
-```bash
-sudo pacman -S weston
-sudo install -Dm644 ~/dotfiles/etc/sddm.conf.d/10-wayland.conf /etc/sddm.conf.d/10-wayland.conf
-```
-
-It takes effect at the next login screen (log out, or reboot). The keyring still unlocks at login (PAM, `/etc/pam.d/sddm`, unchanged). `xorg-server` stays installed because Arch's sddm package depends on it; it just isn't started.
-
-If the login screen ever doesn't come up: Ctrl+Alt+F3, log in on the text console, `sudo rm /etc/sddm.conf.d/10-wayland.conf && sudo systemctl restart sddm` (back to the X11 login screen). SDDM calls its Wayland mode experimental.
+Tried and dropped (2026-12): the login screen on Wayland (`DisplayServer=wayland` with `weston --shell=kiosk`), to save the ~68 MB Xorg keeps during the session. Under weston no mouse pointer was drawn, even with tap-to-click and a cursor theme set (weston did receive the touchpad), and the keyboard layout box showed `??` (SDDM reads the layout only through Xorg). The attempt is in git history (commit 9991008).
 
 ## Bluetooth off at boot
 
