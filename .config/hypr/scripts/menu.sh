@@ -1,6 +1,6 @@
 #!/bin/bash
 # Main menu (Super+Space): apps, capture, share, toggles, style, to do (reminders +
-# intentions), digital wellbeing (ActivityWatch dashboard), keybindings, system.
+# intentions), wellbeing (ActivityWatch dashboard), keybindings, system.
 # Nested rofi menus; Esc in a submenu goes back. Idea from Omarchy's menu
 # (https://github.com/omacom/omarchy, MIT). Usage: menu.sh [submenu]
 
@@ -66,7 +66,7 @@ style() {
 }
 
 main() {
-  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰄲  To do" "󰋕  Digital Wellbeing" "󰌌  Keybindings" "󰁨  Fix it" "󰐥  System") in
+  case $(pick "Menu" "󰀻  Apps" "󰄀  Capture" "󰒖  Share" "󰔡  Toggle" "󰏘  Style" "󰄲  To do" "󰋕  Wellbeing" "󰌌  Keybindings" "󰁨  Fix it" "󰐥  System") in
     *Apps)        exec bash "$HOME/.config/rofi/launcher.sh" ;;
     *Capture)     capture ;;
     *Share)       exec "$scripts/share.sh" ;;
@@ -79,7 +79,7 @@ main() {
                     *list)         exec xdg-open "obsidian://open?vault=understanding&file=Categories%2FIntentions" ;;
                     *) back ;;
                   esac ;;
-    *"Digital Wellbeing") if systemctl --user is-active --quiet aw-server; then exec xdg-open http://localhost:5600
+    *Wellbeing) if systemctl --user is-active --quiet aw-server; then exec xdg-open http://localhost:5600
                   else notify-send -a ActivityWatch "ActivityWatch isn't running" "systemctl --user start aw-server awatcher"; fi ;;
     *Keybindings) exec "$scripts/keybinds.sh" ;;
     *"Fix it")    exec "$scripts/fixit.sh" ;;

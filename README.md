@@ -301,7 +301,7 @@ Some binds, scripts and bar behavior are adapted from [Omarchy](https://github.c
 | `Super+Shift+Alt+,` / `Super+Ctrl+Alt+,` | Notification history / do not disturb |
 | `Shift+Print` | Region screenshot, then annotate in satty (Ctrl+C copy, Ctrl+S save) |
 | `Print`, `Super+Print`, `Super+Shift+Print` | Screenshot of a region / a monitor / a window: saved to `~/Pictures/screenshorts` and copied, then a notification with a thumbnail and an **Edit** button that opens it in satty (`hypr/scripts/screenshot.sh`; the button stays in the notification centre after the pop-up goes) |
-| `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, to do (reminders and intentions), digital wellbeing (ActivityWatch dashboard), keybindings, system. Esc in a submenu goes back |
+| `Super+Space` | Menu (rofi, `hypr/scripts/menu.sh`): apps, capture, share, toggles (night light, DND, bar, idle lock, transparency, zoom), style, to do (reminders and intentions), wellbeing (ActivityWatch dashboard), keybindings, system. Esc in a submenu goes back |
 | `Super+Space` → Fix it | Wi-Fi (unblock, radio on, rescan), audio (restart PipeWire/WirePlumber), Bluetooth (unblock, `sudo systemctl restart bluetooth` in a small terminal: no polkit agent), restart the focused app (asks first; AppImages restart from their file) (`hypr/scripts/fixit.sh`) |
 | `Super+Alt+O` | Pop the window out: float 1300x900, centered, pinned on every workspace (e.g. a video); again to put it back |
 | `Super+Ctrl+R` / `Super+Ctrl+Alt+R` | Reminder: a guided menu: pick *5 minutes … 2 hours*, *At a specific time…* or *Other duration…* (or type a time into the list), then type what to be reminded of. Times can be written naturally: `25`, `25 min`, `1h30m`, `2 hours`, `17:45`, `5pm`. / List and cancel (`hypr/scripts/reminder.sh`; transient systemd timers, gone after a reboot; alarm icon on the bar while one is set) |
@@ -359,7 +359,7 @@ systemctl --user stop noisy            # pause until next login/switch
 
 ## ActivityWatch
 
-Time tracking: which apps and windows you use, and when you're away. Dashboard: http://localhost:5600 (Firefox), or **Super+Space → Digital Wellbeing**. Two user services in `home.nix` ("ActivityWatch"), both from Nix:
+Time tracking: which apps and windows you use, and when you're away. Dashboard: http://localhost:5600 (Firefox), or **Super+Space → Wellbeing**. Two user services in `home.nix` ("ActivityWatch"), both from Nix:
 
 - `aw-server` (`aw-server-rust`): stores the data in `~/.local/share/activitywatch` (local only, not in this repo, not synced) and serves the dashboard.
 - `awatcher`: tracks the focused window and AFK time on Wayland/Hyprland. It replaces the official `aw-watcher-window` / `aw-watcher-afk`, whose window watcher is X11-only and records nothing under Hyprland. That's why the official zip/AppImage isn't used. No tray app (`aw-qt`): the dashboard is enough.
