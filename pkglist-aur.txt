@@ -1,6 +1,5 @@
 android-sdk
 ani-cli
-apple_cursor
 brillo
 claude-desktop
 dnslookup
@@ -9,7 +8,6 @@ google-chrome
 instaloader
 librewolf-bin
 localsend-bin
-oh-my-posh
 omawrite
 opencode-beta
 paru
@@ -19,4 +17,3 @@ tasklite-bin
 tumbler-extra-thumbnailers
 visual-studio-code-bin
 waypaper-git
-xfwm4-themes

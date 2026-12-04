@@ -59,6 +59,52 @@ Always edit here, never in `~/.config`. Most of `~/.config` is a read-only copy 
 
 Keep Home Manager config in `home.nix` (one `####` section per topic). Don't split it into extra `.nix` modules.
 
+## New machine
+
+Gets this exact setup on a fresh Arch install. Steps 1–5 come from the repo; step 7 is what the repo doesn't hold.
+
+0. **Install Arch** (archinstall is fine) with a user named **`spandan`**: the flake output is `spandan` and `home.nix` uses `/home/spandan`. Worth choosing LUKS encryption and btrfs here (this laptop has neither).
+1. **Clone** over HTTPS (no SSH key yet):
+   ```bash
+   sudo pacman -S --needed git base-devel
+   git clone https://github.com/spandanmandal1/dotfiles ~/dotfiles
+   ```
+2. **pacman packages.** On a non-AMD machine, first take the AMD-only lines out of `pkglist.txt` (`amd-ucode`, `vulkan-radeon`, `xf86-video-amdgpu`, `lact`, `radeontop`, `acpi_call`) and use that machine's (e.g. `intel-ucode`, `vulkan-intel`):
+   ```bash
+   sudo pacman -S --needed - < ~/dotfiles/pkglist.txt
+   ```
+3. **AUR packages.** paru is itself in the AUR list, so build it once by hand:
+   ```bash
+   git clone https://aur.archlinux.org/paru-bin.git /tmp/paru-bin && (cd /tmp/paru-bin && makepkg -si)
+   paru -S --needed - < ~/dotfiles/pkglist-aur.txt
+   ```
+4. **Nix** (multi-user, not in the package lists), with flakes on:
+   ```bash
+   sh <(curl -L https://nixos.org/nix/install) --daemon
+   echo 'experimental-features = nix-command flakes' | sudo tee -a /etc/nix/nix.conf
+   sudo systemctl restart nix-daemon
+   ```
+5. **First Home Manager switch** (`-b backup` renames files that are in the way); after this, `hms` works:
+   ```bash
+   nix run home-manager/master -- switch -b backup --flake ~/dotfiles#spandan
+   chsh -s /usr/bin/zsh
+   ```
+   This brings all of `home.nix`: tools, configs, fonts, GTK look, AppImages, the user services (ActivityWatch, crash-watch, battery, intentions, noisy, timers) and the default theme.
+6. **System services and firewall** (outside Home Manager):
+   ```bash
+   # lactd is AMD only: leave it out elsewhere
+   sudo systemctl enable NetworkManager bluetooth sddm tlp tlp-pd cups acpid lactd \
+     linux-modules-cleanup systemd-resolved systemd-timesyncd
+   sudo ~/dotfiles/firewall.sh
+   systemctl --user enable --now syncthing
+   ```
+7. **By hand:**
+   - SSH key → add it to GitLab, then `git -C ~/dotfiles remote set-url origin git@gitlab.com:spandanmandal/dotfiles.git` (the AppImage timer pushes over SSH).
+   - Syncthing: pair the phone and add the folders (see Notes backup); the Obsidian vault and Timelines come back this way.
+   - Firefox: the Betterfox profile and its add-ons (incl. the ActivityWatch one) aren't managed here; copy `~/.mozilla/firefox/` over or set them up again.
+   - Data that only lives on the old machine (`~/Pictures`, `~/Documents`, ActivityWatch history in `~/.local/share/activitywatch`).
+8. **Reboot** and log in to Hyprland from SDDM.
+
 ## Shell environment and colors
 
 zsh startup: `~/.zshenv` (written by `home.nix`) sets `ZDOTDIR=~/.config/zsh` and sources `.config/zsh/.zshenv`; zsh then reads `.config/zsh/.zshrc` in interactive shells. No `programs.zsh`: the repo's files are the whole config. `~/.zshenv` also runs in SDDM's login shell that starts Hyprland, so keep it silent and error-free (a mistake there can break graphical login).
@@ -139,7 +185,7 @@ Set in `home.nix` ("Fonts and GTK theme"), so a new machine gets the same look a
 | JetBrainsMono Nerd Font (waybar/swaync icons), Mononoki Nerd Font | nixpkgs `nerd-fonts.*` |
 | Papirus-Dark icons, Adwaita cursor | nixpkgs (cursor via `home.pointerCursor`: GTK, Hyprland and the rest use it) |
 
-`gtk` in `home.nix` writes `~/.gtkrc-2.0`, `gtk-{3,4}.0/settings.ini` and the dconf `org/gnome/desktop/interface` keys. On Wayland, GTK apps read the theme, font and cursor from **dconf**, not `settings.ini`. These are read-only, so **nwg-look can't save any more**: change the theme in `home.nix`.
+`gtk` in `home.nix` writes `~/.gtkrc-2.0`, `gtk-{3,4}.0/settings.ini` and the dconf `org/gnome/desktop/interface` keys. On Wayland, GTK apps read the theme, font and cursor from **dconf**, not `settings.ini`. These are read-only (nwg-look, which couldn't save here, was removed): change the theme in `home.nix`.
 
 ## Packages: Nix vs pacman
 
@@ -163,13 +209,13 @@ After moving a tool to Nix, the pacman copy can be removed with `sudo pacman -Rs
 
 Nix rebuilds its half from `home.nix`; the pacman half is recorded in `pkglist.txt` (official repos) and `pkglist-aur.txt` (AUR, `-debug` packages left out). `check.sh` prints a `warn` line when they no longer match what's installed. That's only a warning: `hms` still switches.
 
+The lists are a snapshot of what's *explicitly* installed (`update` rewrites them), not a hand-picked list, so keep the system tidy and they stay tidy: remove what you stop using with `sudo pacman -Rs`, and mark packages that something else needs with `sudo pacman -D --asdeps <name>` (they leave the list and come back with whatever needs them). Things the setup uses directly but nothing depends on are marked explicit (`sudo pacman -D --asexplicit <name>`), e.g. `polkit-gnome`, `playerctl`, `gnome-themes-extra` (Adwaita-dark for GTK 2). The AMD-only lines are listed under New machine.
+
 ```bash
 # update after installing/removing packages
 pacman -Qqen > pkglist.txt && pacman -Qqem | grep -v -- '-debug$' > pkglist-aur.txt
 
-# new machine (after installing paru)
-sudo pacman -S --needed - < pkglist.txt
-paru -S --needed - < pkglist-aur.txt
+# new machine: see "New machine"
 ```
 
 ### Nix garbage collection
@@ -241,7 +287,7 @@ Types not listed use what the installed apps register (e.g. LibreOffice for Offi
 
 ## Launcher cleanup
 
-`hiddenLauncherEntries` at the top of `home.nix` lists app-launcher entries to hide from rofi (Qt/Java developer tools, X11-only and test tools, settings panels that `home.nix` now controls, rofi's own entries). Each gets an override in `~/.local/share/applications` with `NoDisplay=true`; the program stays installed. To hide another one, add its id (the `.desktop` file name, from `ls /usr/share/applications ~/.nix-profile/share/applications`) and run `hms`; remove it from the list to bring the entry back. Xfce's own panels don't need listing: they are marked "Xfce only" and rofi already skips them under Hyprland.
+`hiddenLauncherEntries` at the top of `home.nix` lists app-launcher entries to hide from rofi (Qt/Java developer tools, test tools, rofi's own entries). Each gets an override in `~/.local/share/applications` with `NoDisplay=true`; the program stays installed. To hide another one, add its id (the `.desktop` file name, from `ls /usr/share/applications ~/.nix-profile/share/applications`) and run `hms`; remove it from the list to bring the entry back. Xfce's own panels don't need listing: they are marked "Xfce only" and rofi already skips them under Hyprland.
 
 ## GPU
 
