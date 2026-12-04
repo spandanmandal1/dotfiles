@@ -476,6 +476,38 @@ in
   };
 
   ##################################################
+  # ActivityWatch (time tracking; dashboard: http://localhost:5600)
+  ##################################################
+  # aw-server-rust stores the data (~/.local/share/activitywatch) and serves the dashboard.
+  # awatcher tracks the focused window and AFK time; it replaces the official watchers,
+  # whose window watcher is X11-only. Logs: journalctl --user -u aw-server -u awatcher
+
+  systemd.user.services.aw-server = {
+    Unit.Description = "ActivityWatch server";
+    Service = {
+      ExecStart = "${pkgs.aw-server-rust}/bin/aw-server";
+      Restart = "on-failure";
+      RestartSec = 10;
+    };
+    Install.WantedBy = [ "default.target" ];
+  };
+
+  systemd.user.services.awatcher = {
+    Unit = {
+      Description = "ActivityWatch window and AFK watcher (Wayland)";
+      Requires = [ "aw-server.service" ];
+      After = [ "aw-server.service" "graphical-session.target" ];
+      PartOf = [ "graphical-session.target" ];    # stops at logout
+    };
+    Service = {
+      ExecStart = "${pkgs.awatcher}/bin/awatcher -v";
+      Restart = "on-failure";
+      RestartSec = 10;
+    };
+    Install.WantedBy = [ "graphical-session.target" ];
+  };
+
+  ##################################################
   # AppImage updates (monthly)
   ##################################################
   # runs ./update-appimages.sh: bumps versions in this file, switches, commits, pushes
