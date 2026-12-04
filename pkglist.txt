@@ -122,7 +122,6 @@ ttf-jetbrains-mono-nerd
 tumbler
 ufw
 unzip
-uv
 vim
 vulkan-radeon
 wireless-regdb
