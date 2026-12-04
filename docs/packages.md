@@ -33,6 +33,16 @@ pacman -Qqen > pkglist.txt && pacman -Qqem | grep -v -- '-debug$' > pkglist-aur.
 # new machine: see [New machine](new-machine.md)
 ```
 
+### pacman cache cleanup
+
+pacman keeps every package it downloads in `/var/cache/pacman/pkg`, and nothing removed them: by 2026-12 it was 32 GB. `paccache.timer` (pacman `pacman-contrib`, a system timer, enabled by hand) cleans it weekly and keeps the last 3 versions of each package, so a broken update can still be rolled back with `sudo pacman -U /var/cache/pacman/pkg/<old file>`.
+
+```bash
+sudo systemctl enable --now paccache.timer   # weekly, keeps 3 versions
+paccache -dk3                                # dry run: what it would remove
+sudo paccache -ruk0                          # also drop packages no longer installed
+```
+
 ### Nix garbage collection
 
 `nix.gc` in `home.nix` runs a weekly user timer: it deletes Home Manager generations older than 30 days, then removes store paths nothing uses. Rollback to any generation from the last 30 days still works.

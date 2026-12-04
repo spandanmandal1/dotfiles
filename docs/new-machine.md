@@ -37,7 +37,7 @@ Gets this exact setup on a fresh Arch install. Steps 1–5 come from the repo; s
    ```bash
    # lactd is AMD only: leave it out elsewhere
    sudo systemctl enable NetworkManager bluetooth sddm tlp tlp-pd cups acpid lactd \
-     linux-modules-cleanup systemd-resolved systemd-timesyncd
+     linux-modules-cleanup systemd-resolved systemd-timesyncd paccache.timer
    sudo ~/dotfiles/firewall.sh
    sudo sed -i 's/^#\?AutoEnable=.*/AutoEnable=false/' /etc/bluetooth/main.conf   # Bluetooth off at boot
    systemctl --user enable --now syncthing
