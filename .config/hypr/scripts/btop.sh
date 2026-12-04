@@ -6,8 +6,9 @@
 # own (live link in home.nix), so a stray click used to stay behind as an uncommitted
 # change (and blocked `update`). Now, after btop closes, if btop.conf differs from the
 # last commit, a notification lists what changed:
+#   Undo  puts btop.conf back as it was: the default (left, highlighted; also a click on
+#         the notification itself, or Super+, which runs a notification's first button)
 #   Keep  commits btop.conf in ~/dotfiles (on the current branch; not pushed)
-#   Undo  puts btop.conf back as it was
 # Ignoring the notification leaves the change as it is; the next close asks again.
 
 repo="$HOME/dotfiles"
@@ -30,7 +31,8 @@ changes=$(git diff -U0 HEAD -- "$conf" | sed -n 's/^+\([a-z0-9_]*\) = \(.*\)$/\1
 [[ -n $changes ]] || changes="(btop.conf changed)"
 
 # waits for a click (or the notification to time out)
-action=$(notify-send -a btop -i utilities-system-monitor -A keep=Keep -A undo=Undo \
+# buttons in this order; "default" is a click on the notification body, not a button
+action=$(notify-send -a btop -i utilities-system-monitor -A undo=Undo -A keep=Keep -A default=Undo \
   "btop changed its settings" "$changes")
 
 case $action in
@@ -41,7 +43,7 @@ case $action in
     else
       notify-send -a btop -u critical "btop settings not committed" "git commit failed; see: git -C ~/dotfiles status"
     fi ;;
-  undo)
+  undo|default)
     git checkout -q HEAD -- "$conf" &&
       notify-send -a btop "btop settings undone" "Back to the last committed btop.conf" ;;
 esac
