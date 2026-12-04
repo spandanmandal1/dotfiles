@@ -364,7 +364,7 @@ Time tracking: which apps and windows you use, and when you're away. Dashboard: 
 - `aw-server` (`aw-server-rust`): stores the data in `~/.local/share/activitywatch` (local only, not in this repo, not synced) and serves the dashboard.
 - `awatcher`: tracks the focused window and AFK time on Wayland/Hyprland. It replaces the official `aw-watcher-window` / `aw-watcher-afk`, whose window watcher is X11-only and records nothing under Hyprland. That's why the official zip/AppImage isn't used. No tray app (`aw-qt`): the dashboard is enough.
 
-Per-site browser tracking: install the "ActivityWatch Web Watcher" add-on in Firefox (by hand; Firefox isn't managed here).
+Per-site browser tracking: the Firefox add-on "ActivityWatch - Open Source Time Tracker" (https://addons.mozilla.org/firefox/addon/aw-watcher-web/, the official `aw-watcher-web`; not "Web Watcher Plus", a third-party one). Installed by hand (Firefox isn't managed here); accept the consent in its options if asked. It shows up as the `aw-watcher-web-firefox_<host>` bucket.
 
 ```bash
 systemctl --user status aw-server awatcher
