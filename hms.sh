@@ -8,7 +8,7 @@
 #  - after the switch Hyprland re-reads its config and the bar + notifications restart
 #    (same as Super+R), through Hyprland so they don't belong to this terminal
 set -uo pipefail
-cd "$(dirname "$(readlink -f "$0")")"
+cd "$(dirname "$(readlink -f "$0")")" || exit 1
 
 git add -N . || exit 1
 ./check.sh || exit 1
