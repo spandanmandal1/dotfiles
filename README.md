@@ -72,7 +72,7 @@ One file per topic in `docs/`. When you change a feature, update its doc in the 
 | [Hyprland](docs/hyprland.md) | Modules, every keybinding, menu, bar, idle/lock, alerts |
 | [Themes, fonts and GTK](docs/look.md) | Theme switcher, wallpapers, fonts, GTK theme |
 | [Shell](docs/shell.md) | zsh startup, helpers (`ff`, `transcode`, `ga`…), tools (zoxide, eza, bat…) |
-| [Desktop](docs/desktop.md) | Default apps, hidden launcher entries, GPU, login screen |
+| [Desktop](docs/desktop.md) | Default apps, hidden launcher entries, GPU, login screen, Bluetooth off at boot |
 | [Services](docs/services.md) | Syncthing notes backup, ActivityWatch, noisy, firewall |
 | [Intentions](docs/intentions.md) | The intentions list in the Obsidian vault and its notifier |
 | [AppImages](docs/appimages.md) | Pinned AppImages and their monthly updater |

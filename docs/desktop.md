@@ -1,4 +1,4 @@
-# Desktop: default apps, launcher, GPU, login screen
+# Desktop: default apps, launcher, GPU, login screen, Bluetooth at boot
 
 [← README](../README.md)
 
@@ -44,3 +44,14 @@ sudo install -Dm644 ~/dotfiles/etc/sddm.conf.d/10-wayland.conf /etc/sddm.conf.d/
 It takes effect at the next login screen (log out, or reboot). The keyring still unlocks at login (PAM, `/etc/pam.d/sddm`, unchanged). `xorg-server` stays installed because Arch's sddm package depends on it; it just isn't started.
 
 If the login screen ever doesn't come up: Ctrl+Alt+F3, log in on the text console, `sudo rm /etc/sddm.conf.d/10-wayland.conf && sudo systemctl restart sddm` (back to the X11 login screen). SDDM calls its Wayland mode experimental.
+
+## Bluetooth off at boot
+
+BlueZ turns every Bluetooth adapter on when it starts (`AutoEnable=true` is its default), so Bluetooth would be on after each reboot. It's set to stay off until you turn it on (bar right-click, or Super+Space → Toggle → Bluetooth, both `bluetoothctl power on`):
+
+```bash
+sudo sed -i 's/^#\?AutoEnable=.*/AutoEnable=false/' /etc/bluetooth/main.conf   # under [Policy]
+grep -n '^AutoEnable' /etc/bluetooth/main.conf                                    # AutoEnable=false
+```
+
+`main.conf` is a pacman backup file, so the edit survives bluez updates (a new default arrives as `main.conf.pacnew`). Not done with TLP's `DEVICES_TO_DISABLE_ON_STARTUP`: that rfkill-blocks the radio, and `bluetoothctl power on` then fails until it's unblocked.
