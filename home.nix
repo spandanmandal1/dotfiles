@@ -492,7 +492,7 @@ in
   ##################################################
   # AppImage updates (monthly)
   ##################################################
-  # runs ./update-appimages.sh: bumps versions in this file, switches, commits, pushes
+  # runs ./update-appimages.sh: bumps versions in this file, switches, commits (never pushes)
   # run now: systemctl --user start appimage-update
   # logs:    journalctl --user -u appimage-update
 

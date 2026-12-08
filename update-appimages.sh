@@ -1,5 +1,6 @@
 #!/usr/bin/env bash
-# Bump the AppImages pinned in home.nix to new releases, then switch, commit and push.
+# Bump the AppImages pinned in home.nix to new releases, then switch and commit. It never
+# pushes: the notification says so, and you push when you're ready (git push).
 # Always lands on main: on a branch it works in a temporary checkout of main (see below).
 # Run by the monthly appimage-update timer (see home.nix), or by hand: ./update-appimages.sh
 #
@@ -57,14 +58,14 @@ set_fields() {
 }
 
 # --- where to work ---
-# On main: here, as before (sync, bump, switch, commit, push).
+# On main: here, as before (sync, bump, switch, commit).
 # On a branch: in a temporary second checkout of main (git worktree), so the bump always
 # lands on main and your branch, its uncommitted work and the running system are left
 # alone; the result is built to check it, not switched (you get it when you merge main
 # into the branch or go back to main).
 branch=$(git branch --show-current)
 if [[ $branch == main ]]; then
-  # sync with the remote first, so two machines don't push the same bump
+  # sync with the remote first, so two machines don't commit the same bump
   if [[ -n "$(git status --porcelain)" ]]; then
     fail "dotfiles has uncommitted changes on main; skipped. Commit them and rerun ./update-appimages.sh"
   fi
@@ -150,8 +151,4 @@ git commit --quiet -m "appimages: $summary" -- "$NIX_FILE"
 if [[ -z $worktree ]]; then where="Updated"; else
   where="Updated on main (you're on $branch: merge main into it, or switch back to main, to get them)"
 fi
-if git push --quiet origin main; then
-  notify normal "$where: $summary"
-else
-  notify critical "$where locally ($summary) but git push failed. Run: cd ~/dotfiles && git push origin main"
-fi
+notify normal "$where: $summary. Committed, not pushed: cd ~/dotfiles && git push"
