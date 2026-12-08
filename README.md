@@ -6,8 +6,8 @@ Arch Linux + Hyprland, managed with Nix Home Manager (flake).
 
 ```
 dotfiles/
-├── flake.nix            # Home Manager flake (config: spandan), inputs incl. noisy, ranger-devicons
-├── home.nix             # packages, env vars, symlinks, AppImages, user services (noisy, ActivityWatch)
+├── flake.nix            # Home Manager flake (config: spandan), inputs incl. ranger-devicons
+├── home.nix             # packages, env vars, symlinks, AppImages, user services (ActivityWatch, alerts, timers)
 ├── assets/icons/        # launcher icons
 ├── update-appimages.sh  # bumps AppImage versions (monthly timer)
 ├── update.sh            # `update`: pacman + AUR + Nix + orphans + package lists, one command
@@ -29,7 +29,6 @@ dotfiles/
 │   ├── rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
 │   ├── ranger/          # rc.conf only; devicons plugin comes from the flake input
 │   ├── btop/            # btop.conf, live-linked (btop rewrites it on exit; closing btop asks Keep/Undo); colors from the theme switcher
-│   ├── noisy/           # config.json for the noisy service (read from the store, not linked)
 │   └── kitty/           # backup terminal (Alacritty is the default), live-linked
 └── .local/share/fonts/  # Google Sans Flex, packaged by home.nix
 ```
@@ -72,7 +71,7 @@ One file per topic in `docs/`. When you change a feature, update its doc in the 
 | [Themes, fonts and GTK](docs/look.md) | Theme switcher, wallpapers, fonts, GTK theme |
 | [Shell](docs/shell.md) | zsh startup, helpers (`ff`, `transcode`, `ga`…), tools (zoxide, eza, bat…) |
 | [Desktop](docs/desktop.md) | Default apps, hidden launcher entries, GPU, login screen, Bluetooth off at boot |
-| [Services](docs/services.md) | Syncthing notes backup, ActivityWatch, noisy, firewall |
+| [Services](docs/services.md) | Syncthing notes backup, ActivityWatch, firewall |
 | [Intentions](docs/intentions.md) | The intentions list in the Obsidian vault and its notifier |
 | [AppImages](docs/appimages.md) | Pinned AppImages and their monthly updater |
 | [Repo](docs/repo.md) | GitHub mirror, Hyprland .conf rollback |

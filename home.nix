@@ -1,4 +1,4 @@
-{ config, pkgs, lib, noisy, ranger-devicons, ... }:
+{ config, pkgs, lib, ranger-devicons, ... }:
 
 let
   # AppImages: pinned + hash-checked by Nix, launched as-is on the host
@@ -456,24 +456,6 @@ in
       run ${pkgs.bash}/bin/bash ${./.config/hypr/scripts}/textsize.sh 100 --no-reload
     fi
   '';
-
-  ##################################################
-  # noisy (background HTTP/DNS traffic noise)
-  ##################################################
-  # script: flake input `noisy`, update with: nix flake update noisy
-  # config: ./.config/noisy/config.json
-  # logs:   journalctl --user -u noisy -f
-
-  systemd.user.services.noisy = {
-    Unit.Description = "noisy traffic generator";
-    Service = {
-      ExecStart = "${pkgs.python3.withPackages (ps: [ ps.requests ])}/bin/python3 ${noisy}/noisy.py --config ${./.config/noisy/config.json} --dns-lookups 3 --log warning";
-      Restart = "on-failure";
-      RestartSec = 60;
-      Nice = 10;
-    };
-    Install.WantedBy = [ "default.target" ];
-  };
 
   ##################################################
   # ActivityWatch (time tracking; dashboard: http://localhost:5600)
