@@ -9,6 +9,7 @@
 #   screensaver.sh        start it (does nothing if it's already running or turned off)
 #   screensaver.sh force  start it even when turned off (to try it)
 #   screensaver.sh toggle turn the idle screensaver off / on (Super+Space -> Toggle)
+#   screensaver.sh stop   close it (hypridle's lock_cmd, so unlocking goes straight back)
 #   screensaver.sh run    the animation loop (runs inside the terminal)
 
 class=screensaver
@@ -45,6 +46,9 @@ case ${1:-} in
         if read -rsn1 -t 1 || ! in_focus; then stop; fi
       done
     done
+    ;;
+  stop)
+    stop
     ;;
   toggle)
     mkdir -p "${off%/*}"
