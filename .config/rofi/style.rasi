@@ -8,6 +8,11 @@ configuration {
     display-window:             "";
 	drun-display-format:        "{name}";
 	window-format:              "{w} · {c} · {t}";
+    /* typos still find things: "obsdian" -> Obsidian, "kep awk" -> Keep awake.
+       Every rofi here (launcher, Super+Space menu, clipboard, emoji...) uses this file */
+    matching:                   "fuzzy";
+    sort:                       true;          /* best match first, only while typing */
+    sorting-method:             "fzf";
 }
 
 /*****----- Global Properties -----*****/
