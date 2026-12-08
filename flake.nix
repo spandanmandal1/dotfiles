@@ -7,11 +7,6 @@
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
     };
-    # noisy traffic generator (plain repo, not a flake); update with: nix flake update noisy
-    noisy = {
-      url = "github:spandanmandal1/noisy";
-      flake = false;
-    };
     # ranger file icons plugin (plain repo); update with: nix flake update ranger-devicons
     ranger-devicons = {
       url = "github:alexanderjeurissen/ranger_devicons";
@@ -20,7 +15,7 @@
   };
 
   outputs =
-    { nixpkgs, home-manager, noisy, ranger-devicons, ... }:
+    { nixpkgs, home-manager, ranger-devicons, ... }:
     let
       system = "x86_64-linux";
       pkgs = nixpkgs.legacyPackages.${system};
@@ -32,7 +27,7 @@
         modules = [ ./home.nix ];
 
         # Pass flake inputs through to the modules
-        extraSpecialArgs = { inherit noisy ranger-devicons; };
+        extraSpecialArgs = { inherit ranger-devicons; };
       };
     };
 }

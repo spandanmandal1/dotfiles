@@ -32,7 +32,7 @@ Gets this exact setup on a fresh Arch install. Steps 1–5 come from the repo; s
    nix run home-manager/master -- switch -b backup --flake ~/dotfiles#spandan
    chsh -s /usr/bin/zsh
    ```
-   This brings all of `home.nix`: tools, configs, fonts, GTK look, AppImages, the user services (ActivityWatch, crash-watch, battery, intentions, noisy, timers) and the default theme.
+   This brings all of `home.nix`: tools, configs, fonts, GTK look, AppImages, the user services (ActivityWatch, crash-watch, battery, intentions, timers) and the default theme.
 6. **System services and firewall** (outside Home Manager):
    ```bash
    # lactd is AMD only: leave it out elsewhere

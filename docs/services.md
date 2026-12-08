@@ -1,4 +1,4 @@
-# Services: Syncthing, ActivityWatch, noisy, firewall
+# Services: Syncthing, ActivityWatch, firewall
 
 [← README](../README.md)
 
@@ -26,16 +26,6 @@ Per-site browser tracking: the Firefox add-on "ActivityWatch - Open Source Time 
 systemctl --user status aw-server awatcher
 journalctl --user -u aw-server -u awatcher     # logs (a "Connection refused" right at login is awatcher starting before the server; it retries)
 systemctl --user stop awatcher                 # pause tracking until next login/switch
-```
-
-## noisy
-
-Background traffic noise, run as a user service (`systemd.user.services.noisy` in `home.nix`).
-
-```bash
-nix flake update noisy                 # pull latest github:spandanmandal1/noisy, then switch
-journalctl --user -u noisy -f          # logs
-systemctl --user stop noisy            # pause until next login/switch
 ```
 
 ## Firewall
