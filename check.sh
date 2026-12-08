@@ -23,6 +23,32 @@ echo "Checking dotfiles..."
 run "home-manager build (~15s)" home-manager build --flake ".#spandan" --no-out-link
 if command -v Hyprland >/dev/null; then
   run "hyprland config" Hyprland --verify-config -c "$PWD/.config/hypr/hyprland.lua"
+
+  # Scripts, the bar and hypridle send Hyprland Lua commands as text (hyprctl dispatch
+  # 'hl.dsp.window.close(...)'), which the config check above never sees. Collect every
+  # hl.* name they use and ask the installed Hyprland whether each still exists, so an
+  # update that renames one fails here instead of breaking a key or menu later.
+  hl_names() {
+    git ls-files | grep -vE '\.(lua|md)$|^docs/' | xargs grep -ohE 'hl\.[A-Za-z_][A-Za-z0-9_.]*' 2>/dev/null |
+      sed 's/\.$//' | sort -u
+  }
+  hl_check() {
+    local lua; lua=$(mktemp --suffix=.lua) || return 1
+    {
+      echo 'local function get(path) local v = hl'
+      echo '  for k in path:gmatch("[^.]+") do if type(v) ~= "table" then return nil end; v = v[k] end'
+      echo '  return v end'
+      echo 'local missing = {}'
+      while read -r name; do
+        echo "if get(\"${name#hl.}\") == nil then missing[#missing + 1] = \"$name\" end"
+      done < <(hl_names)
+      echo 'assert(#missing == 0, "no longer in Hyprland: " .. table.concat(missing, ", "))'
+    } > "$lua"
+    Hyprland --verify-config -c "$lua"; local rc=$?
+    rm -f "$lua"
+    return $rc
+  }
+  run "hyprland commands in scripts ($(hl_names | wc -l) names)" hl_check
 else
   echo "skip  hyprland config (Hyprland not on PATH)"
 fi
