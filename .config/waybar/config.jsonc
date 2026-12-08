@@ -13,7 +13,7 @@
     "margin-left": 10,
     "margin-right": 10,
     "modules-left": ["hyprland/workspaces"], // no launcher icon: apps on Super+P / Super+Space
-    "modules-center": ["custom/recording", "custom/nightlight", "custom/reminder", "custom/dnd", "custom/updates", "clock", "mpris"],
+    "modules-center": ["custom/recording", "custom/nightlight", "custom/awake", "custom/reminder", "custom/dnd", "custom/updates", "clock", "mpris"],
     // Same order as Omarchy's shell bar (config/omarchy/shell.json): status icons before
     // the clock, extras after it; right: tray, bluetooth, audio, network, display, power.
     // Mic sits with audio; CPU and power profile (part of Omarchy's power widget) before battery.
@@ -79,6 +79,21 @@
         "signal": 8,
         "on-click": "~/.config/hypr/scripts/nightlight.sh"
     },
+    // Keep awake (hypr/scripts/keep-awake.sh): shown while on; the drawer has it always
+    "custom/awake": {
+        "exec": "~/.config/waybar/scripts/indicator.sh awake",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.config/hypr/scripts/keep-awake.sh"
+    },
+    "custom/awake-drawer": {
+        "exec": "~/.config/waybar/scripts/indicator.sh awake drawer",
+        "return-type": "json",
+        "interval": 5,
+        "signal": 8,
+        "on-click": "~/.config/hypr/scripts/keep-awake.sh"
+    },
     "custom/reminder": {
         "exec": "~/.config/waybar/scripts/indicator.sh reminder",
         "return-type": "json",
@@ -113,11 +128,11 @@
             "children-class": "controls-drawer",
             "transition-left-to-right": false
         },
-        "modules": ["custom/controls-arrow", "bluetooth#drawer", "pulseaudio#micdrawer", "custom/brightness", "power-profiles-daemon#drawer", "cpu"]
+        "modules": ["custom/controls-arrow", "bluetooth#drawer", "pulseaudio#micdrawer", "custom/brightness", "custom/awake-drawer", "power-profiles-daemon#drawer", "cpu"]
     },
     "custom/controls-arrow": {
         "format": "",
-        "tooltip-format": "Hover: Bluetooth, mic, brightness, power profile, CPU"
+        "tooltip-format": "Hover: Bluetooth, mic, brightness, keep awake, power profile, CPU"
     },
     "bluetooth#drawer": {
         "format": "",

@@ -56,6 +56,8 @@ tooltip label {
 #mpris:hover,
 #custom-recording:hover,
 #custom-nightlight:hover,
+#custom-awake:hover,
+#custom-awake-drawer:hover,
 #custom-reminder:hover,
 #custom-dnd:hover,
 #custom-updates:hover {
@@ -66,6 +68,7 @@ tooltip label {
 /* Icons: 13px glyph, centered in a 27px slot, no extra margins, so gaps are even */
 #custom-controls-arrow,
 #custom-brightness,
+#custom-awake-drawer,
 #cpu,
 #bluetooth,
 #network,
@@ -126,10 +129,11 @@ tooltip label {
   padding: 0 4px;
 }
 
-/* Status icons (recording, night light, reminders, do not disturb, updates): 21px slot, 13px glyph,
+/* Status icons (recording, night light, keep awake, reminders, do not disturb, updates): 21px slot, 13px glyph,
    only shown while on */
 #custom-recording,
 #custom-nightlight,
+#custom-awake,
 #custom-reminder,
 #custom-dnd,
 #custom-updates {
@@ -144,6 +148,7 @@ tooltip label {
 }
 
 #custom-nightlight.on,
+#custom-awake.on,
 #custom-reminder.on,
 #custom-dnd.on {
   color: @yellow;
@@ -186,7 +191,8 @@ tooltip label {
 /* Controls drawer (hover the arrow): always visible there, faded while off */
 #bluetooth.drawer.off,
 #bluetooth.drawer.disabled,
-#pulseaudio.micdrawer.source-muted {
+#pulseaudio.micdrawer.source-muted,
+#custom-awake-drawer.off {
   opacity: 0.5;
 }
 

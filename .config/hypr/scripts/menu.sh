@@ -28,14 +28,13 @@ capture() {
 }
 
 toggle() {
-  idle=$(pgrep -x hypridle >/dev/null && echo on || echo off)
-  case $(pick "Toggle" "󰖚  Night light" "󰂛  Do not disturb" "󰍜  Top bar" "󰒲  Idle lock (now: $idle)" \
+  awake=$("$scripts/keep-awake.sh" status)
+  case $(pick "Toggle" "󰖚  Night light" "󰂛  Do not disturb" "󰍜  Top bar" "󰅶  Keep awake (now: $awake)" \
     "󱄄  Screensaver" "󰂵  Window transparency" "󰍉  Reset zoom" "󰾆  Performance mode" "󰊓  Full-screen desktop" "󰂯  Bluetooth" "󰍬  Microphone" "󰓅  Power profile") in
     *Night*)   "$scripts/nightlight.sh" ;;
     *disturb)  swaync-client -d >/dev/null && pkill -RTMIN+8 waybar ;;
     *bar)      pkill -SIGUSR1 waybar ;;
-    *Idle*)    if [[ $idle == on ]]; then pkill -x hypridle; notify-send -a Idle "Idle lock off" "The screen won't lock or turn off by itself"
-               else hypridle >/dev/null 2>&1 & disown; notify-send -a Idle "Idle lock on" "Locks after 5 minutes"; fi ;;
+    *awake*)   "$scripts/keep-awake.sh" ;;
     *Screensaver) "$scripts/screensaver.sh" toggle ;;
     *transparency) hyprctl dispatch 'hl.dsp.window.tag({ tag = "transparent" })' >/dev/null ;;
     *zoom)     hyprctl dispatch 'function() hl.config({ cursor = { zoom_factor = 1 } }) end' >/dev/null ;;

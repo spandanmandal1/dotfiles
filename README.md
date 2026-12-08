@@ -23,7 +23,7 @@ dotfiles/
 │   │   │                # require() list in hyprland.lua is the full set, in load order
 │   │   ├── scripts/     # helpers run by keys, menus, the bar or timers; each starts with a
 │   │   │                # comment saying what it does and what runs it
-│   │   └── hyprlock.conf, hypridle.conf  # still classic .conf format
+│   │   └── hyprlock.conf, hypridle.conf, hypridle-awake.conf  # still classic .conf format
 │   ├── theme/           # theme switcher: themes/ (one palette each), templates/, theme.sh
 │   ├── waybar/          # bar; scripts/ holds its helpers (indicators, updates, tui.sh, launch.sh)
 │   ├── rofi/  swaync/  swayosd/  satty/  zsh/  newsboat/  alacritty/
