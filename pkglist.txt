@@ -41,7 +41,6 @@ inetutils
 java-environment-common
 java-runtime-common
 jdk-openjdk
-kdeconnect
 kdenlive
 kernel-modules-hook
 kitty
