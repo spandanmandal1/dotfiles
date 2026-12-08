@@ -47,6 +47,7 @@ hms                                                # check, switch, apply
 |---|---|
 | `home-manager build` | `home.nix` errors, bad hashes, missing files (builds, doesn't activate) |
 | `Hyprland --verify-config` on the repo's `hyprland.lua` | Lua errors in the Hyprland config |
+| every `hl.…` name in scripts, the bar and hypridle, checked against the installed Hyprland | a Hyprland update that renamed or removed a command the scripts send as text (`hyprctl dispatch 'hl.dsp…'`), which the config check can't see |
 | `zsh -n` on `.zshrc`, `.zshenv`, `aliasrc`, `optionrc`, `functionrc` | zsh syntax errors |
 | `bash -n` on `update-appimages.sh`, `firewall.sh`, `.config/rofi/launcher.sh` | syntax errors in the updater, firewall rules and rofi launcher |
 | `bash -n` on every `.config/waybar/scripts/*.sh`, `.config/hypr/scripts/*.sh`, `.config/theme/*.sh` | syntax errors in the bar, Hyprland and theme switcher scripts |
