@@ -80,7 +80,9 @@ bind(mainMod .. " + CTRL + Z", "Zoom in", function()
     local zoom = hl.get_config("cursor.zoom_factor") or 1
     hl.config({ cursor = { zoom_factor = zoom + 1 } })
 end, { repeating = true })
--- Reset zoom: Super+Space -> Toggle -> Reset zoom
+bind(mainMod .. " + CTRL + ALT + Z", "Reset zoom", function()   -- also Super+Space -> Toggle -> Reset zoom
+    hl.config({ cursor = { zoom_factor = 1 } })
+end)
 
 -- Notifications (Omarchy); xkb names the comma key "comma"
 bind(mainMod .. " + comma",               "Notification: open / run its action", exec("swaync-client -a 0"))
