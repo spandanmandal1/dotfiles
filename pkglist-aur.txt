@@ -9,7 +9,6 @@ instaloader
 librewolf-bin
 localsend-bin
 omawrite
-opencode-beta
 paru
 pom
 simple-mtpfs
